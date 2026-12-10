@@ -2218,6 +2218,9 @@
     <string name="search_voice_unavailable">La recherche vocale n’est pas disponible sur cet appareil.</string>
     <string name="search_no_results_title">Aucun résultat</string>
     <string name="search_no_results_subtitle">Essayez avec d’autres mots-clés.</string>
+    <string name="search_people_title">Personnes</string>
+    <string name="search_people_department_acting">Interprétation</string>
+    <string name="search_people_department_writing">Scénario</string>
     <string name="search_error_no_catalogs">Aucun catalogue pouvant faire l’objet d’une recherche n’a été trouvé dans les addons installés.</string>
 
     <string name="library_syncing">Synchronisation de la bibliothèque Trakt…</string>

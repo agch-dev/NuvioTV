@@ -1667,6 +1667,9 @@
     <string name="search_voice_unavailable">Hlasové vyhledávání není na tomto zařízení dostupné.</string>
     <string name="search_no_results_title">Žádné výsledky</string>
     <string name="search_no_results_subtitle">Zkuste hledat s jinými klíčovými slovy</string>
+    <string name="search_people_title">Lidé</string>
+    <string name="search_people_department_acting">Herectví</string>
+    <string name="search_people_department_writing">Scénář</string>
     <string name="search_error_no_catalogs">V nainstalovaných doplňcích nebyly nalezeny žádné prohledávatelné katalogy</string>
 
     <string name="library_syncing">Synchronizace knihovny Trakt…</string>

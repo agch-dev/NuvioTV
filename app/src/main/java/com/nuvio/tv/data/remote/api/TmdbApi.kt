@@ -164,6 +164,15 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbPersonImagesResponse>
 
+    /** People by name, for the search screen's people row. */
+    @GET("search/person")
+    suspend fun searchPeople(
+        @Query("query") query: String,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null,
+        @Query("include_adult") includeAdult: Boolean = false
+    ): Response<TmdbPersonSearchResponse>
+
     @GET("company/{company_id}")
     suspend fun getCompanyDetails(
         @Path("company_id") companyId: Int,
@@ -856,4 +865,27 @@ data class TmdbNetworkDetailsResponse(
     @Json(name = "homepage") val homepage: String? = null,
     @Json(name = "logo_path") val logoPath: String? = null,
     @Json(name = "origin_country") val originCountry: String? = null
+)
+
+// ── Person search DTOs ──
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonSearchResponse(
+    @Json(name = "results") val results: List<TmdbPersonSearchResult>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonSearchResult(
+    @Json(name = "id") val id: Int,
+    @Json(name = "name") val name: String? = null,
+    @Json(name = "adult") val adult: Boolean? = null,
+    @Json(name = "profile_path") val profilePath: String? = null,
+    @Json(name = "known_for_department") val knownForDepartment: String? = null,
+    @Json(name = "known_for") val knownFor: List<TmdbPersonSearchKnownFor>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonSearchKnownFor(
+    @Json(name = "title") val title: String? = null,
+    @Json(name = "name") val name: String? = null
 )

@@ -2218,6 +2218,9 @@
     <string name="search_voice_unavailable">Tìm kiếm bằng giọng nói không khả dụng trên thiết bị này.</string>
     <string name="search_no_results_title">Không có kết quả</string>
     <string name="search_no_results_subtitle">Thử tìm kiếm bằng từ khóa khác</string>
+    <string name="search_people_title">Nhân vật</string>
+    <string name="search_people_department_acting">Diễn xuất</string>
+    <string name="search_people_department_writing">Biên kịch</string>
     <string name="search_error_no_catalogs">Không tìm thấy danh mục có thể tìm kiếm trong các tiện ích đã cài đặt</string>
 
     <string name="library_syncing">Đang đồng bộ thư viện Trakt\u2026</string>

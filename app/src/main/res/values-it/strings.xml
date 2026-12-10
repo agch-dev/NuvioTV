@@ -1854,6 +1854,9 @@
 <string name="search_voice_unavailable">La ricerca vocale non è disponibile per questo dispositivo.</string>
 <string name="search_no_results_title">Nessun risultato</string>
 <string name="search_no_results_subtitle">Prova a cercare con parole chiave diverse</string>
+    <string name="search_people_title">Persone</string>
+    <string name="search_people_department_acting">Recitazione</string>
+    <string name="search_people_department_writing">Sceneggiatura</string>
 <string name="search_error_no_catalogs">Nessun catalogo ricercabile trovato negli addon installati</string>
 
 <string name="library_syncing">Sincronizzazione libreria Trakt\u2026</string>

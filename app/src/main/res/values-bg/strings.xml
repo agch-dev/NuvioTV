@@ -2048,6 +2048,9 @@
     <string name="search_voice_unavailable">Гласовото търсене не е налично на това устройство.</string>
     <string name="search_no_results_title">Няма резултати</string>
     <string name="search_no_results_subtitle">Опитайте да търсите с други ключови думи</string>
+    <string name="search_people_title">Хора</string>
+    <string name="search_people_department_acting">Актьорско майсторство</string>
+    <string name="search_people_department_writing">Сценарий</string>
     <string name="search_error_no_catalogs">Няма намерени каталози за търсене в инсталираните добавки</string>
     
     <string name="library_syncing">Синхронизиране на библиотеката Trakt\u2026</string>

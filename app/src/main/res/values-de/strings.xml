@@ -1655,6 +1655,9 @@
     <!-- Search -->
     <string name="search_no_results_title">keine Ergebnisse</string>
     <string name="search_no_results_subtitle">Versuche andere Suchwörter</string>
+    <string name="search_people_title">Personen</string>
+    <string name="search_people_department_acting">Schauspiel</string>
+    <string name="search_people_department_writing">Drehbuch</string>
     <string name="discover_disabled_title">Entdecken ist deaktiviert</string>
     <string name="discover_disabled_subtitle">Schalte Entdecken in den Layout-Einstellungen ein</string>
 

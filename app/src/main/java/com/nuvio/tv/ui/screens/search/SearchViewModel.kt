@@ -6,6 +6,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.tmdb.PersonSearchService
+import com.nuvio.tv.core.tmdb.normalizeTmdbLanguage
+import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.local.DiscoverSelectionDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
@@ -42,6 +45,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
@@ -59,6 +63,8 @@ class SearchViewModel @Inject constructor(
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     private val serverCatalog: ServerCatalog,
+    private val personSearchService: PersonSearchService,
+    private val tmdbSettingsDataStore: TmdbSettingsDataStore,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
 
@@ -67,6 +73,8 @@ class SearchViewModel @Inject constructor(
 
     /** Saved focus state for restoring scroll/focus position after returning from details. */
     var savedFocusRowKey: String? = null
+    /** The person whose page was opened from the people row, to put focus back on them. */
+    var savedFocusPersonId: Int? = null
     var savedFocusItemIndex: Int = -1
     var savedRowScrollPositions: Map<String, Pair<Int, Int>> = emptyMap()
     var hasSavedSearchFocus: Boolean = false
@@ -120,6 +128,7 @@ class SearchViewModel @Inject constructor(
 
     init {
         posterOptions.bind(viewModelScope)
+        observePeopleSearch()
         viewModelScope.launch {
             watchProgressRepository.observeWatchedMovieIds()
                 .collect { ids -> _watchedMovieIds.value = ids }
@@ -196,6 +205,24 @@ class SearchViewModel @Inject constructor(
         val heightDp: Int,
         val cornerRadiusDp: Int
     )
+
+    /**
+     * Searches TMDB for people under the same query as the titles, so the row follows live
+     * search. A newer query cancels the older lookup; a failed one just leaves the row hidden.
+     */
+    private fun observePeopleSearch() {
+        viewModelScope.launch {
+            _uiState.map { it.submittedQuery }.distinctUntilChanged().collectLatest { query ->
+                if (query.isBlank()) {
+                    _uiState.update { it.copy(people = emptyList()) }
+                    return@collectLatest
+                }
+                val language = normalizeTmdbLanguage(tmdbSettingsDataStore.settings.first().language)
+                val people = PersonSearchService.rowPeople(personSearchService.search(query, language))
+                _uiState.update { it.copy(people = people) }
+            }
+        }
+    }
 
     fun ensureDiscoverLoaded() {
         val state = _uiState.value
