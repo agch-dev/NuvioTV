@@ -105,7 +105,9 @@ internal fun PersonHistorySection(
     posterCardStyle: PosterCardStyle,
     onItemClick: (MetaPreview) -> Unit,
     onItemLongPress: (MetaPreview) -> Unit,
-    isItemWatched: (MetaPreview) -> Boolean
+    isItemWatched: (MetaPreview) -> Boolean,
+    isItemUpdating: (MetaPreview) -> Boolean = { false },
+    itemWatchProgress: (MetaPreview) -> Float? = { null }
 ) {
     if (cards.isEmpty()) return
     Column {
@@ -131,6 +133,8 @@ internal fun PersonHistorySection(
                     onClick = { onItemClick(card.item) },
                     onLongPress = { onItemLongPress(card.item) },
                     isWatched = isItemWatched(card.item),
+                    isWatchedUpdating = isItemUpdating(card.item),
+                    watchProgressFraction = itemWatchProgress(card.item),
                     posterCardStyle = posterCardStyle,
                     showLabel = true,
                     showReleaseInfo = true

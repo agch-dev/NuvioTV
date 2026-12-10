@@ -70,6 +70,8 @@ fun GridContentCard(
     showLogo: Boolean = false,
     imageCrossfade: Boolean = true,
     isWatched: Boolean = false,
+    isWatchedUpdating: Boolean = false,
+    watchProgressFraction: Float? = null,
     isInLibrary: Boolean? = null,
     focusRequester: FocusRequester? = null,
     upFocusRequester: FocusRequester? = null,
@@ -340,7 +342,14 @@ fun GridContentCard(
                     )
                 }
 
-                if (isWatched) {
+                if (isWatchedUpdating) {
+                    WatchedUpdatingMarker(
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
+                            .zIndex(2f)
+                    )
+                } else if (isWatched) {
                     WatchedMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
@@ -354,6 +363,28 @@ fun GridContentCard(
                             .padding(end = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.sm)
                             .zIndex(2f)
                     )
+                }
+
+                val partialProgress = watchProgressFraction?.takeIf { !isWatched && it > 0f && it < 1f }
+                if (partialProgress != null) {
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.sm)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(50))
+                            .background(Color.Black.copy(alpha = 0.55f))
+                            .zIndex(2f)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .fillMaxWidth(partialProgress.coerceIn(0f, 1f))
+                                .clip(RoundedCornerShape(50))
+                                .background(NuvioTheme.colors.Secondary)
+                        )
+                    }
                 }
             }
         }

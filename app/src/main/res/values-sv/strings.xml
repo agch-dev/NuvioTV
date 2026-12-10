@@ -1843,6 +1843,18 @@
     <string name="cast_detail_filmography">Filmografi</string>
     <string name="cast_detail_from_your_history">Från din historik</string>
     <string name="cast_detail_history_watched_episodes">%1$d avs.</string>
+    <string name="person_completion_titles">%1$d av %2$d titlar</string>
+    <string name="person_completion_next_one">1 titel till för %1$s</string>
+    <string name="person_completion_next_many">%1$d titlar till för %2$s</string>
+    <string name="person_completion_done">Du har sett allt</string>
+    <string name="person_completion_left_one">1 titel kvar</string>
+    <string name="person_completion_left_many">%1$d titlar kvar</string>
+    <string name="person_completion_episodes_left">%1$d avsn. kvar</string>
+    <string name="person_completion_curious">Nyfiken</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Komplettist</string>
+    <string name="person_completion_rail">Kvar att se</string>
     <string name="cast_detail_filter_all">Alla</string>
 
     <!-- CatalogSeeAllScreen -->
