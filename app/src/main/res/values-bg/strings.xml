@@ -1987,6 +1987,9 @@
     
     <string name="pause_you_are_watching">Вие гледате</string>
     <string name="pause_cast_label">Предаване</string>
+    <string name="player_insight_in_this_scene">В тази сцена</string>
+    <string name="player_insight_loading_cast">Зареждане на актьорите…</string>
+    <string name="player_insight_no_cast">Няма информация за актьорския състав</string>
     <string name="pause_back_to_details">Обратно към подробностите</string>
     <string name="pause_as_character">като %1$s</string>
 

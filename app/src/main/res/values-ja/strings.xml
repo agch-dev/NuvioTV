@@ -2016,6 +2016,9 @@
 
     <string name="pause_you_are_watching">視聴中</string>
     <string name="pause_cast_label">キャスト</string>
+    <string name="player_insight_in_this_scene">このシーンの出演者</string>
+    <string name="player_insight_loading_cast">キャストを読み込み中…</string>
+    <string name="player_insight_no_cast">キャスト情報がありません</string>
     <string name="pause_back_to_details">詳細に戻る</string>
     <string name="pause_as_character">%1$s 役</string>
 

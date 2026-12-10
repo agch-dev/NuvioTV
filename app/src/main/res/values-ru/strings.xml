@@ -1186,6 +1186,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Вы смотрите</string>
     <string name="pause_cast_label">В ролях</string>
+    <string name="player_insight_in_this_scene">В этой сцене</string>
+    <string name="player_insight_loading_cast">Загрузка актёров…</string>
+    <string name="player_insight_no_cast">Нет информации об актёрах</string>
     <string name="pause_back_to_details">Назад к деталям</string>
     <string name="pause_as_character">роль: %1$s</string>
 

@@ -2147,6 +2147,9 @@
 
     <string name="pause_you_are_watching">Ezt nézed</string>
     <string name="pause_cast_label">Szereplők</string>
+    <string name="player_insight_in_this_scene">Ebben a jelenetben</string>
+    <string name="player_insight_loading_cast">Szereplők betöltése…</string>
+    <string name="player_insight_no_cast">Nincs információ a szereplőkről</string>
     <string name="pause_back_to_details">Vissza a részletekhez</string>
     <string name="pause_as_character">mint %1$s</string>
 

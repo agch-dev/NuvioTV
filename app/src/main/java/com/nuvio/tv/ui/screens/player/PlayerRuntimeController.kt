@@ -561,6 +561,11 @@ class PlayerRuntimeController(
     internal var metaGenres: List<String> = emptyList()
     internal var metaCountry: String? = null
     internal var metaFetchJob: Job? = null
+    internal var inSightCastJob: Job? = null
+    /** The title and episode the InSight cast was loaded for; a different one loads it again. */
+    internal var inSightCastKey: String? = null
+    /** Playback was running when a Person page was opened from InSight, so it resumes on return. */
+    internal var resumePlaybackAfterPersonPage: Boolean = false
     internal var nextEpisodeVideo: Video? = null
     internal var nextEpisodePreloadJob: Job? = null
     internal var nextEpisodePreloadTriggered: Boolean = false

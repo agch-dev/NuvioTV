@@ -2153,6 +2153,9 @@
 
     <string name="pause_you_are_watching">Gledate</string>
     <string name="pause_cast_label">Glumci</string>
+    <string name="player_insight_in_this_scene">U ovoj sceni</string>
+    <string name="player_insight_loading_cast">Učitavanje glumaca…</string>
+    <string name="player_insight_no_cast">Nema podataka o glumcima</string>
     <string name="pause_back_to_details">Nazad na detalje</string>
     <string name="pause_as_character">kao %1$s</string>
 

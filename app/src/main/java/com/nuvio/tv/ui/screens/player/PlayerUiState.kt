@@ -182,6 +182,8 @@ data class PlayerUiState(
     val episodeStreamsEpisode: Int? = null,
     val episodeStreamsTitle: String? = null,
     val showPartyPanel: Boolean = false,
+    val showInSightPanel: Boolean = false,
+    val inSight: InSightPanelState = InSightPanelState(),
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)
@@ -410,6 +412,8 @@ sealed class PlayerEvent {
     data object OnDismissSourcesPanel : PlayerEvent()
     data object OnShowPartyPanel : PlayerEvent()
     data object OnDismissPartyPanel : PlayerEvent()
+    data object OnShowInSightPanel : PlayerEvent()
+    data object OnDismissInSightPanel : PlayerEvent()
     data object OnReloadSourceStreams : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()

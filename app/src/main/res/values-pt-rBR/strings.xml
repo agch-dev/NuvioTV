@@ -2014,6 +2014,9 @@
 
     <string name="pause_you_are_watching">Você está assistindo</string>
     <string name="pause_cast_label">Elenco</string>
+    <string name="player_insight_in_this_scene">Nesta cena</string>
+    <string name="player_insight_loading_cast">Carregando elenco…</string>
+    <string name="player_insight_no_cast">Nenhuma informação de elenco</string>
     <string name="pause_back_to_details">Voltar para detalhes</string>
     <string name="pause_as_character">como %1$s</string>
 

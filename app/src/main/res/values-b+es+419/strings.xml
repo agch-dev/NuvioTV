@@ -2124,6 +2124,9 @@
 
     <string name="pause_you_are_watching">Estás viendo</string>
     <string name="pause_cast_label">Elenco</string>
+    <string name="player_insight_in_this_scene">En esta escena</string>
+    <string name="player_insight_loading_cast">Cargando reparto…</string>
+    <string name="player_insight_no_cast">No hay información del reparto</string>
     <string name="pause_back_to_details">Volver a detalles</string>
     <string name="pause_as_character">como %1$s</string>
 

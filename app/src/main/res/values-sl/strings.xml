@@ -1259,6 +1259,9 @@
 	<!-- PauseOverlay -->
     <string name="pause_you_are_watching">Gledate</string>
     <string name="pause_cast_label">Zasedba</string>
+    <string name="player_insight_in_this_scene">V tem prizoru</string>
+    <string name="player_insight_loading_cast">Nalaganje igralske zasedbe…</string>
+    <string name="player_insight_no_cast">Ni podatkov o igralski zasedbi</string>
     <string name="pause_back_to_details">Nazaj na podrobnosti</string>
     <string name="pause_as_character">kot %1$s</string>
     <!-- PostPlayOverlay -->	

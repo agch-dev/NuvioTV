@@ -2157,6 +2157,10 @@
 
     <string name="pause_you_are_watching">You\'re watching</string>
     <string name="pause_cast_label">Cast</string>
+    <string name="player_insight" translatable="false">InSight</string>
+    <string name="player_insight_in_this_scene">In this scene</string>
+    <string name="player_insight_loading_cast">Loading cast…</string>
+    <string name="player_insight_no_cast">No cast information for this title</string>
     <string name="pause_back_to_details">Back to details</string>
     <string name="pause_as_character">as %1$s</string>
 

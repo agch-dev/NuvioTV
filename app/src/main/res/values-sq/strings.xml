@@ -1648,6 +1648,9 @@
     <string name="panel_failed_load_episodes">Ngarkimi i episodeve dështoi</string>
     <string name="pause_you_are_watching">Po shikon</string>
     <string name="pause_cast_label">Aktorët</string>
+    <string name="player_insight_in_this_scene">Në këtë skenë</string>
+    <string name="player_insight_loading_cast">Po ngarkohet kasti…</string>
+    <string name="player_insight_no_cast">Nuk ka informacion për kastin</string>
     <string name="pause_back_to_details">Kthehu te detajet</string>
     <string name="pause_as_character">si %1$s</string>
     <!-- PostPlayOverlay -->

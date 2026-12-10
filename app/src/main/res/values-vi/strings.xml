@@ -2157,6 +2157,9 @@
 
     <string name="pause_you_are_watching">Bạn đang xem</string>
     <string name="pause_cast_label">Diễn viên</string>
+    <string name="player_insight_in_this_scene">Trong cảnh này</string>
+    <string name="player_insight_loading_cast">Đang tải dàn diễn viên…</string>
+    <string name="player_insight_no_cast">Không có thông tin dàn diễn viên</string>
     <string name="pause_back_to_details">Quay lại chi tiết</string>
     <string name="pause_as_character">vai %1$s</string>
 

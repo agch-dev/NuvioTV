@@ -296,6 +296,14 @@ class PlayerViewModel @Inject constructor(
         controller.resumeForLifecycle()
     }
 
+    fun onOpenPersonPageFromInSight() {
+        controller.onOpenPersonPageFromInSight()
+    }
+
+    fun onReturnFromPersonPage() {
+        controller.onReturnFromPersonPage()
+    }
+
     fun startInitialPlaybackIfNeeded() {
         controller.startInitialPlaybackIfNeeded()
     }
