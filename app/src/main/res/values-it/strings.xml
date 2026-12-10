@@ -2166,6 +2166,9 @@
 <string name="cast_detail_born">Nato: %1$s</string>
 <string name="cast_detail_born_died">Nato: %1$s — †%2$s</string>
 <string name="cast_detail_age">età %1$d</string>
+    <string name="person_episodes_with">Episodi con %1$s</string>
+    <string name="person_episodes_regular">Cast principale</string>
+    <string name="person_episodes_unknown">TMDB non indica in quali episodi di %1$s compare %2$s.</string>
 
 <string name="catalog_see_all_from">da %1$s</string>
 <string name="catalog_see_all_empty_title">Nessun elemento disponibile</string>

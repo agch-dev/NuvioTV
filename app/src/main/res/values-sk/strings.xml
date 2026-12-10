@@ -1728,6 +1728,9 @@
     <string name="cast_detail_born">Narodený: %1$s</string>
     <string name="cast_detail_born_died">Narodený: %1$s — †%2$s</string>
     <string name="cast_detail_age">vek %1$d</string>
+    <string name="person_episodes_with">Epizódy s: %1$s</string>
+    <string name="person_episodes_regular">Hlavné obsadenie</string>
+    <string name="person_episodes_unknown">TMDB neuvádza, v ktorých epizódach %1$s hrá %2$s.</string>
 
     
     <string name="catalog_see_all_from">z %1$s</string>

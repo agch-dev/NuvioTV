@@ -69,6 +69,7 @@ import com.nuvio.tv.ui.screens.stream.StreamScreen
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
+import com.nuvio.tv.ui.screens.cast.episodes.PersonEpisodesScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
@@ -1617,6 +1618,38 @@ private fun PlaybackNavHost(
                 onBackPress = { navController.popBackStack() },
                 onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                     navController.navigate(Screen.Detail.createRoute(itemId, itemType, addonBaseUrl))
+                },
+                onNavigateToPersonEpisodes = { personId, personName, seriesId, seriesName ->
+                    navController.navigate(
+                        Screen.PersonEpisodes.createRoute(personId, personName, seriesId, seriesName)
+                    )
+                }
+            )
+        }
+
+        composable(
+            route = Screen.PersonEpisodes.route,
+            arguments = listOf(
+                navArgument("personId") { type = NavType.StringType },
+                navArgument("personName") { type = NavType.StringType },
+                navArgument("seriesId") { type = NavType.StringType },
+                navArgument("seriesName") { type = NavType.StringType }
+            )
+        ) {
+            PersonEpisodesScreen(
+                onBackPress = { navController.popBackStack() },
+                // Out of a Details page (from the player's Person page) a stream's Back would land
+                // on another title's Details: open the series' Details on the episode instead.
+                onPlayEpisode = { meta, video, _ ->
+                    navController.navigate(
+                        Screen.Detail.createRoute(
+                            itemId = meta.id,
+                            itemType = meta.apiType,
+                            returnFocusSeason = video.season,
+                            returnFocusEpisode = video.episode,
+                            returnFocusAllowSeasonAdvance = false
+                        )
+                    )
                 }
             )
         }

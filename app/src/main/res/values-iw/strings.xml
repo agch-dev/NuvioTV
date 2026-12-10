@@ -2546,6 +2546,9 @@
     <string name="cast_detail_born">תאריך לידה: %1$s</string>
     <string name="cast_detail_born_died">%1$s — †%2$s</string>
     <string name="cast_detail_age">גיל %1$d</string>
+    <string name="person_episodes_with">פרקים עם %1$s</string>
+    <string name="person_episodes_regular">צוות שחקנים ראשי</string>
+    <string name="person_episodes_unknown">TMDB לא מציין באילו פרקים של %1$s מופיע/ה %2$s.</string>
 
     <string name="catalog_see_all_from">מ-%1$s</string>
     <string name="catalog_see_all_empty_title">אין פריטים זמינים</string>

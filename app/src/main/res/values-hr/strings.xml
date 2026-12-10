@@ -2536,6 +2536,9 @@
     <string name="cast_detail_born">Datum rođenja: %1$s</string>
     <string name="cast_detail_born_died">Datum rođenja: %1$s — †%2$s</string>
     <string name="cast_detail_age">dob %1$d</string>
+    <string name="person_episodes_with">Epizode s %1$s</string>
+    <string name="person_episodes_regular">Glavna postava</string>
+    <string name="person_episodes_unknown">TMDB ne navodi u kojim se epizodama serije %1$s pojavljuje %2$s.</string>
 
     <string name="catalog_see_all_from">iz %1$s</string>
     <string name="catalog_see_all_empty_title">Nema dostupnih stavki</string>

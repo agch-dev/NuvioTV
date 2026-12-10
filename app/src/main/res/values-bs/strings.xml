@@ -1203,6 +1203,9 @@
     <string name="cast_detail_born">Rođen/a: %1$s</string>
     <string name="cast_detail_born_died">Rođen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d god.</string>
+    <string name="person_episodes_with">Epizode sa %1$s</string>
+    <string name="person_episodes_regular">Glavna postava</string>
+    <string name="person_episodes_unknown">TMDB ne navodi u kojim epizodama serije %1$s se pojavljuje %2$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">od %1$s</string>

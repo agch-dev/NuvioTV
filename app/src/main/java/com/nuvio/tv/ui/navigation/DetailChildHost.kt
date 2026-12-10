@@ -36,6 +36,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
+import com.nuvio.tv.ui.screens.cast.episodes.PersonEpisodesScreen
+import com.nuvio.tv.domain.model.Meta
+import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.resolveContentLanguage
 import java.util.WeakHashMap
 import com.nuvio.tv.ui.screens.detail.MetaDetailsScreen
 import com.nuvio.tv.ui.screens.tmdb.TmdbEntityBrowseScreen
@@ -163,9 +167,28 @@ internal fun DetailChildHost(
                             onBackPress = { childNav.popBackStack() },
                             onNavigateToDetail = { itemId, itemType, addonBaseUrl ->
                                 childNav.navigateNestedDetail(itemId, itemType, addonBaseUrl)
+                            },
+                            onNavigateToPersonEpisodes = { personId, personName, seriesId, seriesName ->
+                                childNav.navigate(
+                                    Screen.PersonEpisodes.createRoute(personId, personName, seriesId, seriesName)
+                                )
                             }
                         )
                     }
+                }
+                composable(
+                    route = Screen.PersonEpisodes.route,
+                    arguments = listOf(
+                        navArgument("personId") { type = NavType.StringType },
+                        navArgument("personName") { type = NavType.StringType },
+                        navArgument("seriesId") { type = NavType.StringType },
+                        navArgument("seriesName") { type = NavType.StringType }
+                    )
+                ) {
+                    PersonEpisodesScreen(
+                        onBackPress = { childNav.popBackStack() },
+                        onPlayEpisode = parentNavController::navigateToEpisodeStream
+                    )
                 }
                 composable(
                     route = Screen.TmdbEntityBrowse.route,
@@ -293,6 +316,15 @@ private fun NavBackStackEntry.toSavedChildRoute(): String? {
                 preferCrew = args.getBoolean("preferCrew")
             )
         }
+        Screen.PersonEpisodes.route -> {
+            val personId = args.getString("personId")?.toIntOrNull() ?: return null
+            Screen.PersonEpisodes.createRoute(
+                personId = personId,
+                personName = args.getString("personName").orEmpty(),
+                seriesId = args.getString("seriesId") ?: return null,
+                seriesName = args.getString("seriesName").orEmpty()
+            )
+        }
         Screen.TmdbEntityBrowse.route -> {
             val entityKind = args.getString("entityKind") ?: return null
             val entityName = args.getString("entityName") ?: return null
@@ -401,5 +433,26 @@ internal fun NavHostController.navigateToDetailStream(
             returnToDetailOnBack = contentType.equals("series", ignoreCase = true),
             contentLanguage = contentLanguage
         )
+    )
+}
+
+/** Plays an episode of [meta] as the series page does. */
+internal fun NavHostController.navigateToEpisodeStream(meta: Meta, video: Video, manualSelection: Boolean) {
+    navigateToDetailStream(
+        videoId = video.id,
+        contentType = meta.apiType,
+        contentId = meta.id,
+        title = meta.name,
+        poster = video.thumbnail ?: meta.poster,
+        backdrop = meta.backdropUrl,
+        logo = meta.logo,
+        season = video.season,
+        episode = video.episode,
+        episodeName = video.title,
+        genres = null,
+        year = null,
+        runtime = video.runtime,
+        contentLanguage = meta.resolveContentLanguage(),
+        manualSelection = manualSelection
     )
 }

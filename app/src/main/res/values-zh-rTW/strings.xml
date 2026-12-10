@@ -2240,6 +2240,9 @@
     <string name="cast_detail_born">出生：%1$s</string>
     <string name="cast_detail_born_died">出生：%1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d 歲</string>
+    <string name="person_episodes_with">%1$s 參演的集數</string>
+    <string name="person_episodes_regular">主要演員</string>
+    <string name="person_episodes_unknown">TMDB 未列出 %2$s 參演了 %1$s 的哪些集數。</string>
 
     <string name="catalog_see_all_from">來自 %1$s</string>
     <string name="catalog_see_all_empty_title">沒有可用的項目</string>

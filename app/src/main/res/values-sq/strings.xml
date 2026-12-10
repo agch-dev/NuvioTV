@@ -1982,6 +1982,9 @@
     <string name="cast_detail_born">Lindur: %1$s</string>
     <string name="cast_detail_born_died">Lindur: %1$s — †%2$s</string>
     <string name="cast_detail_age">mosha %1$d</string>
+    <string name="person_episodes_with">Episode me %1$s</string>
+    <string name="person_episodes_regular">Kasti kryesor</string>
+    <string name="person_episodes_unknown">TMDB nuk tregon në cilat episode të %1$s shfaqet %2$s.</string>
     <string name="catalog_see_all_from">nga %1$s</string>
     <string name="catalog_see_all_empty_title">Nuk ka artikuj të disponueshëm</string>
     <string name="catalog_see_all_empty_subtitle">Provo një katalog tjetër ose kontrollo përsëri më vonë</string>

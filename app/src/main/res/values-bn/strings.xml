@@ -2225,6 +2225,9 @@
     <string name="cast_detail_born">জন্ম: %1$s</string>
     <string name="cast_detail_born_died">জন্ম: %1$s — †%2$s</string>
     <string name="cast_detail_age">বয়স %1$d</string>
+    <string name="person_episodes_with">%1$s-এর সাথে পর্বগুলি</string>
+    <string name="person_episodes_regular">প্রধান অভিনয়শিল্পী</string>
+    <string name="person_episodes_unknown">%1$s-এর কোন পর্বে %2$s আছেন, TMDB তা জানায় না।</string>
     <string name="catalog_see_all_from">%1$s থেকে</string>
     <string name="catalog_see_all_empty_title">কোনো আইটেম উপলব্ধ নেই</string>
     <string name="catalog_see_all_empty_subtitle">ভিন্ন একটি ক্যাটালগ চেষ্টা করুন বা পরে আবার দেখুন</string>

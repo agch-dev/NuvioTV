@@ -2275,6 +2275,9 @@
     <string name="cast_detail_born">تاريخ الميلاد: %1$s</string>
     <string name="cast_detail_born_died">تاريخ الميلاد: %1$s — الوفاة: %2$s</string>
     <string name="cast_detail_age">العمر %1$d</string>
+    <string name="person_episodes_with">حلقات مع %1$s</string>
+    <string name="person_episodes_regular">طاقم التمثيل الرئيسي</string>
+    <string name="person_episodes_unknown">لا يذكر TMDB الحلقات التي يظهر فيها %2$s من %1$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">من %1$s</string>

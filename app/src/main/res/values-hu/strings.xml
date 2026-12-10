@@ -2548,6 +2548,9 @@
     <string name="cast_detail_born">Született: %1$s</string>
     <string name="cast_detail_born_died">Született: %1$s – † %2$s</string>
     <string name="cast_detail_age">%1$d éves</string>
+    <string name="person_episodes_with">Epizódok vele: %1$s</string>
+    <string name="person_episodes_regular">Főszereplő</string>
+    <string name="person_episodes_unknown">A TMDB nem jelzi, hogy %2$s a(z) %1$s mely epizódjaiban szerepel.</string>
 
     <string name="catalog_see_all_from">innen: %1$s</string>
     <string name="catalog_see_all_empty_title">Nincsenek elérhető elemek</string>

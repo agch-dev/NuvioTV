@@ -2482,6 +2482,9 @@
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
+    <string name="person_episodes_with">Epizodai su %1$s</string>
+    <string name="person_episodes_regular">Pagrindiniai aktoriai</string>
+    <string name="person_episodes_unknown">TMDB nenurodo, kuriuose %1$s epizoduose vaidina %2$s.</string>
     <string name="update_available">Yra atnaujinimas</string>
     <string name="update_downloading_progress">Atsisiunčiama %1$d%%</string>
     <string name="update_preparing_download">Ruošiamasi atsisiųsti</string>

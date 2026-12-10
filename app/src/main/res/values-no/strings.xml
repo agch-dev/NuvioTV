@@ -1035,6 +1035,9 @@
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>
+    <string name="person_episodes_with">Episoder med %1$s</string>
+    <string name="person_episodes_regular">Hovedrolle</string>
+    <string name="person_episodes_unknown">TMDB oppgir ikke hvilke episoder av %1$s %2$s er med i.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">fra %1$s</string>

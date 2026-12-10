@@ -2313,6 +2313,9 @@
   <string name="cast_detail_born">Γεννήθηκε: %1$s</string>
   <string name="cast_detail_born_died">Γεννήθηκε: %1$s — †%2$s</string>
   <string name="cast_detail_age">ηλικία %1$d</string>
+    <string name="person_episodes_with">Επεισόδια με %1$s</string>
+    <string name="person_episodes_regular">Κύριο καστ</string>
+    <string name="person_episodes_unknown">Το TMDB δεν αναφέρει σε ποια επεισόδια του %1$s εμφανίζεται %2$s.</string>
   <!-- CatalogSeeAllScreen -->
   <string name="catalog_see_all_from">από %1$s</string>
   <string name="catalog_see_all_empty_title">Δεν υπάρχουν διαθέσιμα στοιχεία</string>

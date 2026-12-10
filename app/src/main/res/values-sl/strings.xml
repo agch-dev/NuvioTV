@@ -1467,6 +1467,9 @@
     <string name="cast_detail_born">Rojen/a: %1$s</string>
 	<string name="cast_detail_born_died">Rojen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">starost %1$d</string>
+    <string name="person_episodes_with">Epizode z: %1$s</string>
+    <string name="person_episodes_regular">Glavna zasedba</string>
+    <string name="person_episodes_unknown">TMDB ne navaja, v katerih epizodah serije %1$s nastopa %2$s.</string>
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">od %1$s</string>
     <string name="catalog_see_all_empty_title">Ni elementov na voljo</string>

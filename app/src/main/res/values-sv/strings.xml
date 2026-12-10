@@ -2559,6 +2559,9 @@
     <string name="cast_detail_born">Född: %1$s</string>
     <string name="cast_detail_born_died">Född: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d år</string>
+    <string name="person_episodes_with">Avsnitt med %1$s</string>
+    <string name="person_episodes_regular">Huvudroll</string>
+    <string name="person_episodes_unknown">TMDB anger inte vilka avsnitt av %1$s som %2$s medverkar i.</string>
 
     <!-- Missing: Update -->
     <string name="update_checking">Söker efter uppdateringar…</string>

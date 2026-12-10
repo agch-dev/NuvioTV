@@ -2450,6 +2450,9 @@
     <string name="cast_detail_born">Doğum: %1$s</string>
     <string name="cast_detail_born_died">Doğum: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d yaşında</string>
+    <string name="person_episodes_with">%1$s ile bölümler</string>
+    <string name="person_episodes_regular">Ana kadro</string>
+    <string name="person_episodes_unknown">TMDB, %2$s adlı kişinin %1$s dizisinin hangi bölümlerinde yer aldığını belirtmiyor.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">Kaynak: %1$s</string>

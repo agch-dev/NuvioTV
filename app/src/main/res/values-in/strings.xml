@@ -1715,6 +1715,9 @@
     <string name="cast_detail_born">Lahir: %1$s</string>
     <string name="cast_detail_born_died">Lahir: %1$s — †%2$s</string>
     <string name="cast_detail_age">usia %1$d</string>
+    <string name="person_episodes_with">Episode dengan %1$s</string>
+    <string name="person_episodes_regular">Pemeran utama</string>
+    <string name="person_episodes_unknown">TMDB tidak mencantumkan episode %1$s mana saja yang menampilkan %2$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">dari %1$s</string>

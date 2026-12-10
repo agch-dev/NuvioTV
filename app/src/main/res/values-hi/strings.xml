@@ -915,6 +915,9 @@
     <string name="cast_detail_error">कुछ गलत हो गया</string>
     <string name="cast_detail_retry">फिर से कोशिश करें</string>
     <string name="cast_detail_filmography">फिल्मोग्राफी</string>
+    <string name="person_episodes_with">%1$s वाले एपिसोड</string>
+    <string name="person_episodes_regular">मुख्य कलाकार</string>
+    <string name="person_episodes_unknown">TMDB यह नहीं बताता कि %1$s के किन एपिसोड में %2$s हैं।</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s से</string>
