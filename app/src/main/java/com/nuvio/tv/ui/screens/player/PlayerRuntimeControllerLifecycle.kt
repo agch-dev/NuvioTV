@@ -14,6 +14,8 @@ internal fun PlayerRuntimeController.releasePlayer(
     flushPlaybackState: Boolean,
     keepTorrentStream: Boolean = false
 ) {
+    // Before anything touches the player: mpv's frame grab must not race its release.
+    closeInSightForPlayerChange()
     if (flushPlaybackState) cancelStreamFallback()
     logScrobbleDiagnostic("release_player", "flushPlaybackState=$flushPlaybackState")
 

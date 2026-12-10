@@ -1262,6 +1262,11 @@
     <string name="player_insight_in_this_scene">V tem prizoru</string>
     <string name="player_insight_loading_cast">Nalaganje igralske zasedbe…</string>
     <string name="player_insight_no_cast">Ni podatkov o igralski zasedbi</string>
+    <string name="playback_insight_recognize_actors">Prepoznaj igralce</string>
+    <string name="playback_insight_recognize_actors_sub">InSight pokaže, kdo je na zaslonu. Modeli obrazov (približno 10 MB) se prenesejo ob prvi uporabi.</string>
+    <string name="licenses_attributions_actor_recognition_title">Prepoznavanje igralcev InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Ob prvi uporabi prepoznavanje igralcev prenese dva modela iz OpenCV Zoo: YuNet za zaznavanje obrazov (MIT, Shiqi Yu) in SFace int8 za prepoznavanje obrazov (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Prepoznavanje igralcev izvaja modele obrazov v OpenCV 4.12 (Apache-2.0, ekipa OpenCV).</string>
     <string name="pause_back_to_details">Nazaj na podrobnosti</string>
     <string name="pause_as_character">kot %1$s</string>
     <!-- PostPlayOverlay -->	

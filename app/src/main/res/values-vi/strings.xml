@@ -2160,6 +2160,11 @@
     <string name="player_insight_in_this_scene">Trong cảnh này</string>
     <string name="player_insight_loading_cast">Đang tải dàn diễn viên…</string>
     <string name="player_insight_no_cast">Không có thông tin dàn diễn viên</string>
+    <string name="playback_insight_recognize_actors">Nhận diện diễn viên</string>
+    <string name="playback_insight_recognize_actors_sub">InSight cho biết ai đang có mặt trên màn hình. Các mô hình khuôn mặt (khoảng 10 MB) được tải xuống ở lần đầu.</string>
+    <string name="licenses_attributions_actor_recognition_title">Nhận diện diễn viên InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Ở lần dùng đầu tiên, tính năng nhận diện diễn viên tải hai mô hình từ OpenCV Zoo: YuNet để phát hiện khuôn mặt (MIT, Shiqi Yu) và SFace int8 để nhận diện khuôn mặt (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Tính năng nhận diện diễn viên chạy các mô hình khuôn mặt trên OpenCV 4.12 (Apache-2.0, nhóm OpenCV).</string>
     <string name="pause_back_to_details">Quay lại chi tiết</string>
     <string name="pause_as_character">vai %1$s</string>
 

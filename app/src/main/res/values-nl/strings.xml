@@ -2111,6 +2111,11 @@
     <string name="player_insight_in_this_scene">In deze scène</string>
     <string name="player_insight_loading_cast">Cast laden…</string>
     <string name="player_insight_no_cast">Geen castinformatie</string>
+    <string name="playback_insight_recognize_actors">Acteurs herkennen</string>
+    <string name="playback_insight_recognize_actors_sub">InSight toont wie er in beeld is. De gezichtsmodellen (ongeveer 10 MB) worden de eerste keer gedownload.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight-acteursherkenning</string>
+    <string name="licenses_attributions_actor_recognition_body">Bij het eerste gebruik downloadt acteursherkenning twee modellen uit de OpenCV Zoo: YuNet voor gezichtsdetectie (MIT, Shiqi Yu) en SFace int8 voor gezichtsherkenning (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Acteursherkenning draait zijn gezichtsmodellen op OpenCV 4.12 (Apache-2.0, OpenCV-team).</string>
     <string name="pause_back_to_details">Terug naar details</string>
     <string name="pause_as_character">als %1$s</string>
 

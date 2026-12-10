@@ -1527,6 +1527,11 @@
     <string name="player_insight_in_this_scene">I denne scene</string>
     <string name="player_insight_loading_cast">Indlæser medvirkende…</string>
     <string name="player_insight_no_cast">Ingen oplysninger om medvirkende</string>
+    <string name="playback_insight_recognize_actors">Genkend skuespillere</string>
+    <string name="playback_insight_recognize_actors_sub">InSight viser, hvem der er på skærmen. Ansigtsmodellerne (ca. 10 MB) hentes første gang.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight-genkendelse af skuespillere</string>
+    <string name="licenses_attributions_actor_recognition_body">Ved første brug henter genkendelse af skuespillere to modeller fra OpenCV Zoo: YuNet til ansigtsregistrering (MIT, Shiqi Yu) og SFace int8 til ansigtsgenkendelse (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Genkendelse af skuespillere kører sine ansigtsmodeller på OpenCV 4.12 (Apache-2.0, OpenCV-teamet).</string>
     <string name="pause_back_to_details">Tilbage til detaljer</string>
     <string name="pause_as_character">som %1$s</string>
 

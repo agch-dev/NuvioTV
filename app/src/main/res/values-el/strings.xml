@@ -1958,6 +1958,11 @@
   <string name="player_insight_in_this_scene">Σε αυτή τη σκηνή</string>
   <string name="player_insight_loading_cast">Φόρτωση ηθοποιών…</string>
   <string name="player_insight_no_cast">Δεν υπάρχουν πληροφορίες για τους ηθοποιούς</string>
+    <string name="playback_insight_recognize_actors">Αναγνώριση ηθοποιών</string>
+    <string name="playback_insight_recognize_actors_sub">Το InSight δείχνει ποιος είναι στην οθόνη. Τα μοντέλα προσώπων (περίπου 10 MB) λαμβάνονται την πρώτη φορά.</string>
+    <string name="licenses_attributions_actor_recognition_title">Αναγνώριση ηθοποιών InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Στην πρώτη χρήση, η αναγνώριση ηθοποιών λαμβάνει δύο μοντέλα από το OpenCV Zoo: YuNet για ανίχνευση προσώπων (MIT, Shiqi Yu) και SFace int8 για αναγνώριση προσώπων (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Η αναγνώριση ηθοποιών εκτελεί τα μοντέλα προσώπων στο OpenCV 4.12 (Apache-2.0, ομάδα OpenCV).</string>
   <string name="pause_back_to_details">Επιστροφή σε λεπτομέρειες</string>
   <string name="pause_as_character">ως %1$s</string>
   <!-- PostPlayOverlay -->
