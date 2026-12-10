@@ -1854,6 +1854,9 @@
 <string name="search_voice_unavailable">La ricerca vocale non è disponibile per questo dispositivo.</string>
 <string name="search_no_results_title">Nessun risultato</string>
 <string name="search_no_results_subtitle">Prova a cercare con parole chiave diverse</string>
+    <string name="search_people_title">Persone</string>
+    <string name="search_people_department_acting">Recitazione</string>
+    <string name="search_people_department_writing">Sceneggiatura</string>
 <string name="search_error_no_catalogs">Nessun catalogo ricercabile trovato negli addon installati</string>
 
 <string name="library_syncing">Sincronizzazione libreria Trakt\u2026</string>
@@ -2160,9 +2163,26 @@
 <string name="cast_detail_error">Qualcosa è andato storto</string>
 <string name="cast_detail_retry">Riprova</string>
 <string name="cast_detail_filmography">Filmografia</string>
+<string name="cast_detail_from_your_history">Dalla tua cronologia</string>
+<string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d di %2$d titoli</string>
+    <string name="person_completion_next_one">Ancora 1 titolo per %1$s</string>
+    <string name="person_completion_next_many">Ancora %1$d titoli per %2$s</string>
+    <string name="person_completion_done">Hai visto tutto</string>
+    <string name="person_completion_left_one">Manca 1 titolo per completare</string>
+    <string name="person_completion_left_many">Mancano %1$d titoli per completare</string>
+    <string name="person_completion_episodes_left">%1$d ep. rimasti</string>
+    <string name="person_completion_curious">Curioso</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Completista</string>
+    <string name="person_completion_rail">Da completare</string>
 <string name="cast_detail_born">Nato: %1$s</string>
 <string name="cast_detail_born_died">Nato: %1$s — †%2$s</string>
 <string name="cast_detail_age">età %1$d</string>
+    <string name="person_episodes_with">Episodi con %1$s</string>
+    <string name="person_episodes_regular">Cast principale</string>
+    <string name="person_episodes_unknown">TMDB non indica in quali episodi di %1$s compare %2$s.</string>
 
 <string name="catalog_see_all_from">da %1$s</string>
 <string name="catalog_see_all_empty_title">Nessun elemento disponibile</string>

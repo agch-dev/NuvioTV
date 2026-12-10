@@ -1032,9 +1032,26 @@
     <string name="cast_detail_error">Noe gikk galt</string>
     <string name="cast_detail_retry">Prøv igjen</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Fra historikken din</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d av %2$d titler</string>
+    <string name="person_completion_next_one">1 tittel til for %1$s</string>
+    <string name="person_completion_next_many">%1$d titler til for %2$s</string>
+    <string name="person_completion_done">Du har sett alt</string>
+    <string name="person_completion_left_one">1 tittel igjen</string>
+    <string name="person_completion_left_many">%1$d titler igjen</string>
+    <string name="person_completion_episodes_left">%1$d ep. igjen</string>
+    <string name="person_completion_curious">Nysgjerrig</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Komplettist</string>
+    <string name="person_completion_rail">Igjen å se</string>
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>
+    <string name="person_episodes_with">Episoder med %1$s</string>
+    <string name="person_episodes_regular">Hovedrolle</string>
+    <string name="person_episodes_unknown">TMDB oppgir ikke hvilke episoder av %1$s %2$s er med i.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">fra %1$s</string>
@@ -1120,4 +1137,7 @@
     <string name="watchlist_removed">Fjernet fra ønskelisten</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>
     <string name="playback_player_auto_desc">ExoPlayer for filmer og serier · MPV for anime</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skuespill</string>
+    <string name="search_people_department_writing">Manus</string>
 </resources>

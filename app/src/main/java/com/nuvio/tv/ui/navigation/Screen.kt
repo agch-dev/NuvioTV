@@ -219,6 +219,17 @@ sealed class Screen(val route: String) {
         }
     }
 
+    /** The episodes of a series a person is in, from a series card on their Person page. */
+    data object PersonEpisodes : Screen("person_episodes/{personId}/{personName}/{seriesId}/{seriesName}") {
+        private fun encode(value: String): String =
+            URLEncoder.encode(value, "UTF-8").replace("+", "%20")
+
+        fun createRoute(personId: Int, personName: String, seriesId: String, seriesName: String): String =
+            // A path segment can't be empty: a blank name goes as a space.
+            "person_episodes/$personId/${encode(personName.ifEmpty { " " })}/${encode(seriesId)}/" +
+                encode(seriesName.ifEmpty { " " })
+    }
+
     data object TmdbEntityBrowse : Screen(
         "tmdb_entity_browse/{entityKind}/{entityId}/{entityName}?sourceType={sourceType}"
     ) {

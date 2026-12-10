@@ -1569,6 +1569,9 @@
     <string name="search_voice_unavailable">Голосовий пошук недоступний на цьому пристрої.</string>
     <string name="search_no_results_title">Немає результатів</string>
     <string name="search_no_results_subtitle">Спробуйте пошукати з іншими ключовими словами</string>
+    <string name="search_people_title">Люди</string>
+    <string name="search_people_department_acting">Акторська гра</string>
+    <string name="search_people_department_writing">Сценарій</string>
     <string name="search_error_no_catalogs">У встановлених адонах немає каталогів для пошуку</string>
 
     <string name="library_syncing">Синхронізація бібліотеки Trakt\u2026</string>
@@ -1792,9 +1795,26 @@
     <string name="cast_detail_error">Щось пішло не так</string>
     <string name="cast_detail_retry">Повторити</string>
     <string name="cast_detail_filmography">Фільмографія</string>
+    <string name="cast_detail_from_your_history">З вашої історії</string>
+    <string name="cast_detail_history_watched_episodes">%1$d еп.</string>
+    <string name="person_completion_titles">%1$d з %2$d тайтлів</string>
+    <string name="person_completion_next_one">Ще 1 тайтл до «%1$s»</string>
+    <string name="person_completion_next_many">Ще %1$d до «%2$s»</string>
+    <string name="person_completion_done">Ви переглянули все</string>
+    <string name="person_completion_left_one">Залишився 1 тайтл</string>
+    <string name="person_completion_left_many">Залишилося %1$d</string>
+    <string name="person_completion_episodes_left">зал. %1$d еп.</string>
+    <string name="person_completion_curious">Допитливий</string>
+    <string name="person_completion_fan">Фанат</string>
+    <string name="person_completion_superfan">Суперфанат</string>
+    <string name="person_completion_completionist">Колекціонер</string>
+    <string name="person_completion_rail">Додивитися</string>
     <string name="cast_detail_born">Народився: %1$s</string>
     <string name="cast_detail_born_died">Роки життя: %1$s — †%2$s</string>
     <string name="cast_detail_age">вік %1$d</string>
+    <string name="person_episodes_with">Епізоди з %1$s</string>
+    <string name="person_episodes_regular">Основний склад</string>
+    <string name="person_episodes_unknown">TMDB не вказує, в яких епізодах %1$s знімається %2$s.</string>
 
     <string name="catalog_see_all_from">з %1$s</string>
     <string name="catalog_see_all_empty_title">Немає доступних елементів</string>

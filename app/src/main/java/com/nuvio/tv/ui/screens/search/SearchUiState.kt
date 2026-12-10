@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
 import androidx.compose.runtime.Immutable
+import com.nuvio.tv.core.tmdb.PersonSearchResult
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.DiscoverLocation
@@ -47,7 +48,9 @@ data class SearchUiState(
     val posterCardHeightDp: Int = 189,
     val posterCardCornerRadiusDp: Int = 12,
     val recentSearches: List<String> = emptyList(),
-    val suggestions: List<String> = emptyList()
+    val suggestions: List<String> = emptyList(),
+    /** People matching [submittedQuery], for the row above the titles. Empty hides the row. */
+    val people: List<PersonSearchResult> = emptyList()
 )
 
 @Immutable

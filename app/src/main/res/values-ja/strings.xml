@@ -2077,6 +2077,9 @@
     <string name="search_voice_unavailable">このデバイスでは音声検索は利用できません</string>
     <string name="search_no_results_title">結果なし</string>
     <string name="search_no_results_subtitle">別のキーワードで検索してみてください</string>
+    <string name="search_people_title">人物</string>
+    <string name="search_people_department_acting">出演</string>
+    <string name="search_people_department_writing">脚本</string>
     <string name="search_error_no_catalogs">インストール済みアドオンに検索可能なカタログがありません</string>
 
     <string name="library_syncing">Traktライブラリを同期中\u2026</string>
@@ -2386,9 +2389,26 @@
     <string name="cast_detail_error">エラーが発生しました</string>
     <string name="cast_detail_retry">再試行</string>
     <string name="cast_detail_filmography">出演作品</string>
+    <string name="cast_detail_from_your_history">視聴履歴から</string>
+    <string name="cast_detail_history_watched_episodes">%1$d話</string>
+    <string name="person_completion_titles">%1$d / %2$d 作品</string>
+    <string name="person_completion_next_one">%1$sまであと1作品</string>
+    <string name="person_completion_next_many">%2$sまであと%1$d作品</string>
+    <string name="person_completion_done">すべて視聴済みです</string>
+    <string name="person_completion_left_one">コンプリートまであと1作品</string>
+    <string name="person_completion_left_many">コンプリートまであと%1$d作品</string>
+    <string name="person_completion_episodes_left">残り%1$d話</string>
+    <string name="person_completion_curious">ビギナー</string>
+    <string name="person_completion_fan">ファン</string>
+    <string name="person_completion_superfan">スーパーファン</string>
+    <string name="person_completion_completionist">コンプリート</string>
+    <string name="person_completion_rail">未視聴の作品</string>
     <string name="cast_detail_born">生年月日: %1$s</string>
     <string name="cast_detail_born_died">生年月日: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d歳</string>
+    <string name="person_episodes_with">%1$s の出演エピソード</string>
+    <string name="person_episodes_regular">メインキャスト</string>
+    <string name="person_episodes_unknown">TMDB には %2$s が %1$s のどのエピソードに出演しているかの情報がありません。</string>
 
     <string name="catalog_see_all_from">%1$s より</string>
     <string name="catalog_see_all_empty_title">利用可能なアイテムがありません</string>

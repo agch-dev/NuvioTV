@@ -2208,6 +2208,9 @@
     <string name="search_voice_unavailable">A hangalapú keresés nem érhető el ezen az eszközön.</string>
     <string name="search_no_results_title">Nincs találat</string>
     <string name="search_no_results_subtitle">Próbálkozz más kulcsszavakkal</string>
+    <string name="search_people_title">Személyek</string>
+    <string name="search_people_department_acting">Színészet</string>
+    <string name="search_people_department_writing">Forgatókönyv</string>
     <string name="search_error_no_catalogs">Nincsenek kereshető katalógusok a telepített kiegészítőkben</string>
 
     <string name="library_syncing">Trakt könyvtár szinkronizálása...</string>
@@ -2541,10 +2544,27 @@
     <string name="cast_detail_error">Valami hiba történt</string>
     <string name="cast_detail_retry">Újra</string>
     <string name="cast_detail_filmography">Filmográfia</string>
+    <string name="cast_detail_from_your_history">Az előzményeidből</string>
+    <string name="cast_detail_history_watched_episodes">%1$d rész</string>
+    <string name="person_completion_titles">%1$d / %2$d cím</string>
+    <string name="person_completion_next_one">Még 1 cím a(z) %1$s szintig</string>
+    <string name="person_completion_next_many">Még %1$d cím a(z) %2$s szintig</string>
+    <string name="person_completion_done">Mindent megnéztél</string>
+    <string name="person_completion_left_one">Még 1 cím van hátra</string>
+    <string name="person_completion_left_many">Még %1$d cím van hátra</string>
+    <string name="person_completion_episodes_left">%1$d ep. hátra</string>
+    <string name="person_completion_curious">Kíváncsi</string>
+    <string name="person_completion_fan">Rajongó</string>
+    <string name="person_completion_superfan">Szuperrajongó</string>
+    <string name="person_completion_completionist">Teljesítő</string>
+    <string name="person_completion_rail">Hátravan</string>
     <string name="cast_detail_filter_all">Összes</string>
     <string name="cast_detail_born">Született: %1$s</string>
     <string name="cast_detail_born_died">Született: %1$s – † %2$s</string>
     <string name="cast_detail_age">%1$d éves</string>
+    <string name="person_episodes_with">Epizódok vele: %1$s</string>
+    <string name="person_episodes_regular">Főszereplő</string>
+    <string name="person_episodes_unknown">A TMDB nem jelzi, hogy %2$s a(z) %1$s mely epizódjaiban szerepel.</string>
 
     <string name="catalog_see_all_from">innen: %1$s</string>
     <string name="catalog_see_all_empty_title">Nincsenek elérhető elemek</string>

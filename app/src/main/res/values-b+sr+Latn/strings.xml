@@ -2214,6 +2214,9 @@
     <string name="search_voice_unavailable">Glasovna pretraga nije dostupna na ovom uređaju.</string>
     <string name="search_no_results_title">Nema rezultata</string>
     <string name="search_no_results_subtitle">Pokušajte sa drugim ključnim rečima</string>
+    <string name="search_people_title">Osobe</string>
+    <string name="search_people_department_acting">Gluma</string>
+    <string name="search_people_department_writing">Scenario</string>
     <string name="search_error_no_catalogs">Nisu pronađeni pretraživi katalozi u instaliranim dodacima</string>
 
     <string name="library_syncing">Sinhronizacija Trakt biblioteke\u2026</string>
@@ -2548,10 +2551,27 @@
     <string name="cast_detail_error">Nešto je pošlo po zlu</string>
     <string name="cast_detail_retry">Pokušaj ponovo</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iz tvoje istorije</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d od %2$d naslova</string>
+    <string name="person_completion_next_one">Još 1 naslov do nivoa %1$s</string>
+    <string name="person_completion_next_many">Još %1$d naslova do nivoa %2$s</string>
+    <string name="person_completion_done">Pogledali ste sve</string>
+    <string name="person_completion_left_one">Još 1 naslov do kraja</string>
+    <string name="person_completion_left_many">Još %1$d naslova do kraja</string>
+    <string name="person_completion_episodes_left">još %1$d ep.</string>
+    <string name="person_completion_curious">Radoznao</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Kompletista</string>
+    <string name="person_completion_rail">Za završiti</string>
     <string name="cast_detail_filter_all">Sve</string>
     <string name="cast_detail_born">Rođen/a: %1$s</string>
     <string name="cast_detail_born_died">Rođen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">starost %1$d god.</string>
+    <string name="person_episodes_with">Epizode sa %1$s</string>
+    <string name="person_episodes_regular">Glavna postava</string>
+    <string name="person_episodes_unknown">TMDB ne navodi u kojim epizodama serije %1$s se pojavljuje %2$s.</string>
 
     <string name="catalog_see_all_from">iz %1$s</string>
     <string name="catalog_see_all_empty_title">Nema dostupnih stavki</string>

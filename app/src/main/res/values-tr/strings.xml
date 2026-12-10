@@ -2447,9 +2447,26 @@
     <string name="cast_detail_error">Bir şeyler ters gitti</string>
     <string name="cast_detail_retry">Tekrar Dene</string>
     <string name="cast_detail_filmography">Yapımları ve Filmografisi</string>
+    <string name="cast_detail_from_your_history">Geçmişinden</string>
+    <string name="cast_detail_history_watched_episodes">%1$d bölüm</string>
+    <string name="person_completion_titles">%1$d / %2$d yapım</string>
+    <string name="person_completion_next_one">%1$s için 1 yapım daha</string>
+    <string name="person_completion_next_many">%2$s için %1$d yapım daha</string>
+    <string name="person_completion_done">Hepsini izledin</string>
+    <string name="person_completion_left_one">Tamamlamak için 1 yapım kaldı</string>
+    <string name="person_completion_left_many">Tamamlamak için %1$d yapım kaldı</string>
+    <string name="person_completion_episodes_left">%1$d böl. kaldı</string>
+    <string name="person_completion_curious">Meraklı</string>
+    <string name="person_completion_fan">Hayran</string>
+    <string name="person_completion_superfan">Süper hayran</string>
+    <string name="person_completion_completionist">Tamamlayıcı</string>
+    <string name="person_completion_rail">Tamamlanacaklar</string>
     <string name="cast_detail_born">Doğum: %1$s</string>
     <string name="cast_detail_born_died">Doğum: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d yaşında</string>
+    <string name="person_episodes_with">%1$s ile bölümler</string>
+    <string name="person_episodes_regular">Ana kadro</string>
+    <string name="person_episodes_unknown">TMDB, %2$s adlı kişinin %1$s dizisinin hangi bölümlerinde yer aldığını belirtmiyor.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">Kaynak: %1$s</string>
@@ -2792,6 +2809,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Sonuç yok</string>
     <string name="search_no_results_subtitle">Farklı kelimelerle aramayı deneyin</string>
+    <string name="search_people_title">Kişiler</string>
+    <string name="search_people_department_acting">Oyunculuk</string>
+    <string name="search_people_department_writing">Senaryo</string>
     <string name="discover_disabled_title">Keşfet kapalı</string>
     <string name="discover_disabled_subtitle">Ayarlardan Arama Keşfet\'i açın</string>
 

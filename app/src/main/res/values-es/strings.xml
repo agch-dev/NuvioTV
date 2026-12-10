@@ -2078,6 +2078,9 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="search_voice_unavailable">La búsqueda por voz no está disponible en este dispositivo.</string>
     <string name="search_no_results_title">Sin resultados</string>
     <string name="search_no_results_subtitle">Prueba a buscar con otras palabras clave</string>
+    <string name="search_people_title">Personas</string>
+    <string name="search_people_department_acting">Interpretación</string>
+    <string name="search_people_department_writing">Guion</string>
     <string name="search_error_no_catalogs">No se encontraron catálogos con búsqueda en los complementos instalados</string>
 
     <string name="library_syncing">Sincronizando biblioteca de Trakt\u2026</string>
@@ -2387,9 +2390,26 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
     <string name="cast_detail_error">Algo salió mal</string>
     <string name="cast_detail_retry">Reintentar</string>
     <string name="cast_detail_filmography">Filmografía</string>
+    <string name="cast_detail_from_your_history">De tu historial</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d de %2$d títulos</string>
+    <string name="person_completion_next_one">Te falta 1 título para %1$s</string>
+    <string name="person_completion_next_many">Te faltan %1$d títulos para %2$s</string>
+    <string name="person_completion_done">Lo has visto todo</string>
+    <string name="person_completion_left_one">Te falta 1 título para completar</string>
+    <string name="person_completion_left_many">Te faltan %1$d títulos para completar</string>
+    <string name="person_completion_episodes_left">faltan %1$d ep.</string>
+    <string name="person_completion_curious">Curioso</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Completista</string>
+    <string name="person_completion_rail">Por completar</string>
     <string name="cast_detail_born">Nacido: %1$s</string>
     <string name="cast_detail_born_died">Nacido: %1$s — †%2$s</string>
     <string name="cast_detail_age">edad %1$d</string>
+    <string name="person_episodes_with">Episodios con %1$s</string>
+    <string name="person_episodes_regular">Reparto principal</string>
+    <string name="person_episodes_unknown">TMDB no indica en qué episodios de %1$s aparece %2$s.</string>
 
     <string name="catalog_see_all_from">de %1$s</string>
     <string name="catalog_see_all_empty_title">No hay elementos disponibles</string>

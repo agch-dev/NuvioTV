@@ -47,6 +47,9 @@ import com.nuvio.tv.domain.model.localizedMembershipTitle
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.ui.components.NuvioDialog
 
+/** A screen's own entry in the poster menu, after the standard ones. */
+data class PosterOptionsAction(val label: String, val onClick: () -> Unit)
+
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun PosterOptionsDialog(
@@ -59,7 +62,8 @@ fun PosterOptionsDialog(
     onDismiss: () -> Unit,
     onDetails: () -> Unit,
     onToggleLibrary: () -> Unit,
-    onToggleWatched: () -> Unit
+    onToggleWatched: () -> Unit,
+    extraActions: List<PosterOptionsAction> = emptyList()
 ) {
     val primaryFocusRequester = remember { FocusRequester() }
 
@@ -123,6 +127,19 @@ fun PosterOptionsDialog(
                     stringResource(R.string.hero_mark_watched)
                 }
             )
+        }
+
+        extraActions.forEach { action ->
+            Button(
+                onClick = action.onClick,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.colors(
+                    containerColor = NuvioTheme.colors.BackgroundCard,
+                    contentColor = NuvioTheme.colors.TextPrimary
+                )
+            ) {
+                Text(action.label)
+            }
         }
     }
 }
@@ -228,7 +245,9 @@ fun PosterListPickerDialog(
 fun PosterOptionsHost(
     state: PosterOptionsState,
     controller: PosterOptionsController,
-    onNavigateToDetail: (id: String, type: String, addonBaseUrl: String) -> Unit
+    onNavigateToDetail: (id: String, type: String, addonBaseUrl: String) -> Unit,
+    /** The screen's own entries for the poster in [state]; each closes the menu when picked. */
+    extraActions: @Composable (PosterOptionsState) -> List<PosterOptionsAction> = { emptyList() }
 ) {
     val target = state.target
     if (target != null) {
@@ -260,6 +279,12 @@ fun PosterOptionsHost(
                     controller.toggleMovieWatched()
                 }
                 controller.dismiss()
+            },
+            extraActions = extraActions(state).map { action ->
+                action.copy(onClick = {
+                    action.onClick()
+                    controller.dismiss()
+                })
             }
         )
     }

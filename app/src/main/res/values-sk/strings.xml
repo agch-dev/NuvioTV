@@ -1725,9 +1725,26 @@
     <string name="cast_detail_error">Niečo sa pokazilo</string>
     <string name="cast_detail_retry">Skúsiť znova</string>
     <string name="cast_detail_filmography">Filmografia</string>
+    <string name="cast_detail_from_your_history">Z vašej histórie</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d z %2$d titulov</string>
+    <string name="person_completion_next_one">Ešte 1 titul do úrovne %1$s</string>
+    <string name="person_completion_next_many">Ešte %1$d titulov do úrovne %2$s</string>
+    <string name="person_completion_done">Videli ste všetko</string>
+    <string name="person_completion_left_one">Zostáva 1 titul</string>
+    <string name="person_completion_left_many">Zostáva %1$d titulov</string>
+    <string name="person_completion_episodes_left">zostáva %1$d ep.</string>
+    <string name="person_completion_curious">Zvedavec</string>
+    <string name="person_completion_fan">Fanúšik</string>
+    <string name="person_completion_superfan">Superfanúšik</string>
+    <string name="person_completion_completionist">Kompletista</string>
+    <string name="person_completion_rail">Na dokončenie</string>
     <string name="cast_detail_born">Narodený: %1$s</string>
     <string name="cast_detail_born_died">Narodený: %1$s — †%2$s</string>
     <string name="cast_detail_age">vek %1$d</string>
+    <string name="person_episodes_with">Epizódy s: %1$s</string>
+    <string name="person_episodes_regular">Hlavné obsadenie</string>
+    <string name="person_episodes_unknown">TMDB neuvádza, v ktorých epizódach %1$s hrá %2$s.</string>
 
     
     <string name="catalog_see_all_from">z %1$s</string>
@@ -1841,6 +1858,9 @@
     
     <string name="search_no_results_title">Žiadne výsledky</string>
     <string name="search_no_results_subtitle">Skúste vyhľadávať pomocou iných kľúčových slov</string>
+    <string name="search_people_title">Ľudia</string>
+    <string name="search_people_department_acting">Herectvo</string>
+    <string name="search_people_department_writing">Scenár</string>
     <string name="discover_disabled_title">Objavovanie je vypnuté</string>
     <string name="discover_disabled_subtitle">Povoľte Objavovanie v nastaveniach Rozloženia</string>
 

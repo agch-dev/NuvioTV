@@ -5,6 +5,7 @@ import com.nuvio.tv.domain.model.WatchedItem
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 
 interface TrackingProgressProvider {
@@ -29,6 +30,12 @@ interface TrackingProgressProvider {
         get() = false
     val watchedItems: Flow<List<WatchedItem>>
         get() = flowOf(emptyList())
+
+    /**
+     * Every watched movie and episode with when it was watched, for views of the whole history
+     * (a person's "From your history"). Defaults to [watchedItems].
+     */
+    suspend fun watchHistory(): List<WatchedItem> = watchedItems.first()
 
     fun episodeProgress(contentId: String): Flow<Map<Pair<Int, Int>, WatchProgress>>
     fun airedEpisodeOrder(contentId: String): Flow<List<Pair<Int, Int>>>

@@ -1667,6 +1667,9 @@
     <string name="search_voice_unavailable">Hlasové vyhledávání není na tomto zařízení dostupné.</string>
     <string name="search_no_results_title">Žádné výsledky</string>
     <string name="search_no_results_subtitle">Zkuste hledat s jinými klíčovými slovy</string>
+    <string name="search_people_title">Lidé</string>
+    <string name="search_people_department_acting">Herectví</string>
+    <string name="search_people_department_writing">Scénář</string>
     <string name="search_error_no_catalogs">V nainstalovaných doplňcích nebyly nalezeny žádné prohledávatelné katalogy</string>
 
     <string name="library_syncing">Synchronizace knihovny Trakt…</string>
@@ -1903,9 +1906,26 @@
     <string name="cast_detail_error">Něco se pokazilo</string>
     <string name="cast_detail_retry">Opakovat</string>
     <string name="cast_detail_filmography">Filmografie</string>
+    <string name="cast_detail_from_your_history">Z vaší historie</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d z %2$d titulů</string>
+    <string name="person_completion_next_one">Ještě 1 titul k úrovni %1$s</string>
+    <string name="person_completion_next_many">Ještě %1$d titulů k úrovni %2$s</string>
+    <string name="person_completion_done">Viděli jste vše</string>
+    <string name="person_completion_left_one">Zbývá 1 titul k dokončení</string>
+    <string name="person_completion_left_many">Zbývá %1$d titulů k dokončení</string>
+    <string name="person_completion_episodes_left">zbývá %1$d ep.</string>
+    <string name="person_completion_curious">Zvědavý</string>
+    <string name="person_completion_fan">Fanoušek</string>
+    <string name="person_completion_superfan">Superfanoušek</string>
+    <string name="person_completion_completionist">Kompletista</string>
+    <string name="person_completion_rail">K dokončení</string>
     <string name="cast_detail_born">Narozen/a: %1$s</string>
     <string name="cast_detail_born_died">Narozen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">věk %1$d</string>
+    <string name="person_episodes_with">Epizody s: %1$s</string>
+    <string name="person_episodes_regular">Hlavní obsazení</string>
+    <string name="person_episodes_unknown">TMDB neuvádí, ve kterých epizodách %1$s hraje %2$s.</string>
 
     <string name="catalog_see_all_from">od %1$s</string>
     <string name="catalog_see_all_empty_title">Žádné položky nejsou k dispozici</string>

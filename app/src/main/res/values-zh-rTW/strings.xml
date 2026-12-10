@@ -1928,6 +1928,9 @@
     <string name="search_voice_unavailable">此裝置不支援語音搜尋。</string>
     <string name="search_no_results_title">無結果</string>
     <string name="search_no_results_subtitle">請嘗試使用不同的關鍵字搜尋</string>
+    <string name="search_people_title">人物</string>
+    <string name="search_people_department_acting">演出</string>
+    <string name="search_people_department_writing">編劇</string>
     <string name="search_error_no_catalogs">在已安裝的擴充套件中找不到可搜尋的目錄</string>
 
     <string name="library_syncing">正在同步 Trakt 媒體庫…</string>
@@ -2234,9 +2237,26 @@
     <string name="cast_detail_error">發生錯誤</string>
     <string name="cast_detail_retry">重試</string>
     <string name="cast_detail_filmography">作品集</string>
+    <string name="cast_detail_from_your_history">來自你的觀看紀錄</string>
+    <string name="cast_detail_history_watched_episodes">%1$d 集</string>
+    <string name="person_completion_titles">%1$d / %2$d 部作品</string>
+    <string name="person_completion_next_one">再看 1 部即可成為%1$s</string>
+    <string name="person_completion_next_many">再看 %1$d 部即可成為%2$s</string>
+    <string name="person_completion_done">你已全部看完</string>
+    <string name="person_completion_left_one">還差 1 部即可全部看完</string>
+    <string name="person_completion_left_many">還差 %1$d 部即可全部看完</string>
+    <string name="person_completion_episodes_left">還剩 %1$d 集</string>
+    <string name="person_completion_curious">初識</string>
+    <string name="person_completion_fan">影迷</string>
+    <string name="person_completion_superfan">鐵粉</string>
+    <string name="person_completion_completionist">全滿貫</string>
+    <string name="person_completion_rail">待補完</string>
     <string name="cast_detail_born">出生：%1$s</string>
     <string name="cast_detail_born_died">出生：%1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d 歲</string>
+    <string name="person_episodes_with">%1$s 參演的集數</string>
+    <string name="person_episodes_regular">主要演員</string>
+    <string name="person_episodes_unknown">TMDB 未列出 %2$s 參演了 %1$s 的哪些集數。</string>
 
     <string name="catalog_see_all_from">來自 %1$s</string>
     <string name="catalog_see_all_empty_title">沒有可用的項目</string>

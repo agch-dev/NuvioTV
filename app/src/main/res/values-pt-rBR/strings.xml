@@ -2075,6 +2075,9 @@
     <string name="search_voice_unavailable">Busca por voz indisponível neste dispositivo</string>
     <string name="search_no_results_title">Nenhum resultado</string>
     <string name="search_no_results_subtitle">Tente buscar usando outras palavras</string>
+    <string name="search_people_title">Pessoas</string>
+    <string name="search_people_department_acting">Atuação</string>
+    <string name="search_people_department_writing">Roteiro</string>
     <string name="search_error_no_catalogs">Nenhum catálogo de busca encontrado nos addons instalados</string>
 
     <string name="library_syncing">Sincronizando biblioteca Trakt\u2026</string>
@@ -2384,9 +2387,26 @@
     <string name="cast_detail_error">Algo deu errado</string>
     <string name="cast_detail_retry">Tentar novamente</string>
     <string name="cast_detail_filmography">Filmografia</string>
+    <string name="cast_detail_from_your_history">Do seu histórico</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d de %2$d títulos</string>
+    <string name="person_completion_next_one">Falta 1 título para %1$s</string>
+    <string name="person_completion_next_many">Faltam %1$d títulos para %2$s</string>
+    <string name="person_completion_done">Você assistiu a tudo</string>
+    <string name="person_completion_left_one">Falta 1 título para completar</string>
+    <string name="person_completion_left_many">Faltam %1$d títulos para completar</string>
+    <string name="person_completion_episodes_left">faltam %1$d ep.</string>
+    <string name="person_completion_curious">Curioso</string>
+    <string name="person_completion_fan">Fã</string>
+    <string name="person_completion_superfan">Superfã</string>
+    <string name="person_completion_completionist">Completista</string>
+    <string name="person_completion_rail">Para completar</string>
     <string name="cast_detail_born">Nascimento: %1$s</string>
     <string name="cast_detail_born_died">Nascimento: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d anos</string>
+    <string name="person_episodes_with">Episódios com %1$s</string>
+    <string name="person_episodes_regular">Elenco principal</string>
+    <string name="person_episodes_unknown">O TMDB não indica em quais episódios de %1$s %2$s aparece.</string>
 
     <string name="catalog_see_all_from">de %1$s</string>
     <string name="catalog_see_all_empty_title">Nada por aqui</string>

@@ -1464,9 +1464,26 @@
     <string name="cast_detail_error">Nekaj je šlo narobe</string>
 	<string name="cast_detail_retry">Poskusi znova</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iz vaše zgodovine</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d od %2$d naslovov</string>
+    <string name="person_completion_next_one">Še 1 naslov do ravni %1$s</string>
+    <string name="person_completion_next_many">Še %1$d naslovov do ravni %2$s</string>
+    <string name="person_completion_done">Ogledali ste si vse</string>
+    <string name="person_completion_left_one">Še 1 naslov do konca</string>
+    <string name="person_completion_left_many">Še %1$d naslovov do konca</string>
+    <string name="person_completion_episodes_left">še %1$d ep.</string>
+    <string name="person_completion_curious">Radoveden</string>
+    <string name="person_completion_fan">Oboževalec</string>
+    <string name="person_completion_superfan">Superoboževalec</string>
+    <string name="person_completion_completionist">Kompletist</string>
+    <string name="person_completion_rail">Za dokončanje</string>
     <string name="cast_detail_born">Rojen/a: %1$s</string>
 	<string name="cast_detail_born_died">Rojen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">starost %1$d</string>
+    <string name="person_episodes_with">Epizode z: %1$s</string>
+    <string name="person_episodes_regular">Glavna zasedba</string>
+    <string name="person_episodes_unknown">TMDB ne navaja, v katerih epizodah serije %1$s nastopa %2$s.</string>
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">od %1$s</string>
     <string name="catalog_see_all_empty_title">Ni elementov na voljo</string>
@@ -1567,6 +1584,9 @@
 	<!-- Search -->																													   
 	<string name="search_no_results_title">Ni rezultatov</string>
     <string name="search_no_results_subtitle">Poskusite iskati z drugimi ključnimi besedami</string>
+    <string name="search_people_title">Osebe</string>
+    <string name="search_people_department_acting">Igra</string>
+    <string name="search_people_department_writing">Scenarij</string>
     <string name="discover_disabled_title">Odkrivanje je onemogočeno</string>
     <string name="discover_disabled_subtitle">V nastavitvah omogočite odkrivanje</string>
 	<!-- Library -->					 

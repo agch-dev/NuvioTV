@@ -2226,6 +2226,9 @@
     <string name="search_voice_unavailable">Voice search is unavailable on this device.</string>
     <string name="search_no_results_title">No Results</string>
     <string name="search_no_results_subtitle">Try searching with different keywords</string>
+    <string name="search_people_title">People</string>
+    <string name="search_people_department_acting">Acting</string>
+    <string name="search_people_department_writing">Writing</string>
     <string name="search_error_no_catalogs">No searchable catalogs found in installed addons</string>
 
     <string name="library_syncing">Syncing Trakt library\u2026</string>
@@ -2559,10 +2562,27 @@
     <string name="cast_detail_error">Something went wrong</string>
     <string name="cast_detail_retry">Retry</string>
     <string name="cast_detail_filmography">Filmography</string>
+    <string name="cast_detail_from_your_history">From your history</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
+    <string name="person_completion_titles">%1$d of %2$d titles</string>
+    <string name="person_completion_next_one">1 more title to %1$s</string>
+    <string name="person_completion_next_many">%1$d more titles to %2$s</string>
+    <string name="person_completion_done">You\'ve watched everything</string>
+    <string name="person_completion_left_one">1 title left to complete</string>
+    <string name="person_completion_left_many">%1$d titles left to complete</string>
+    <string name="person_completion_episodes_left">%1$d ep. left</string>
+    <string name="person_completion_curious">Curious</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Completionist</string>
+    <string name="person_completion_rail">To complete</string>
     <string name="cast_detail_filter_all">All</string>
     <string name="cast_detail_born">Born: %1$s</string>
     <string name="cast_detail_born_died">Born: %1$s — †%2$s</string>
     <string name="cast_detail_age">age %1$d</string>
+    <string name="person_episodes_with">Episodes with %1$s</string>
+    <string name="person_episodes_regular">Main cast</string>
+    <string name="person_episodes_unknown">TMDB doesn\'t list which episodes of %1$s %2$s is in.</string>
 
     <string name="catalog_see_all_from">from %1$s</string>
     <string name="catalog_see_all_empty_title">No items available</string>

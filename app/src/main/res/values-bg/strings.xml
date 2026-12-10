@@ -2048,6 +2048,9 @@
     <string name="search_voice_unavailable">Гласовото търсене не е налично на това устройство.</string>
     <string name="search_no_results_title">Няма резултати</string>
     <string name="search_no_results_subtitle">Опитайте да търсите с други ключови думи</string>
+    <string name="search_people_title">Хора</string>
+    <string name="search_people_department_acting">Актьорско майсторство</string>
+    <string name="search_people_department_writing">Сценарий</string>
     <string name="search_error_no_catalogs">Няма намерени каталози за търсене в инсталираните добавки</string>
     
     <string name="library_syncing">Синхронизиране на библиотеката Trakt\u2026</string>
@@ -2357,9 +2360,26 @@
     <string name="cast_detail_error">Нещо се обърка</string>
     <string name="cast_detail_retry">Повторен опит</string>
     <string name="cast_detail_filmography">Филмография</string>
+    <string name="cast_detail_from_your_history">От историята ви</string>
+    <string name="cast_detail_history_watched_episodes">%1$d еп.</string>
+    <string name="person_completion_titles">%1$d от %2$d заглавия</string>
+    <string name="person_completion_next_one">Още 1 заглавие до %1$s</string>
+    <string name="person_completion_next_many">Още %1$d заглавия до %2$s</string>
+    <string name="person_completion_done">Изгледахте всичко</string>
+    <string name="person_completion_left_one">Остава 1 заглавие за завършване</string>
+    <string name="person_completion_left_many">Остават %1$d заглавия за завършване</string>
+    <string name="person_completion_episodes_left">остават %1$d еп.</string>
+    <string name="person_completion_curious">Любопитен</string>
+    <string name="person_completion_fan">Фен</string>
+    <string name="person_completion_superfan">Суперфен</string>
+    <string name="person_completion_completionist">Колекционер</string>
+    <string name="person_completion_rail">За завършване</string>
     <string name="cast_detail_born">Роден: %1$s</string>
     <string name="cast_detail_born_died">Роден: %1$s — †%2$s</string>
     <string name="cast_detail_age">възраст %1$d</string>
+    <string name="person_episodes_with">Епизоди с %1$s</string>
+    <string name="person_episodes_regular">Основен актьорски състав</string>
+    <string name="person_episodes_unknown">TMDB не посочва в кои епизоди на %1$s участва %2$s.</string>
     
     <string name="catalog_see_all_from">от %1$s</string>
     <string name="catalog_see_all_empty_title">Няма налични артикули</string>

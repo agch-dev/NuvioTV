@@ -1540,9 +1540,26 @@
     <string name="cast_detail_error">Es ist ein Fehler aufgetreten</string>
     <string name="cast_detail_retry">Wiederholen</string>
     <string name="cast_detail_filmography">Filmografie</string>
+    <string name="cast_detail_from_your_history">Aus deinem Verlauf</string>
+    <string name="cast_detail_history_watched_episodes">%1$d Folgen</string>
+    <string name="person_completion_titles">%1$d von %2$d Titeln</string>
+    <string name="person_completion_next_one">Noch 1 Titel bis %1$s</string>
+    <string name="person_completion_next_many">Noch %1$d Titel bis %2$s</string>
+    <string name="person_completion_done">Du hast alles gesehen</string>
+    <string name="person_completion_left_one">Noch 1 Titel offen</string>
+    <string name="person_completion_left_many">Noch %1$d Titel offen</string>
+    <string name="person_completion_episodes_left">noch %1$d Ep.</string>
+    <string name="person_completion_curious">Neugierig</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Komplettist</string>
+    <string name="person_completion_rail">Noch offen</string>
     <string name="cast_detail_born">Geboren: %1$s</string>
     <string name="cast_detail_born_died">Geboren: %1$s — †%2$s</string>
     <string name="cast_detail_age">Alter %1$d</string>
+    <string name="person_episodes_with">Folgen mit %1$s</string>
+    <string name="person_episodes_regular">Hauptbesetzung</string>
+    <string name="person_episodes_unknown">TMDB gibt nicht an, in welchen Folgen von %1$s %2$s mitspielt.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">von %1$s</string>
@@ -1655,6 +1672,9 @@
     <!-- Search -->
     <string name="search_no_results_title">keine Ergebnisse</string>
     <string name="search_no_results_subtitle">Versuche andere Suchwörter</string>
+    <string name="search_people_title">Personen</string>
+    <string name="search_people_department_acting">Schauspiel</string>
+    <string name="search_people_department_writing">Drehbuch</string>
     <string name="discover_disabled_title">Entdecken ist deaktiviert</string>
     <string name="discover_disabled_subtitle">Schalte Entdecken in den Layout-Einstellungen ein</string>
 

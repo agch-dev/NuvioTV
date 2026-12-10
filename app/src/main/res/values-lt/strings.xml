@@ -915,6 +915,20 @@
     <string name="cast_detail_error">Nepavyko įkelti informacijos</string>
     <string name="cast_detail_retry">Bandyti dar kartą</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iš jūsų istorijos</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ser.</string>
+    <string name="person_completion_titles">%1$d iš %2$d kūrinių</string>
+    <string name="person_completion_next_one">Dar 1 kūrinys iki %1$s</string>
+    <string name="person_completion_next_many">Dar %1$d kūrinių iki %2$s</string>
+    <string name="person_completion_done">Matėte viską</string>
+    <string name="person_completion_left_one">Liko 1 kūrinys</string>
+    <string name="person_completion_left_many">Liko %1$d kūrinių</string>
+    <string name="person_completion_episodes_left">liko %1$d ser.</string>
+    <string name="person_completion_curious">Smalsus</string>
+    <string name="person_completion_fan">Gerbėjas</string>
+    <string name="person_completion_superfan">Supergerbėjas</string>
+    <string name="person_completion_completionist">Komplektuotojas</string>
+    <string name="person_completion_rail">Užbaigti</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">iš %1$s</string>
@@ -2286,6 +2300,9 @@
     <string name="cd_remove_recent_search">Pašalinti %1$s iš paskutinių paieškų</string>
     <string name="search_no_results_title">Rezultatų nėra</string>
     <string name="search_no_results_subtitle">Pabandykite ieškoti pagal kitus raktažodžius</string>
+    <string name="search_people_title">Asmenys</string>
+    <string name="search_people_department_acting">Vaidyba</string>
+    <string name="search_people_department_writing">Scenarijus</string>
     <string name="search_error_no_catalogs">Įdiegtuose prieduose nerasta katalogų, kuriuose galima ieškoti</string>
     <string name="library_filter_genre">Žanras</string>
     <string name="library_filter_year">Metai</string>
@@ -2479,6 +2496,9 @@
     <string name="cast_detail_born">Gimė: %1$s</string>
     <string name="cast_detail_born_died">Gimė: %1$s — †%2$s</string>
     <string name="cast_detail_age">amžius: %1$d</string>
+    <string name="person_episodes_with">Epizodai su %1$s</string>
+    <string name="person_episodes_regular">Pagrindiniai aktoriai</string>
+    <string name="person_episodes_unknown">TMDB nenurodo, kuriuose %1$s epizoduose vaidina %2$s.</string>
     <string name="update_available">Yra atnaujinimas</string>
     <string name="update_downloading_progress">Atsisiunčiama %1$d%%</string>
     <string name="update_preparing_download">Ruošiamasi atsisiųsti</string>

@@ -1841,6 +1841,20 @@
     <string name="cast_detail_error">Något gick fel</string>
     <string name="cast_detail_retry">Försök igen</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Från din historik</string>
+    <string name="cast_detail_history_watched_episodes">%1$d avs.</string>
+    <string name="person_completion_titles">%1$d av %2$d titlar</string>
+    <string name="person_completion_next_one">1 titel till för %1$s</string>
+    <string name="person_completion_next_many">%1$d titlar till för %2$s</string>
+    <string name="person_completion_done">Du har sett allt</string>
+    <string name="person_completion_left_one">1 titel kvar</string>
+    <string name="person_completion_left_many">%1$d titlar kvar</string>
+    <string name="person_completion_episodes_left">%1$d avsn. kvar</string>
+    <string name="person_completion_curious">Nyfiken</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Komplettist</string>
+    <string name="person_completion_rail">Kvar att se</string>
     <string name="cast_detail_filter_all">Alla</string>
 
     <!-- CatalogSeeAllScreen -->
@@ -2559,6 +2573,9 @@
     <string name="cast_detail_born">Född: %1$s</string>
     <string name="cast_detail_born_died">Född: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d år</string>
+    <string name="person_episodes_with">Avsnitt med %1$s</string>
+    <string name="person_episodes_regular">Huvudroll</string>
+    <string name="person_episodes_unknown">TMDB anger inte vilka avsnitt av %1$s som %2$s medverkar i.</string>
 
     <!-- Missing: Update -->
     <string name="update_checking">Söker efter uppdateringar…</string>
@@ -2961,6 +2978,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
     <string name="search_no_results_subtitle">Försök söka med andra nyckelord</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skådespeleri</string>
+    <string name="search_people_department_writing">Manus</string>
     <string name="discover_disabled_title">Utforska är inaktiverat</string>
     <string name="discover_disabled_subtitle">Aktivera Utforska i layoutinställningarna.</string>
 

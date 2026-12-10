@@ -1,0 +1,32 @@
+{
+ "movie_results": [],
+ "person_results": [],
+ "tv_results": [
+  {
+   "adult": false,
+   "backdrop_path": "/wAFuDJfZJrnh6a1wf1Vt7PqYBvR.jpg",
+   "genre_ids": [
+    80,
+    18,
+    10759
+   ],
+   "id": 1412,
+   "origin_country": [
+    "US"
+   ],
+   "original_language": "en",
+   "original_name": "Arrow",
+   "overview": "Spoiled billionaire playboy Oliver Queen is missing and presumed dead when his yacht is lost at sea. He returns five years later a changed man, determined to clean up the city as a hooded vigilante armed with a bow.",
+   "popularity": 142.8234,
+   "poster_path": "/u8ZHFj1jC384JEkTt3vNg1DfWEb.jpg",
+   "first_air_date": "2012-10-10",
+   "softcore": false,
+   "name": "Arrow",
+   "vote_average": 6.839,
+   "vote_count": 6598,
+   "media_type": "tv"
+  }
+ ],
+ "tv_episode_results": [],
+ "tv_season_results": []
+}

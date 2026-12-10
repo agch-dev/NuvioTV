@@ -1458,9 +1458,26 @@
     <string name="cast_detail_error">Что-то пошло не так</string>
     <string name="cast_detail_retry">Повторить</string>
     <string name="cast_detail_filmography">Фильмография</string>
+    <string name="cast_detail_from_your_history">Из вашей истории</string>
+    <string name="cast_detail_history_watched_episodes">%1$d эп.</string>
+    <string name="person_completion_titles">%1$d из %2$d</string>
+    <string name="person_completion_next_one">Ещё 1 тайтл до «%1$s»</string>
+    <string name="person_completion_next_many">Ещё %1$d до «%2$s»</string>
+    <string name="person_completion_done">Вы посмотрели всё</string>
+    <string name="person_completion_left_one">Остался 1 тайтл</string>
+    <string name="person_completion_left_many">Осталось %1$d</string>
+    <string name="person_completion_episodes_left">ост. %1$d эп.</string>
+    <string name="person_completion_curious">Любопытный</string>
+    <string name="person_completion_fan">Фанат</string>
+    <string name="person_completion_superfan">Суперфанат</string>
+    <string name="person_completion_completionist">Коллекционер</string>
+    <string name="person_completion_rail">Досмотреть</string>
     <string name="cast_detail_born">Родился: %1$s</string>
     <string name="cast_detail_born_died">Годы жизни: %1$s — †%2$s</string>
     <string name="cast_detail_age">возраст %1$d</string>
+    <string name="person_episodes_with">Эпизоды с %1$s</string>
+    <string name="person_episodes_regular">Основной состав</string>
+    <string name="person_episodes_unknown">TMDB не указывает, в каких эпизодах %1$s снимается %2$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">из %1$s</string>
@@ -1577,6 +1594,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Нет результатов</string>
     <string name="search_no_results_subtitle">Попробуйте поискать с другими ключевыми словами</string>
+    <string name="search_people_title">Люди</string>
+    <string name="search_people_department_acting">Актёрская игра</string>
+    <string name="search_people_department_writing">Сценарий</string>
     <string name="discover_disabled_title">Навигатор отключен</string>
     <string name="discover_disabled_subtitle">Включите Навигатор в настройках поиска</string>
 

@@ -1575,6 +1575,9 @@
     <string name="search_voice_unavailable">Stemmesøgning er ikke tilgængelig på denne enhed.</string>
     <string name="search_no_results_title">Ingen resultater</string>
     <string name="search_no_results_subtitle">Prøv at søge med andre søgeord</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skuespil</string>
+    <string name="search_people_department_writing">Manuskript</string>
     <string name="search_error_no_catalogs">Ingen søgbare kataloger fundet i installerede addons</string>
 
     <string name="library_syncing">Synkroniserer Trakt-bibliotek\u2026</string>
@@ -1798,9 +1801,26 @@
     <string name="cast_detail_error">Noget gik galt</string>
     <string name="cast_detail_retry">Prøv igen</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Fra din historik</string>
+    <string name="cast_detail_history_watched_episodes">%1$d afs.</string>
+    <string name="person_completion_titles">%1$d af %2$d titler</string>
+    <string name="person_completion_next_one">1 titel mere til %1$s</string>
+    <string name="person_completion_next_many">%1$d titler mere til %2$s</string>
+    <string name="person_completion_done">Du har set alt</string>
+    <string name="person_completion_left_one">1 titel tilbage</string>
+    <string name="person_completion_left_many">%1$d titler tilbage</string>
+    <string name="person_completion_episodes_left">%1$d ep. tilbage</string>
+    <string name="person_completion_curious">Nysgerrig</string>
+    <string name="person_completion_fan">Fan</string>
+    <string name="person_completion_superfan">Superfan</string>
+    <string name="person_completion_completionist">Kompletist</string>
+    <string name="person_completion_rail">At fuldføre</string>
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>
+    <string name="person_episodes_with">Afsnit med %1$s</string>
+    <string name="person_episodes_regular">Hovedrolle</string>
+    <string name="person_episodes_unknown">TMDB oplyser ikke, hvilke afsnit af %1$s %2$s medvirker i.</string>
 
     <string name="catalog_see_all_from">fra %1$s</string>
     <string name="catalog_see_all_empty_title">Ingen indhold tilgængeligt</string>
