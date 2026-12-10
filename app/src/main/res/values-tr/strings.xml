@@ -2795,6 +2795,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Sonuç yok</string>
     <string name="search_no_results_subtitle">Farklı kelimelerle aramayı deneyin</string>
+    <string name="search_people_title">Kişiler</string>
+    <string name="search_people_department_acting">Oyunculuk</string>
+    <string name="search_people_department_writing">Senaryo</string>
     <string name="discover_disabled_title">Keşfet kapalı</string>
     <string name="discover_disabled_subtitle">Ayarlardan Arama Keşfet\'i açın</string>
 

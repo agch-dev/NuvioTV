@@ -1575,6 +1575,9 @@
     <string name="search_voice_unavailable">Stemmesøgning er ikke tilgængelig på denne enhed.</string>
     <string name="search_no_results_title">Ingen resultater</string>
     <string name="search_no_results_subtitle">Prøv at søge med andre søgeord</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skuespil</string>
+    <string name="search_people_department_writing">Manuskript</string>
     <string name="search_error_no_catalogs">Ingen søgbare kataloger fundet i installerede addons</string>
 
     <string name="library_syncing">Synkroniserer Trakt-bibliotek\u2026</string>

@@ -2169,6 +2169,9 @@
     <string name="search_voice_unavailable">Spraakzoeken is niet beschikbaar op dit apparaat.</string>
     <string name="search_no_results_title">Geen resultaten</string>
     <string name="search_no_results_subtitle">Probeer te zoeken met andere trefwoorden</string>
+    <string name="search_people_title">Personen</string>
+    <string name="search_people_department_acting">Acteren</string>
+    <string name="search_people_department_writing">Scenario</string>
     <string name="search_error_no_catalogs">Geen doorzoekbare catalogi gevonden in de geïnstalleerde add-ons</string>
 
     <string name="library_syncing">Trakt-bibliotheek synchroniseren\u2026</string>

@@ -2205,6 +2205,9 @@
     <string name="search_voice_unavailable">חיפוש קולי אינו זמין במכשיר זה.</string>
     <string name="search_no_results_title">אין תוצאות</string>
     <string name="search_no_results_subtitle">כדאי לנסות לחפש במילים אחרות</string>
+    <string name="search_people_title">אנשים</string>
+    <string name="search_people_department_acting">משחק</string>
+    <string name="search_people_department_writing">תסריט</string>
     <string name="search_error_no_catalogs">אף אחד מהתוספים המותקנים לא תומך בחיפוש.</string>
 
     <string name="library_syncing">מסנכרן ספריית Trakt…</string>

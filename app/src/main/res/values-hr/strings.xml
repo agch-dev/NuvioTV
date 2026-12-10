@@ -2195,6 +2195,9 @@
     <string name="search_voice_unavailable">Glasovno pretraživanje nije dostupno na ovom uređaju.</string>
     <string name="search_no_results_title">Nema rezultata</string>
     <string name="search_no_results_subtitle">Pokušaj pretraživati drugim ključnim riječima</string>
+    <string name="search_people_title">Osobe</string>
+    <string name="search_people_department_acting">Gluma</string>
+    <string name="search_people_department_writing">Scenarij</string>
     <string name="search_error_no_catalogs">U instaliranim dodacima nisu pronađeni katalozi koji se mogu pretraživati</string>
 
     <string name="library_syncing">Sinkronizacija Trakt biblioteke\u2026</string>

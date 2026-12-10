@@ -143,7 +143,8 @@ fun SearchScreen(
     viewModel: SearchViewModel = hiltViewModel(),
     onNavigateToDetail: (String, String, String) -> Unit,
     onNavigateToSeeAll: (catalogId: String, addonId: String, type: String) -> Unit = { _, _, _ -> },
-    onOpenDiscover: () -> Unit = {}
+    onOpenDiscover: () -> Unit = {},
+    onNavigateToPerson: (personId: Int, personName: String, preferCrew: Boolean) -> Unit = { _, _, _ -> }
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -174,6 +175,11 @@ fun SearchScreen(
     var restoreDiscoverFocus by rememberSaveable { mutableStateOf(false) }
     var pendingDiscoverRestoreOnResume by rememberSaveable { mutableStateOf(false) }
     val restoringSearchFocus = remember { mutableStateOf(viewModel.hasSavedSearchFocus) }
+    val peopleRowFocusRequester = remember { FocusRequester() }
+    // Back from a Person page opened here: the people row puts focus back on that person.
+    val peopleRestoreFocusToken = remember {
+        mutableIntStateOf(if (viewModel.hasSavedSearchFocus && viewModel.savedFocusPersonId != null) 1 else 0)
+    }
     val didRestoreSearchFocus = remember { mutableStateOf(false) }
     val lifecycleOwner = LocalLifecycleOwner.current
     val coroutineScope = rememberCoroutineScope()
@@ -393,17 +399,21 @@ fun SearchScreen(
         trimmedQuery.isEmpty() &&
             uiState.recentSearches.isNotEmpty()
     }
+    val showPeopleRow = !isDiscoverMode &&
+        trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
+        uiState.people.isNotEmpty()
     val canMoveToResults = remember(
         isDiscoverMode,
         uiState.discoverResults,
         trimmedSubmittedQuery,
-        uiState.catalogRows
+        uiState.catalogRows,
+        showPeopleRow
     ) {
         if (isDiscoverMode) {
             false
         } else {
             trimmedSubmittedQuery.length >= MIN_SEARCH_QUERY_LENGTH &&
-                uiState.catalogRows.any { it.items.isNotEmpty() }
+                (showPeopleRow || uiState.catalogRows.any { it.items.isNotEmpty() })
         }
     }
     val submitCurrentQuery: (String) -> Unit = { submittedQuery ->
@@ -449,6 +459,18 @@ fun SearchScreen(
             runCatching { topInputFocusRequester.requestFocus() }
             viewModel.onEvent(SearchEvent.QueryChanged(trimmedRecentQuery))
             submitCurrentQuery(trimmedRecentQuery)
+        }
+    }
+
+    // The people row is the top of the results, so moving into them lands there first.
+    LaunchedEffect(focusResults, showPeopleRow) {
+        if (focusResults && showPeopleRow) {
+            delay(80)
+            runCatching { peopleRowFocusRequester.requestFocus() }
+            focusResults = false
+            pendingFocusMoveToResultsQuery = null
+            pendingFocusMoveSawSearching = false
+            pendingFocusMoveHadExistingSearchRows = false
         }
     }
 
@@ -711,6 +733,38 @@ fun SearchScreen(
                 // instruction is wrong, and it was re-appearing on every keystroke. Neither the
                 // mobile nor the desktop client shows an equivalent message.
 
+                if (showPeopleRow) {
+                    item(key = "search_people") {
+                        SearchPeopleRow(
+                            people = uiState.people,
+                            sectionFocusRequester = peopleRowFocusRequester,
+                            upFocusRequester = lastInputFocusRequester,
+                            restorePersonId = viewModel.savedFocusPersonId,
+                            restoreFocusToken = peopleRestoreFocusToken.intValue,
+                            onRestoreFocusHandled = {
+                                peopleRestoreFocusToken.intValue = 0
+                                viewModel.savedFocusPersonId = null
+                                viewModel.hasSavedSearchFocus = false
+                                restoringSearchFocus.value = false
+                                didRestoreSearchFocus.value = true
+                            },
+                            onPersonFocused = {
+                                focusResults = false
+                                pendingFocusMoveToResultsQuery = null
+                                // Back from the row goes straight to the field.
+                                lastFocusedRowKey = SEARCH_PEOPLE_ROW_KEY
+                                focusedResultItemIndex.intValue = 0
+                            },
+                            onPersonClick = { person ->
+                                lastFocusedRowKey = SEARCH_PEOPLE_ROW_KEY
+                                saveSearchFocusForDetail(SEARCH_PEOPLE_ROW_KEY)
+                                viewModel.savedFocusPersonId = person.tmdbId
+                                onNavigateToPerson(person.tmdbId, person.name, person.prefersCrewCredits())
+                            }
+                        )
+                    }
+                }
+
                 when {
                     trimmedSubmittedQuery.length < MIN_SEARCH_QUERY_LENGTH && !hasPendingUnsubmittedQuery -> {
                         item {
@@ -797,7 +851,8 @@ fun SearchScreen(
                         }
                     }
 
-                    !uiState.isSearching && !hasPendingUnsubmittedQuery && visibleCatalogRows.isEmpty() -> {
+                    !uiState.isSearching && !hasPendingUnsubmittedQuery && visibleCatalogRows.isEmpty() &&
+                        !showPeopleRow -> {
                         item {
                             EmptyScreenState(
                                 title = stringResource(R.string.search_no_results_title),
@@ -841,7 +896,11 @@ fun SearchScreen(
                                 rowFocusRequester = rowFocusRequester,
                                 entryFocusRequester = entryFocusRequester,
                                 // Anchor Up to the field; geometric focus varies with the card.
-                                upFocusRequester = if (index == 0) lastInputFocusRequester else null,
+                                upFocusRequester = when {
+                                    index != 0 -> null
+                                    showPeopleRow -> peopleRowFocusRequester
+                                    else -> lastInputFocusRequester
+                                },
                                 listState = listState,
                                 restorerFocusedIndex = if (restoringSearchFocus.value && catalogKey == viewModel.savedFocusRowKey) {
                                     viewModel.savedFocusItemIndex
@@ -862,7 +921,7 @@ fun SearchScreen(
                                         viewModel.savedFocusItemIndex
                                     // The remembered card, not item 0. A query change clears
                                     // the map, so a new search still lands on the first item.
-                                    focusResults && index == 0 ->
+                                    focusResults && index == 0 && !showPeopleRow ->
                                         searchRowFocusedItemIndex[catalogKey] ?: 0
                                     else -> -1
                                 },

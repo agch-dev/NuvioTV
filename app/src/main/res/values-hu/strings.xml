@@ -2208,6 +2208,9 @@
     <string name="search_voice_unavailable">A hangalapú keresés nem érhető el ezen az eszközön.</string>
     <string name="search_no_results_title">Nincs találat</string>
     <string name="search_no_results_subtitle">Próbálkozz más kulcsszavakkal</string>
+    <string name="search_people_title">Személyek</string>
+    <string name="search_people_department_acting">Színészet</string>
+    <string name="search_people_department_writing">Forgatókönyv</string>
     <string name="search_error_no_catalogs">Nincsenek kereshető katalógusok a telepített kiegészítőkben</string>
 
     <string name="library_syncing">Trakt könyvtár szinkronizálása...</string>

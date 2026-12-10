@@ -2075,6 +2075,9 @@
     <string name="search_voice_unavailable">Busca por voz indisponível neste dispositivo</string>
     <string name="search_no_results_title">Nenhum resultado</string>
     <string name="search_no_results_subtitle">Tente buscar usando outras palavras</string>
+    <string name="search_people_title">Pessoas</string>
+    <string name="search_people_department_acting">Atuação</string>
+    <string name="search_people_department_writing">Roteiro</string>
     <string name="search_error_no_catalogs">Nenhum catálogo de busca encontrado nos addons instalados</string>
 
     <string name="library_syncing">Sincronizando biblioteca Trakt\u2026</string>

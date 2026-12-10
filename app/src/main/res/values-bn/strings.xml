@@ -1924,6 +1924,9 @@
     <string name="search_voice_unavailable">এই ডিভাইসে ভয়েস সার্চ উপলব্ধ নেই।</string>
     <string name="search_no_results_title">কোনো ফলাফল নেই</string>
     <string name="search_no_results_subtitle">ভিন্ন কীওয়ার্ড দিয়ে সার্চ করার চেষ্টা করুন</string>
+    <string name="search_people_title">ব্যক্তি</string>
+    <string name="search_people_department_acting">অভিনয়</string>
+    <string name="search_people_department_writing">লেখা</string>
     <string name="search_error_no_catalogs">ইনস্টল করা অ্যাডনগুলোতে কোনো সার্চযোগ্য ক্যাটালগ পাওয়া যায়নি</string>
     <string name="library_syncing">Trakt লাইব্রেরি সিঙ্ক হচ্ছে\u2026</string>
     <string name="library_title">লাইব্রেরি</string>

@@ -2154,6 +2154,9 @@
     <string name="search_voice_unavailable">A pesquisa por voz não está disponível neste dispositivo.</string>
     <string name="search_no_results_title">Sem resultados</string>
     <string name="search_no_results_subtitle">Tenta pesquisar com palavras-chave diferentes</string>
+    <string name="search_people_title">Pessoas</string>
+    <string name="search_people_department_acting">Interpretação</string>
+    <string name="search_people_department_writing">Argumento</string>
     <string name="search_error_no_catalogs">Nenhum catálogo pesquisável encontrado nas extensões instaladas</string>
 
     <string name="library_syncing">A sincronizar a biblioteca do Trakt\u2026</string>

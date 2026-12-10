@@ -2185,6 +2185,9 @@
     <string name="search_voice_unavailable">La búsqueda por voz no está disponible en este dispositivo.</string>
     <string name="search_no_results_title">Sin resultados</string>
     <string name="search_no_results_subtitle">Intenta buscar con palabras clave diferentes</string>
+    <string name="search_people_title">Personas</string>
+    <string name="search_people_department_acting">Actuación</string>
+    <string name="search_people_department_writing">Guion</string>
     <string name="search_error_no_catalogs">No se encontraron catálogos con búsqueda disponibles en los addons instalados</string>
 
     <string name="library_syncing">Sincronizando biblioteca de Trakt\u2026</string>
