@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.insight
 
 import android.graphics.Bitmap
+import android.os.Process
 import android.util.Log
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
@@ -35,8 +36,9 @@ interface FacePipeline {
  * (`docs/adr/0001-on-device-actor-recognition.md`). Alignment uses our ported [FaceAlignment].
  *
  * OpenCV's `FaceDetectorYN`/`FaceRecognizerSF` wrappers free their native side only in
- * `finalize()`, so [close] drops them and forces a collection; without that every open stacks
- * another ~25 MB set of models in native memory.
+ * `finalize()`, so [close] drops them and runs one collection and finalization; without that every
+ * open stacks another ~25 MB set of models in native memory. That happens only when the models are
+ * freed, never while sampling, and [closeInBackground] keeps it on a background-priority thread.
  */
 class OpenCvFacePipeline private constructor(
     private var detector: FaceDetectorYN?,
@@ -161,15 +163,28 @@ class OpenCvFacePipeline private constructor(
             OpenCvFacePipeline(detector, recognizer, detectLongSide)
         } catch (e: Throwable) {
             // UnsatisfiedLinkError on ABIs without OpenCV, CvException on a broken model.
+            // A wrapper created before the failure is freed by the next ordinary collection: no
+            // forced GC on the work thread while the video plays.
             Log.w(TAG, "Face models failed to load: ${e.message}")
-            collectNative()
             null
         }
 
+        /**
+         * [FacePipeline.close] on a background-priority thread of its own: it waits for a native
+         * call in flight and then collects the dropped wrappers, neither of which may hold up the
+         * caller (the player's main thread) or playback.
+         */
+        fun closeInBackground(pipeline: FacePipeline) {
+            Thread({
+                Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
+                pipeline.close()
+            }, "InSightRelease").start()
+        }
+
+        /** Once per release: the collection finds the dropped wrappers, finalization frees their native side. */
         private fun collectNative() {
             System.gc()
             System.runFinalization()
-            System.gc()
         }
     }
 }

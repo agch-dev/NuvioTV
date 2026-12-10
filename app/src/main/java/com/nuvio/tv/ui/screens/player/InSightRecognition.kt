@@ -1,28 +1,16 @@
-package com.nuvio.tv.ui.screens.player.insight
+package com.nuvio.tv.ui.screens.player
 
 import android.util.Log
 import com.nuvio.tv.core.insight.FaceModelPaths
-import com.nuvio.tv.core.insight.RecognizedActor
+import com.nuvio.tv.core.insight.RecognitionSession
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
-
-/** One InSight opening's Actor Recognition, as the player drives it. */
-internal interface InSightRecognitionSession {
-    val recognized: StateFlow<List<RecognizedActor>>
-    fun start()
-    fun onPlaybackPaused()
-    fun onPlaybackResumed()
-    fun onSeek()
-    /** Stops sampling and frees the models and the frame capture; synchronous, before the player is released. */
-    fun close()
-}
 
 /**
  * Fills InSight's "In this scene" while the panel is open, when "Recognize actors" is on.
@@ -38,14 +26,14 @@ internal class InSightRecognition(
     private val scope: CoroutineScope,
     private val isEnabled: suspend () -> Boolean,
     private val ensureModels: suspend () -> FaceModelPaths?,
-    private val openSession: (FaceModelPaths) -> InSightRecognitionSession,
-    /** The player's playing state; changes are forwarded as pause/resume. */
+    private val openSession: (FaceModelPaths) -> RecognitionSession,
+    /** The player's playing state; the first value starts the session, changes forward pause/resume. */
     private val isPlaying: Flow<Boolean>,
     private val publish: (List<MetaCastMember>) -> Unit,
     private val now: () -> Long,
 ) {
     private var job: Job? = null
-    private var session: InSightRecognitionSession? = null
+    private var session: RecognitionSession? = null
     /** When the models last failed to download; offline, each opening would otherwise try again. */
     private var modelsFailedAt: Long? = null
 
@@ -64,13 +52,24 @@ internal class InSightRecognition(
                 modelsFailedAt = null
                 val session = openSession(models)
                 this@InSightRecognition.session = session
-                session.start()
-                launch {
-                    isPlaying.distinctUntilChanged().drop(1).collect { playing ->
-                        if (playing) session.onPlaybackResumed() else session.onPlaybackPaused()
+                coroutineScope {
+                    var startedSession = false
+                    launch {
+                        isPlaying.distinctUntilChanged().collect { playing ->
+                            if (!startedSession) {
+                                startedSession = true
+                                session.start(playing)
+                            } else if (playing) {
+                                session.onPlaybackResumed()
+                            } else {
+                                session.onPlaybackPaused()
+                            }
+                        }
+                    }
+                    session.recognized.collect { actors ->
+                        publish(actors.map { InSightCast.member(it.person) })
                     }
                 }
-                session.recognized.collect { actors -> publish(actors.map(::toCastMember)) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -102,13 +101,6 @@ internal class InSightRecognition(
             Log.w(TAG, "Actor Recognition close failed: ${e.message}")
         }
     }
-
-    private fun toCastMember(actor: RecognizedActor) = MetaCastMember(
-        name = actor.person.name,
-        character = actor.person.character,
-        photo = actor.person.portraitUrls.firstOrNull(),
-        tmdbId = actor.person.tmdbId,
-    )
 
     companion object {
         private const val TAG = "InSightRecognition"

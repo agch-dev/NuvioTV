@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.player
 
 import androidx.compose.runtime.Immutable
+import com.nuvio.tv.core.insight.CastCandidate
+import com.nuvio.tv.core.insight.InSightCastProvider
 import com.nuvio.tv.domain.model.MetaCastMember
 
 /**
@@ -24,17 +26,20 @@ internal object InSightCast {
     private val CREW_LABELS = setOf("director", "writer", "creator")
 
     /**
-     * A series shows the episode's cast, a movie its own. When TMDB has nothing for the episode the
-     * series cast stands in, and without TMDB the addon's cast, minus the crew mixed into it.
+     * The TMDB cast of what's playing (the episode's for a series, see [InSightCastProvider]), the
+     * same people Actor Recognition looks for; without it the addon's cast, minus the crew mixed
+     * into it.
      */
-    fun pick(
-        isSeries: Boolean,
-        episodeCast: List<MetaCastMember>,
-        titleCast: List<MetaCastMember>,
-        addonCast: List<MetaCastMember>
-    ): List<MetaCastMember> {
-        return episodeCast.takeIf { isSeries && it.isNotEmpty() }
-            ?: titleCast.takeIf { it.isNotEmpty() }
+    fun pick(tmdbCast: List<CastCandidate>, addonCast: List<MetaCastMember>): List<MetaCastMember> {
+        return tmdbCast.takeIf { it.isNotEmpty() }?.map(::member)
             ?: addonCast.filterNot { it.character?.trim()?.lowercase() in CREW_LABELS }
     }
+
+    /** A TMDB cast member as InSight lists them, with their profile portrait. */
+    fun member(person: CastCandidate) = MetaCastMember(
+        name = person.name,
+        character = person.character,
+        photo = person.portraitUrls.firstOrNull(),
+        tmdbId = person.tmdbId,
+    )
 }

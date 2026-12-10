@@ -18,29 +18,38 @@ import kotlinx.coroutines.launch
  * - A pass that runs past [passTimeoutMillis] is cancelled and its slot freed, even if it doesn't
  *   return (a native call can't be interrupted), so one stall never freezes the panel. A paused
  *   still that times out is retried up to [MAX_PAUSED_TIMEOUT_RETRIES] times.
+ * - After a seek nothing is sampled until the player has had [seekSettleMillis] to show the new
+ *   position, so the first sample isn't of the old scene.
+ * - [onIdle] once nothing has been sampled for [idleMillis] (paused with the panel open), so the
+ *   models can be freed until the next pass.
  *
- * Call it from one thread (the player's main scope); [pass] moves its work off it.
+ * Whether the player is playing comes only from [start], [onPaused] and [onResumed]. Call it from
+ * one thread (the player's main scope); [pass] moves its work off it.
  */
 class InSightSampler(
     private val scope: CoroutineScope,
-    private val isPlaying: () -> Boolean,
     private val cadenceMillis: Long = CADENCE_MILLIS,
     private val passTimeoutMillis: Long = PASS_TIMEOUT_MILLIS,
+    private val seekSettleMillis: Long = SEEK_SETTLE_MILLIS,
+    private val idleMillis: Long = IDLE_MILLIS,
+    private val onIdle: () -> Unit = {},
     private val pass: suspend (isPaused: Boolean) -> Unit,
 ) {
     private var isOpen = false
+    private var isPlaying = false
     private var ticker: Job? = null
+    private var settling: Job? = null
     private var activePass: Job? = null
     private var watchdog: Job? = null
+    private var idleTimer: Job? = null
     private var pendingStill = false
     private var consecutiveTimeouts = 0
 
-    val isSampling: Boolean get() = isOpen
-
-    /** InSight opened. */
-    fun start() {
+    /** InSight opened while the player is [isPlaying] or paused. */
+    fun start(isPlaying: Boolean) {
         if (isOpen) return
         isOpen = true
+        this.isPlaying = isPlaying
         consecutiveTimeouts = 0
         startSampling()
     }
@@ -50,21 +59,27 @@ class InSightSampler(
         isOpen = false
         ticker?.cancel()
         ticker = null
+        settling?.cancel()
+        settling = null
+        idleTimer?.cancel()
+        idleTimer = null
         pendingStill = false
         cancelPass()
     }
 
     fun onPaused() {
+        isPlaying = false
         ticker?.cancel()
         ticker = null
         consecutiveTimeouts = 0
-        if (isOpen) requestPass(isPaused = true)
+        if (isOpen && settling == null) requestPass(isPaused = true)
     }
 
     fun onResumed() {
+        isPlaying = true
         pendingStill = false
         consecutiveTimeouts = 0
-        if (isOpen && ticker == null) startSampling()
+        if (isOpen && ticker == null && settling == null) startSampling()
     }
 
     /**
@@ -72,10 +87,10 @@ class InSightSampler(
      * idle, takes another still. A pass in flight, or the next tick while playing, covers it otherwise.
      */
     fun sampleNow() {
-        if (isOpen && !isPlaying() && activePass == null) runPass(isPaused = true)
+        if (isOpen && !isPlaying && activePass == null && settling == null) runPass(isPaused = true)
     }
 
-    /** The position jumped: what's in flight belongs to another scene. */
+    /** The position jumped: what's in flight belongs to another scene, and the next one needs time to show. */
     fun onSeek() {
         if (!isOpen) return
         ticker?.cancel()
@@ -83,20 +98,25 @@ class InSightSampler(
         pendingStill = false
         consecutiveTimeouts = 0
         cancelPass()
-        startSampling()
+        settling?.cancel()
+        settling = scope.launch {
+            delay(seekSettleMillis)
+            settling = null
+            startSampling()
+        }
     }
 
     private fun startSampling() {
         ticker?.cancel()
         ticker = null
-        val playing = isPlaying()
+        val playing = isPlaying
         requestPass(isPaused = !playing)
         // A paused open or seek takes one still, never a polling loop.
         if (!playing) return
         ticker = scope.launch {
             while (isActive) {
                 delay(cadenceMillis)
-                if (isOpen && isPlaying() && activePass == null) runPass(isPaused = false)
+                if (isOpen && isPlaying && activePass == null) runPass(isPaused = false)
             }
         }
     }
@@ -110,6 +130,8 @@ class InSightSampler(
     }
 
     private fun runPass(isPaused: Boolean) {
+        idleTimer?.cancel()
+        idleTimer = null
         val job = scope.launch {
             try {
                 pass(isPaused)
@@ -141,13 +163,26 @@ class InSightSampler(
         watchdog = null
         if (timedOut) {
             consecutiveTimeouts++
-            if (isOpen && !isPlaying() && consecutiveTimeouts <= MAX_PAUSED_TIMEOUT_RETRIES) pendingStill = true
+            if (isOpen && !isPlaying && consecutiveTimeouts <= MAX_PAUSED_TIMEOUT_RETRIES) pendingStill = true
         } else {
             consecutiveTimeouts = 0
         }
         if (pendingStill) {
             pendingStill = false
-            if (isOpen && !isPlaying()) runPass(isPaused = true)
+            if (isOpen && !isPlaying) {
+                runPass(isPaused = true)
+                return
+            }
+        }
+        if (isOpen) startIdleTimer()
+    }
+
+    private fun startIdleTimer() {
+        idleTimer?.cancel()
+        idleTimer = scope.launch {
+            delay(idleMillis)
+            idleTimer = null
+            if (isOpen && activePass == null) onIdle()
         }
     }
 
@@ -165,5 +200,9 @@ class InSightSampler(
         /** tvOS bounds a capture + recognition pass to 5 s. */
         const val PASS_TIMEOUT_MILLIS = 5_000L
         const val MAX_PAUSED_TIMEOUT_RETRIES = 3
+        /** Time for a seek to land and its first frame to show; seeks within it start it over. */
+        const val SEEK_SETTLE_MILLIS = 1_000L
+        /** Without a sample for this long (paused with the panel open), the models are freed. */
+        const val IDLE_MILLIS = 60_000L
     }
 }

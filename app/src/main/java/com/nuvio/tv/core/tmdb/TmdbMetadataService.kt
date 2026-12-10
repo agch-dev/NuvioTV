@@ -60,7 +60,6 @@ class TmdbMetadataService(
     private val episodeCache = ConcurrentHashMap<String, Map<Pair<Int, Int>, TmdbEpisodeEnrichment>>()
     private val enrichmentInFlight = ConcurrentHashMap<String, CompletableDeferred<TmdbEnrichment?>>()
     private val episodeInFlight = ConcurrentHashMap<String, CompletableDeferred<Map<Pair<Int, Int>, TmdbEpisodeEnrichment>>>()
-    private val episodeCastCache = ConcurrentHashMap<String, List<MetaCastMember>>()
     private val personCache = ConcurrentHashMap<String, PersonDetail>()
     private val moreLikeThisCache = ConcurrentHashMap<String, List<MetaPreview>>()
     private val entityHeaderCache = ConcurrentHashMap<String, TmdbEntityHeader>()
@@ -662,48 +661,6 @@ class TmdbMetadataService(
         }
     }
 
-    /**
-     * The cast of one episode: its regulars, then its guest stars, one entry per person. Empty when
-     * TMDB has no credits for it or can't be reached.
-     */
-    suspend fun fetchEpisodeCast(
-        tmdbId: String,
-        season: Int,
-        episode: Int,
-        language: String = "en"
-    ): List<MetaCastMember> = withContext(ioDispatcher) {
-        val normalizedLanguage = normalizeTmdbLanguage(language)
-        val cacheKey = "$tmdbId:$season:$episode:$normalizedLanguage"
-        episodeCastCache[cacheKey]?.let { return@withContext it }
-        val numericId = tmdbId.toIntOrNull() ?: return@withContext emptyList()
-
-        val credits = try {
-            tmdbApi.getTvEpisodeCredits(numericId, season, episode, TMDB_API_KEY, normalizedLanguage).body()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.w(TAG, "Failed to fetch TMDB episode credits S${season}E$episode: ${e.message}")
-            null
-        } ?: return@withContext emptyList()
-
-        val cast = (credits.cast.orEmpty() + credits.guestStars.orEmpty())
-            .mapNotNull { member ->
-                val name = (member.name ?: member.originalName)?.trim()?.takeIf { it.isNotBlank() }
-                    ?: return@mapNotNull null
-                MetaCastMember(
-                    name = name,
-                    character = member.character?.trim()?.takeIf { it.isNotBlank() },
-                    photo = buildImageUrl(member.profilePath, size = "w500"),
-                    tmdbId = member.id
-                )
-            }
-            .distinctBy { it.tmdbId ?: it.name.lowercase(Locale.US) }
-        if (cast.isNotEmpty()) {
-            episodeCastCache[cacheKey] = cast
-        }
-        cast
-    }
-
     suspend fun fetchMoreLikeThis(
         tmdbId: String,
         contentType: ContentType,
@@ -1250,24 +1207,6 @@ class TmdbMetadataService(
     private fun buildImageUrl(path: String?, size: String): String? {
         val clean = path?.trim()?.takeIf { it.isNotBlank() } ?: return null
         return "https://image.tmdb.org/t/p/$size$clean"
-    }
-
-    private fun normalizeTmdbLanguage(language: String?): String {
-        val raw = language
-            ?.trim()
-            ?.takeIf { it.isNotBlank() }
-            ?.replace('_', '-')
-            ?: return "en"
-        // Normalize region code to uppercase (e.g. pt-br -> pt-BR)
-        val normalized = raw.split("-").let { parts ->
-            if (parts.size == 2) "${parts[0].lowercase(Locale.US)}-${parts[1].uppercase(Locale.US)}"
-            else raw.lowercase(Locale.US)
-        }
-        // Map codes unsupported by TMDB to their closest equivalent
-        return when (normalized) {
-            "es-419" -> "es-MX"
-            else -> normalized
-        }
     }
 
     private fun selectBestLocalizedImagePath(
@@ -1904,4 +1843,23 @@ internal fun resolveDisplayLabel(
 
     // Otherwise fallback to whatever non-null exists
     return fallback ?: originalLabel ?: name
+}
+
+/** A language code as TMDB takes it (`pt_br` → `pt-BR`); `en` when there is none. */
+internal fun normalizeTmdbLanguage(language: String?): String {
+    val raw = language
+        ?.trim()
+        ?.takeIf { it.isNotBlank() }
+        ?.replace('_', '-')
+        ?: return "en"
+    // Normalize region code to uppercase (e.g. pt-br -> pt-BR)
+    val normalized = raw.split("-").let { parts ->
+        if (parts.size == 2) "${parts[0].lowercase(Locale.US)}-${parts[1].uppercase(Locale.US)}"
+        else raw.lowercase(Locale.US)
+    }
+    // Map codes unsupported by TMDB to their closest equivalent
+    return when (normalized) {
+        "es-419" -> "es-MX"
+        else -> normalized
+    }
 }

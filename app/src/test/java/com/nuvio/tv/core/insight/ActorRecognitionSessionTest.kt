@@ -27,22 +27,27 @@ class ActorRecognitionSessionTest {
     /** Every frame shows the lead with cosine 0.45: accepted, but too weak for a single frame. */
     private val weakLead = FaceMatcher.normalized(floatArrayOf(0.45f, 0f, 0.893f))!!
 
-    private class FakePipeline(var faces: List<FloatArray>) : FacePipeline {
+    private class FakePipeline(private val faces: () -> List<FloatArray>) : FacePipeline {
         override val modelId = "fake"
         var closed = false
         override fun embedFaces(
             frame: Bitmap,
             select: (faces: List<DetectedFace>, width: Int, height: Int) -> List<DetectedFace>,
-        ): List<FloatArray> = if (closed) emptyList() else faces
+        ): List<FloatArray> = if (closed) emptyList() else faces()
         override fun embedLargestFace(portrait: Bitmap): FloatArray? = null
         override fun close() {
             closed = true
         }
     }
 
-    private class Harness(val session: ActorRecognitionSession, val pipeline: FakePipeline) {
+    private class Harness {
+        lateinit var session: ActorRecognitionSession
+        var faces: List<FloatArray> = emptyList()
+        val pipelines = mutableListOf<FakePipeline>()
+        val pipeline get() = pipelines.last()
         var grabs = 0
-        var playing = true
+        var loadAttempts = 0
+        var framesReleased = 0
         var positionMs = 10_000L
         var referenceScope: CoroutineScope? = null
         val frames = mutableListOf<Bitmap>()
@@ -50,10 +55,9 @@ class ActorRecognitionSessionTest {
 
     private fun TestScope.harness(
         faces: List<FloatArray>,
-        playing: Boolean = true,
         pipelineLoads: Boolean = true,
     ): Harness {
-        val pipeline = FakePipeline(faces)
+        val h = Harness().also { it.faces = faces }
         val references = MutableStateFlow(
             CastReferences(
                 candidates = listOf(lead, other),
@@ -61,32 +65,30 @@ class ActorRecognitionSessionTest {
                 isComplete = true,
             )
         )
-        lateinit var harness: Harness
-        val session = ActorRecognitionSession(
+        h.session = ActorRecognitionSession(
             scope = backgroundScope,
-            loadPipeline = { if (pipelineLoads) pipeline else null },
+            loadPipeline = { h.loadAttempts++; if (pipelineLoads) FakePipeline { h.faces }.also { h.pipelines += it } else null },
             prepareReferences = { _, scope ->
-                harness.referenceScope = scope
+                h.referenceScope = scope
                 references
             },
             grabFrame = {
-                harness.grabs++
-                mockk<Bitmap>(relaxed = true).also { harness.frames += it }
+                h.grabs++
+                mockk<Bitmap>(relaxed = true).also { h.frames += it }
             },
-            isPlaying = { harness.playing },
-            positionMs = { harness.positionMs },
+            releaseFrames = { h.framesReleased++ },
+            positionMs = { h.positionMs },
             workDispatcher = StandardTestDispatcher(testScheduler),
             release = { it.close() },
         )
-        harness = Harness(session, pipeline).also { it.playing = playing }
-        return harness
+        return h
     }
 
     @Test
     fun `a lead seen on two samples shows with their cast details`() = runTest {
         val h = harness(listOf(weakLead))
 
-        h.session.start()
+        h.session.start(isPlaying = true)
         runCurrent()
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
 
@@ -99,9 +101,9 @@ class ActorRecognitionSessionTest {
 
     @Test
     fun `opened while paused, the one still is enough`() = runTest {
-        val h = harness(listOf(weakLead), playing = false)
+        val h = harness(listOf(weakLead))
 
-        h.session.start()
+        h.session.start(isPlaying = false)
         advanceTimeBy(10_000)
 
         assertEquals(listOf(lead), h.session.recognized.value.map { it.person })
@@ -111,18 +113,18 @@ class ActorRecognitionSessionTest {
     @Test
     fun `faces of people outside the cast stay unknown`() = runTest {
         val stranger = FaceMatcher.normalized(floatArrayOf(0.2f, 0.2f, 0.96f))!!
-        val h = harness(listOf(stranger), playing = false)
+        val h = harness(listOf(stranger))
 
-        h.session.start()
+        h.session.start(isPlaying = false)
         advanceTimeBy(10_000)
 
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
     }
 
     @Test
-    fun `closing stops sampling, cancels the references and frees the models`() = runTest {
+    fun `closing stops sampling, releases the frame source, cancels the references and frees the models`() = runTest {
         val h = harness(listOf(leadFace))
-        h.session.start()
+        h.session.start(isPlaying = true)
         advanceTimeBy(100)
         assertEquals(listOf(lead), h.session.recognized.value.map { it.person })
 
@@ -131,32 +133,57 @@ class ActorRecognitionSessionTest {
         advanceTimeBy(10_000)
 
         assertEquals(grabsAtClose, h.grabs)
+        assertEquals(1, h.framesReleased)
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
         assertTrue(h.pipeline.closed)
         assertFalse(h.referenceScope!!.isActive)
     }
 
     @Test
-    fun `seeking clears the scene`() = runTest {
+    fun `seeking clears the scene, and the new scene is sampled once the seek has settled`() = runTest {
         val h = harness(listOf(leadFace))
-        h.session.start()
+        h.session.start(isPlaying = true)
         advanceTimeBy(100)
-        h.pipeline.faces = emptyList()
+        val grabsBeforeSeek = h.grabs
 
         h.session.onSeek()
-        runCurrent()
-
+        advanceTimeBy(InSightSampler.SEEK_SETTLE_MILLIS - 200)
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
+        assertEquals(grabsBeforeSeek, h.grabs)
+
+        advanceTimeBy(300)
+        assertEquals(listOf(lead), h.session.recognized.value.map { it.person })
+    }
+
+    @Test
+    fun `a minute paused frees the models, and resuming loads them again`() = runTest {
+        val h = harness(listOf(leadFace))
+        h.session.start(isPlaying = false)
+        advanceTimeBy(InSightSampler.IDLE_MILLIS + 1_000)
+
+        assertEquals(1, h.pipelines.size)
+        assertTrue(h.pipeline.closed)
+        assertFalse(h.referenceScope!!.isActive)
+        assertEquals(listOf(lead), h.session.recognized.value.map { it.person })
+
+        h.session.onPlaybackResumed()
+        advanceTimeBy(100)
+
+        assertEquals(2, h.pipelines.size)
+        assertFalse(h.pipeline.closed)
+        assertEquals(2, h.grabs)
+        assertEquals(listOf(lead), h.session.recognized.value.map { it.person })
     }
 
     @Test
     fun `models that fail to load leave only the TMDB cast and grab no frames`() = runTest {
         val h = harness(listOf(leadFace), pipelineLoads = false)
 
-        h.session.start()
+        h.session.start(isPlaying = true)
         advanceTimeBy(10_000)
 
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
         assertEquals(0, h.grabs)
+        assertEquals(1, h.loadAttempts)
     }
 }

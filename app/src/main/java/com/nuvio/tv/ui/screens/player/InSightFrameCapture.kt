@@ -4,16 +4,20 @@ import android.graphics.Bitmap
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.SystemClock
+import android.util.Log
 import android.view.PixelCopy
 import android.view.SurfaceView
 import androidx.media3.ui.PlayerView
 import com.nuvio.tv.core.player.BlackFrame
 import com.nuvio.tv.core.player.FrameDownscale
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.concurrent.Semaphore
+import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 
 /** The player surface InSight reads a frame from. Build it with [inSightFrameSource]. */
@@ -50,7 +54,9 @@ enum class NoFrameReason {
  * mpv: `screenshot-raw video`, falling back to `PixelCopy` on the mpv `SurfaceView` when the vo
  * can't be read back. All work runs on [dispatcher], never on the main thread.
  *
- * Create it when InSight opens and [release] it when it closes.
+ * Create it when InSight opens and [release] it when it closes: release waits only for an mpv
+ * screenshot in flight (a native call into the player, which must not outlive mpv's
+ * `releasePlayer()`), and after it nothing reads from the player again.
  */
 class InSightFrameCapture(
     private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -58,38 +64,59 @@ class InSightFrameCapture(
     private var copyThread: HandlerThread? = null
     private var copyHandler: Handler? = null
     private var pixels = IntArray(0)
+    @Volatile private var released = false
+    /** Held while mpv's native screenshot runs, so [release] can wait it out. */
+    private val mpvGrab = Semaphore(1)
 
     suspend fun capture(
         source: InSightFrameSource?,
         maxLongSide: Int = DEFAULT_MAX_LONG_SIDE,
     ): InSightFrame {
-        if (source == null) return InSightFrame.Unavailable(NoFrameReason.NoVideoSurface)
+        if (source == null || released) return InSightFrame.Unavailable(NoFrameReason.NoVideoSurface)
         if (source.isHdr) return InSightFrame.Unavailable(NoFrameReason.HdrVideo)
-        return withContext(dispatcher) {
-            val start = SystemClock.elapsedRealtime()
-            val grab = when (source) {
-                is InSightFrameSource.Exo -> grabExo(source.playerView, maxLongSide)
-                is InSightFrameSource.Mpv -> grabMpv(source.view, maxLongSide)
-            }
-            when (grab) {
-                is Grab.Failed -> InSightFrame.Unavailable(grab.reason)
-                is Grab.Ok -> if (isBlack(grab.bitmap)) {
-                    grab.bitmap.recycle()
-                    InSightFrame.Unavailable(NoFrameReason.BlackFrame)
-                } else {
-                    InSightFrame.Captured(grab.bitmap, SystemClock.elapsedRealtime() - start, grab.method)
+        var frame: InSightFrame? = null
+        try {
+            return withContext(dispatcher) {
+                val start = SystemClock.elapsedRealtime()
+                val grab = when (source) {
+                    is InSightFrameSource.Exo -> grabExo(source.playerView, maxLongSide)
+                    is InSightFrameSource.Mpv -> grabMpv(source.view, maxLongSide)
                 }
+                when (grab) {
+                    is Grab.Failed -> InSightFrame.Unavailable(grab.reason)
+                    is Grab.Ok -> if (isBlack(grab.bitmap)) {
+                        grab.bitmap.recycle()
+                        InSightFrame.Unavailable(NoFrameReason.BlackFrame)
+                    } else {
+                        InSightFrame.Captured(grab.bitmap, SystemClock.elapsedRealtime() - start, grab.method)
+                    }
+                }.also { frame = it }
             }
+        } catch (e: CancellationException) {
+            // Cancelled as the frame was handed back: withContext drops it, so it's recycled here.
+            (frame as? InSightFrame.Captured)?.bitmap?.recycle()
+            throw e
         }
     }
 
-    /** Stops the copy thread and drops the pixel buffer. Safe to call more than once. */
-    @Synchronized
+    /**
+     * Stops reading from the player: waits for an mpv screenshot in flight (at most
+     * [MPV_GRAB_DRAIN_MS]), then stops the copy thread and drops the pixel buffer. Called on the
+     * main thread; ExoPlayer captures never make it wait. Safe to call more than once.
+     */
     fun release() {
-        copyThread?.quitSafely()
-        copyThread = null
-        copyHandler = null
-        pixels = IntArray(0)
+        released = true
+        if (mpvGrab.tryAcquire(MPV_GRAB_DRAIN_MS, TimeUnit.MILLISECONDS)) {
+            mpvGrab.release()
+        } else {
+            Log.w(TAG, "mpv screenshot still running after $MPV_GRAB_DRAIN_MS ms at release")
+        }
+        synchronized(this) {
+            copyThread?.quitSafely()
+            copyThread = null
+            copyHandler = null
+            pixels = IntArray(0)
+        }
     }
 
     private sealed interface Grab {
@@ -106,19 +133,30 @@ class InSightFrameCapture(
     }
 
     private suspend fun grabMpv(view: NuvioMpvSurfaceView, maxLongSide: Int): Grab {
-        val raw = view.grabVideoFrame(maxLongSide)
+        val raw = mpvScreenshot(view, maxLongSide)
         if (raw != null) return Grab.Ok(downscaled(raw, maxLongSide), "mpv-screenshot-raw")
         // Direct MediaCodec output (vo=mediacodec_embed) can't be read back by screenshot-raw.
         return pixelCopy(view, maxLongSide, "mpv-pixelcopy")
     }
 
+    /** mpv's `screenshot-raw`, never once [release] has started. */
+    private fun mpvScreenshot(view: NuvioMpvSurfaceView, maxLongSide: Int): Bitmap? {
+        if (released || !mpvGrab.tryAcquire()) return null
+        try {
+            return if (released) null else view.grabVideoFrame(maxLongSide)
+        } finally {
+            mpvGrab.release()
+        }
+    }
+
     private suspend fun pixelCopy(view: SurfaceView, maxLongSide: Int, method: String): Grab {
+        // Released while this capture was on its way here: no new copy thread, no surface read.
+        val handler = copyHandler() ?: return Grab.Failed(NoFrameReason.CopyFailed)
         val surface = view.holder.surface
         if (surface == null || !surface.isValid) return Grab.Failed(NoFrameReason.NoVideoSurface)
         val size = FrameDownscale.fit(view.width, view.height, maxLongSide)
             ?: return Grab.Failed(NoFrameReason.NoVideoSurface)
         val bitmap = Bitmap.createBitmap(size.width, size.height, Bitmap.Config.ARGB_8888)
-        val handler = copyHandler()
         val result = withTimeoutOrNull(COPY_TIMEOUT_MS) {
             suspendCancellableCoroutine { continuation ->
                 runCatching {
@@ -153,8 +191,10 @@ class InSightFrameCapture(
         return BlackFrame.isBlack(pixels, bitmap.width, bitmap.height)
     }
 
+    /** The copy thread's handler, started on first use; null once [release] has run. */
     @Synchronized
-    private fun copyHandler(): Handler {
+    private fun copyHandler(): Handler? {
+        if (released) return null
         copyHandler?.let { return it }
         val thread = HandlerThread("InSightPixelCopy").apply { start() }
         copyThread = thread
@@ -165,6 +205,9 @@ class InSightFrameCapture(
         /** Long side of the frame handed to Actor Recognition, as validated in the spike. */
         const val DEFAULT_MAX_LONG_SIDE = 1280
         private const val COPY_TIMEOUT_MS = 2_000L
+        /** mpv's screenshot is a single frame read; release doesn't wait longer than this for it. */
+        private const val MPV_GRAB_DRAIN_MS = 1_000L
+        private const val TAG = "InSightFrameCapture"
     }
 }
 

@@ -104,6 +104,7 @@ class PlayerViewModel @Inject constructor(
     private val serverStreams: com.nuvio.tv.data.mediaserver.ServerStreams,
     private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
     private val faceModels: com.nuvio.tv.core.insight.FaceModels,
+    private val inSightCastProvider: com.nuvio.tv.core.insight.InSightCastProvider,
     private val actorRecognition: com.nuvio.tv.core.insight.ActorRecognition,
     partyRepository: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
@@ -157,6 +158,7 @@ class PlayerViewModel @Inject constructor(
         serverStreams = serverStreams,
         usenetSourceSettings = usenetSourceSettings,
         faceModels = faceModels,
+        inSightCastProvider = inSightCastProvider,
         actorRecognition = actorRecognition,
         party = partyRepository,
         profileId = savedStateHandle.get<String>("profileId")?.toIntOrNull()

@@ -508,7 +508,8 @@ data class TmdbAggregateCastMember(
     @Json(name = "original_name") val originalName: String? = null,
     @Json(name = "roles") val roles: List<TmdbAggregateRole>? = null,
     @Json(name = "profile_path") val profilePath: String? = null,
-    @Json(name = "total_episode_count") val totalEpisodeCount: Int? = null
+    @Json(name = "total_episode_count") val totalEpisodeCount: Int? = null,
+    @Json(name = "order") val order: Int? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -540,7 +541,8 @@ data class TmdbCastMember(
     @Json(name = "name") val name: String? = null,
     @Json(name = "original_name") val originalName: String? = null,
     @Json(name = "character") val character: String? = null,
-    @Json(name = "profile_path") val profilePath: String? = null
+    @Json(name = "profile_path") val profilePath: String? = null,
+    @Json(name = "order") val order: Int? = null
 )
 
 @JsonClass(generateAdapter = true)

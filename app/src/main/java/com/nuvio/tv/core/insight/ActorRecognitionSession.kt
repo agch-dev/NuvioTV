@@ -6,18 +6,16 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.concurrent.Semaphore
-import java.util.concurrent.TimeUnit
 
 /** A cast member Actor Recognition places in the current scene. */
 data class RecognizedActor(val person: CastCandidate)
@@ -36,17 +34,37 @@ data class ActorRecognitionConfig(
 )
 
 /**
+ * Actor Recognition for one InSight opening, as the player drives it. All calls from the player's
+ * main thread, and none of them blocks it.
+ */
+interface RecognitionSession {
+    /** Who is in the current scene, people on screen first; empty when nobody is recognized. */
+    val recognized: StateFlow<List<RecognizedActor>>
+
+    /** InSight opened, with the player playing or paused. */
+    fun start(isPlaying: Boolean)
+    fun onPlaybackPaused()
+    fun onPlaybackResumed()
+
+    /** The position jumped: the scene starts over. */
+    fun onSeek()
+
+    /** Stops sampling and frees the models and the frame source. Safe to call more than once, or without [start]. */
+    fun close()
+}
+
+/**
  * Actor Recognition for one InSight opening: loads the face models, fills the cast references,
  * samples frames (see [InSightSampler]) and publishes who is in the scene in [recognized]. Detect
  * (YuNet) → keep usable faces ([FaceQuality]) → align + embed (SFace) → match ([FaceMatcher]) →
  * track ([ActorTracker]).
  *
- * Lifecycle, all calls from the player's main thread: [start] when InSight opens; forward
- * [onPlaybackPaused], [onPlaybackResumed] and [onSeek]; [close] when it closes, and always before
- * the player is released (mpv's frame grab must not race `releasePlayer()`). [close] stops
- * sampling, waits for a frame grab in flight to leave the player, cancels the reference filling and
- * then frees the models in the background. Every failure (no models, no frame, no references)
- * leaves [recognized] empty or unchanged, so InSight falls back to the TMDB cast.
+ * [close] when InSight closes, and always before the player is released: it stops sampling and
+ * hands the frame source to [releaseFrames] right away (which keeps mpv's native grab from racing
+ * `releasePlayer()`), then cancels the reference filling and frees the models in the background.
+ * After a minute without sampling (paused with the panel open) the models and references are
+ * freed too, and loaded again by the next sample. Every failure (no models, no frame, no
+ * references) leaves [recognized] empty or unchanged, so InSight falls back to the TMDB cast.
  *
  * Build it with [ActorRecognition.open].
  */
@@ -56,78 +74,81 @@ class ActorRecognitionSession internal constructor(
     private val prepareReferences: (PortraitEmbedder, CoroutineScope) -> StateFlow<CastReferences>,
     /** One frame from the player, or null when there's none. Must not need the main thread. */
     private val grabFrame: suspend () -> Bitmap?,
-    private val isPlaying: () -> Boolean,
+    /** Frees what [grabFrame] reads from; called once, on the main thread, by [close]. */
+    private val releaseFrames: () -> Unit,
     private val positionMs: () -> Long,
     private val config: ActorRecognitionConfig = ActorRecognitionConfig(),
     private val workDispatcher: CoroutineDispatcher = Dispatchers.Default,
     /** Frees a pipeline; blocks while a native call finishes, so production runs it on its own thread. */
-    private val release: (FacePipeline) -> Unit = { pipeline -> Thread({ pipeline.close() }, "InSightRelease").start() },
-) {
-    private class Ready(val pipeline: FacePipeline, val references: StateFlow<CastReferences>)
+    private val release: (FacePipeline) -> Unit = OpenCvFacePipeline::closeInBackground,
+) : RecognitionSession {
+    private class Ready(val pipeline: FacePipeline, val references: StateFlow<CastReferences>, val referencesJob: Job)
 
     private val _recognized = MutableStateFlow<List<RecognizedActor>>(emptyList())
-    /** Who is in the current scene, people on screen first; empty when nobody is recognized. */
-    val recognized: StateFlow<List<RecognizedActor>> = _recognized.asStateFlow()
+    override val recognized: StateFlow<List<RecognizedActor>> = _recognized.asStateFlow()
 
     private val tracker = ActorTracker()
-    private val sampler = InSightSampler(scope = scope, isPlaying = isPlaying, pass = ::samplePass)
+    private val sampler = InSightSampler(scope = scope, onIdle = ::unload, pass = ::samplePass)
     private val sessionJob = SupervisorJob(scope.coroutineContext[Job])
     private val sessionScope = CoroutineScope(scope.coroutineContext + sessionJob)
 
-    /** Held while a frame is being grabbed from the player, so [close] can wait it out. */
-    private val captureGate = Semaphore(1)
     private val lock = Any()
     @Volatile private var closed = false
     private var started = false
+    /** The pipeline loaded and not freed yet; guarded by [lock], as loading runs off the main thread. */
     private var loaded: FacePipeline? = null
+    /** The models and references in use, or loading; null before the first sample and after [unload]. */
     private var ready: Deferred<Ready?>? = null
     private var sampledWithReferences = false
     private var calibrated: Pair<Int, MatchThresholds>? = null
 
-    fun start() {
+    override fun start(isPlaying: Boolean) {
         if (started || closed) return
         started = true
-        val ready = sessionScope.async(workDispatcher) { load() }
-        this.ready = ready
-        sessionScope.launch {
-            val references = ready.await()?.references ?: return@launch
-            references.first { it.references.isNotEmpty() }
-            // A paused open samples once, and may have given up waiting for references: look again.
-            if (!sampledWithReferences) sampler.sampleNow()
-        }
-        sampler.start()
+        loading()
+        sampler.start(isPlaying)
     }
 
-    fun onPlaybackPaused() = sampler.onPaused()
+    override fun onPlaybackPaused() = sampler.onPaused()
 
-    fun onPlaybackResumed() = sampler.onResumed()
+    override fun onPlaybackResumed() = sampler.onResumed()
 
-    fun onSeek() {
+    override fun onSeek() {
         if (!started || closed) return
         tracker.reset()
         _recognized.value = emptyList()
         sampler.onSeek()
     }
 
-    /** Stops everything and frees the models. Safe to call more than once, or without [start]. */
-    fun close() {
+    override fun close() {
         if (closed) return
         closed = true
         sampler.stop()
-        // A grab in flight (mpv's screenshot runs natively and can't be interrupted) must leave the
-        // player before the caller releases it.
-        if (captureGate.tryAcquire(CAPTURE_DRAIN_MILLIS, TimeUnit.MILLISECONDS)) {
-            captureGate.release()
-        } else {
-            Log.w(TAG, "Frame grab still running after ${CAPTURE_DRAIN_MILLIS} ms at close")
-        }
+        releaseFrames()
         sessionJob.cancel()
+        ready = null
         val pipeline = synchronized(lock) { loaded.also { loaded = null } }
         pipeline?.let(release)
         _recognized.value = emptyList()
     }
 
-    private fun load(): Ready? {
+    /** The current models and references, loading them first if they were freed. */
+    private fun loading(): Deferred<Ready?>? {
+        ready?.let { return it }
+        if (closed) return null
+        val referencesJob = SupervisorJob(sessionJob)
+        val loading = sessionScope.async(workDispatcher) { load(CoroutineScope(sessionScope.coroutineContext + referencesJob)) }
+        ready = loading
+        sessionScope.launch(referencesJob) {
+            val references = loading.await()?.references ?: return@launch
+            references.first { it.references.isNotEmpty() }
+            // A paused open samples once, and may have given up waiting for references: look again.
+            if (!sampledWithReferences) sampler.sampleNow()
+        }
+        return loading
+    }
+
+    private fun load(referencesScope: CoroutineScope): Ready? {
         val pipeline = try {
             loadPipeline()
         } catch (e: Exception) {
@@ -138,7 +159,8 @@ class ActorRecognitionSession internal constructor(
             if (!closed) {
                 loaded = pipeline
                 val embedder = bitmapPortraitEmbedder(pipeline.modelId) { pipeline.embedLargestFace(it) }
-                return Ready(pipeline, prepareReferences(embedder, sessionScope))
+                val job = referencesScope.coroutineContext[Job]!!
+                return Ready(pipeline, prepareReferences(embedder, referencesScope), job)
             }
         }
         // Closed while loading.
@@ -146,8 +168,23 @@ class ActorRecognitionSession internal constructor(
         return null
     }
 
+    /**
+     * Nothing sampled for a while: frees the models and stops filling references until the next
+     * sample. A load that failed stays failed, so it isn't retried on every sample.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun unload() {
+        val current = ready ?: return
+        if (!current.isCompleted) return
+        val ready = current.getCompleted() ?: return
+        this.ready = null
+        ready.referencesJob.cancel()
+        synchronized(lock) { if (loaded === ready.pipeline) loaded = null }
+        release(ready.pipeline)
+    }
+
     private suspend fun samplePass(isPaused: Boolean) {
-        val ready = ready?.await() ?: return
+        val ready = loading()?.await() ?: return
         // d10150c81: block only until the first references exist; match against what's there after.
         val references = ready.references.first { it.references.isNotEmpty() || it.isComplete }
         if (references.references.isEmpty()) return
@@ -155,13 +192,14 @@ class ActorRecognitionSession internal constructor(
         val sourceTime = positionMs() / 1000.0
 
         val embeddings = withContext(workDispatcher) {
-            val frame = grabGuarded() ?: return@withContext null
+            var frame: Bitmap? = null
             try {
+                frame = grabFrame() ?: return@withContext null
                 ready.pipeline.embedFaces(frame) { faces, width, height ->
                     FaceQuality.largest(faces.filter { FaceQuality.isUsable(it, width, height) }, config.maxFacesPerSample)
                 }
             } finally {
-                frame.recycle()
+                frame?.recycle()
             }
         }
         if (embeddings == null) {
@@ -174,15 +212,6 @@ class ActorRecognitionSession internal constructor(
         val thresholds = thresholdsFor(references.references.size, byPerson)
         val matches = embeddings.mapNotNull { FaceMatcher.match(it, byPerson, thresholds) }
         publish(tracker.observe(sourceTime, isPaused, matches), references)
-    }
-
-    private suspend fun grabGuarded(): Bitmap? {
-        if (closed || !captureGate.tryAcquire()) return null
-        return try {
-            if (closed) null else grabFrame()
-        } finally {
-            captureGate.release()
-        }
     }
 
     private fun thresholdsFor(referenceCount: Int, byPerson: Map<Int, List<FloatArray>>): MatchThresholds {
@@ -201,7 +230,5 @@ class ActorRecognitionSession internal constructor(
 
     private companion object {
         const val TAG = "ActorRecognition"
-        /** PixelCopy gives up after 2 s; mpv's grab is a single screenshot. */
-        const val CAPTURE_DRAIN_MILLIS = 2_500L
     }
 }

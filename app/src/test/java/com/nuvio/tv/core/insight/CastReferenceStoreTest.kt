@@ -51,9 +51,12 @@ class CastReferenceStoreTest {
         ioDispatcher = dispatcher,
     )
 
-    private fun castOf(context: PlayingTitle, vararg people: CastCandidate) {
-        coEvery { castProvider.fetchCast(context) } returns people.toList()
+    init {
+        coEvery { castProvider.withExtraPortraits(any()) } answers { firstArg() }
     }
+
+    /** The cast of a title, as InSight's cast load hands it over. */
+    private fun castOf(vararg people: CastCandidate): suspend () -> List<CastCandidate> = { people.toList() }
 
     private fun person(id: Int, vararg portraits: String) =
         CastCandidate(id, "Person $id", null, portraits.map { "https://img/$it" })
@@ -62,8 +65,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `references fill in the background, everyone's profile portrait first`() = runTest(dispatcher) {
-        val matrix = PlayingTitle("tt0133093", "movie")
-        castOf(matrix, person(1, "neo.jpg", "neo2.jpg"), person(2, "trinity.jpg"))
+        val matrix = castOf(person(1, "neo.jpg", "neo2.jpg"), person(2, "trinity.jpg"))
         gates["https://img/neo2.jpg"] = CompletableDeferred()
 
         val state = store().prepare(matrix, embedder, backgroundScope)
@@ -83,10 +85,8 @@ class CastReferenceStoreTest {
 
     @Test
     fun `people embedded for another title are not downloaded again`() = runTest(dispatcher) {
-        val matrix = PlayingTitle("tt0133093", "movie")
-        val johnWick = PlayingTitle("tt2911666", "movie")
-        castOf(matrix, person(1, "neo.jpg"))
-        castOf(johnWick, person(1, "neo.jpg"), person(3, "wick-villain.jpg"))
+        val matrix = castOf(person(1, "neo.jpg"))
+        val johnWick = castOf(person(1, "neo.jpg"), person(3, "wick-villain.jpg"))
 
         val first = store().prepare(matrix, embedder, backgroundScope)
         runCurrent()
@@ -100,8 +100,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `a portrait that failed is not tried again for 120 seconds`() = runTest(dispatcher) {
-        val blacklist = PlayingTitle("tt2741602", "series", season = 1, episode = 1)
-        castOf(blacklist, person(1, "missing.jpg", "noface.jpg", "spader.jpg"))
+        val blacklist = castOf(person(1, "missing.jpg", "noface.jpg", "spader.jpg"))
         unavailable += "https://img/missing.jpg"
         val store = store()
 
@@ -118,8 +117,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `only the first 40 billed people get references`() = runTest(dispatcher) {
-        val series = PlayingTitle("tt0108778", "series", season = 1, episode = 1)
-        castOf(series, *(1..45).map { person(it, "p$it.jpg") }.toTypedArray())
+        val series = castOf(*(1..45).map { person(it, "p$it.jpg") }.toTypedArray())
 
         val references = prepared(store(), series)
 
@@ -129,9 +127,17 @@ class CastReferenceStoreTest {
     }
 
     @Test
+    fun `extra portraits of the cast become references too`() = runTest(dispatcher) {
+        coEvery { castProvider.withExtraPortraits(any()) } answers {
+            firstArg<List<CastCandidate>>().map { it.copy(portraitUrls = it.portraitUrls + "https://img/extra${it.tmdbId}.jpg") }
+        }
+
+        assertEquals(listOf("neo.jpg", "extra1.jpg"), prepared(store(), castOf(person(1, "neo.jpg"))).portraits())
+    }
+
+    @Test
     fun `a title with no cast is complete with no references`() = runTest(dispatcher) {
-        val unknown = PlayingTitle("kitsu:1", "series")
-        castOf(unknown)
+        val unknown = castOf()
 
         val references = prepared(store(), unknown)
 
@@ -139,8 +145,8 @@ class CastReferenceStoreTest {
         assertEquals(emptyList<CastReference>(), references.references)
     }
 
-    private fun TestScope.prepared(store: CastReferenceStore, context: PlayingTitle): CastReferences {
-        val state = store.prepare(context, embedder, backgroundScope)
+    private fun TestScope.prepared(store: CastReferenceStore, cast: suspend () -> List<CastCandidate>): CastReferences {
+        val state = store.prepare(cast, embedder, backgroundScope)
         runCurrent()
         return state.value
     }

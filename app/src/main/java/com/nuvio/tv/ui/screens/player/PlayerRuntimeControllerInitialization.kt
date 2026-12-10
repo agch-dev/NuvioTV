@@ -1234,7 +1234,14 @@ internal fun PlayerRuntimeController.initializePlayer(
                         newPosition: Player.PositionInfo,
                         reason: Int
                     ) {
-                        if (isReleasingPlayer || reason != Player.DISCONTINUITY_REASON_SEEK) return
+                        if (isReleasingPlayer) return
+                        if (reason == Player.DISCONTINUITY_REASON_SEEK ||
+                            reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT ||
+                            kotlin.math.abs(newPosition.positionMs - oldPosition.positionMs) > 2_500L
+                        ) {
+                            onInSightSeek()
+                        }
+                        if (reason != Player.DISCONTINUITY_REASON_SEEK) return
                         // Holding the seek button emits a discontinuity per step, and reading the
                         // span set on each one is real work on a cache holding thousands of spans.
                         val seekedToMs = newPosition.positionMs

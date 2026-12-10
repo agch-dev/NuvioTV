@@ -1,13 +1,14 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.os.SystemClock
-import com.nuvio.tv.core.insight.PlayingTitle
-import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.core.insight.CastCandidate
 import com.nuvio.tv.core.insight.FaceModelPaths
-import com.nuvio.tv.ui.screens.player.insight.InSightRecognition
-import com.nuvio.tv.ui.screens.player.insight.InSightRecognitionSession
+import com.nuvio.tv.core.insight.PlayingTitle
+import com.nuvio.tv.core.insight.RecognitionSession
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -77,46 +78,19 @@ internal fun PlayerRuntimeController.createInSightRecognition() = InSightRecogni
     now = SystemClock::elapsedRealtime,
 )
 
-private fun PlayerRuntimeController.openActorRecognitionSession(models: FaceModelPaths): InSightRecognitionSession {
-    val id = contentId
-    val type = contentType
-    require(!id.isNullOrBlank() && !type.isNullOrBlank() && !type.equals("cloud", ignoreCase = true)) {
-        "No title to recognize actors for"
-    }
-    val fallbackImdbId = runCatching { metaRepository.getCachedMeta(type, id)?.imdbId }
-        .getOrNull()
-        ?.takeIf { it.startsWith("tt") }
+private fun PlayerRuntimeController.openActorRecognitionSession(models: FaceModelPaths): RecognitionSession {
+    val playingTitle = currentPlayingTitle()
+        ?: throw IllegalStateException("No title to recognize actors for")
+    val cast = inSightCastFor(playingTitle)
     val capture = InSightFrameCapture()
-    val session = actorRecognition.open(
+    return actorRecognition.open(
         scope = scope,
-        context = PlayingTitle(
-            contentId = id,
-            contentType = type,
-            title = contentName ?: title,
-            season = currentSeason,
-            episode = currentEpisode,
-            fallbackImdbId = fallbackImdbId,
-        ),
+        cast = { cast.await() },
         models = models,
         grabFrame = { (capture.capture(inSightFrameSource()) as? InSightFrame.Captured)?.bitmap },
-        isPlaying = { _uiState.value.isPlaying },
+        releaseFrames = { capture.release() },
         positionMs = { currentPlaybackPositionMs() ?: 0L },
     )
-    return object : InSightRecognitionSession {
-        override val recognized = session.recognized
-        override fun start() = session.start()
-        override fun onPlaybackPaused() = session.onPlaybackPaused()
-        override fun onPlaybackResumed() = session.onPlaybackResumed()
-        override fun onSeek() = session.onSeek()
-        override fun close() {
-            // The session first waits out a frame grab in flight; only then can the capture thread go.
-            try {
-                session.close()
-            } finally {
-                capture.release()
-            }
-        }
-    }
 }
 
 /**
@@ -142,75 +116,103 @@ internal fun PlayerRuntimeController.onReturnFromPersonPage() {
     onEvent(PlayerEvent.OnSetPlaybackPaused(paused = false), showPlaybackControls = false)
 }
 
-private fun PlayerRuntimeController.loadInSightCast() {
-    val type = contentType?.lowercase()
-    val isSeries = type in listOf("series", "tv")
-    val season = currentSeason
-    val episode = currentEpisode
-    val key = listOf(contentId, type, season, episode).joinToString(":")
-    if (key == inSightCastKey) return
-    inSightCastKey = key
+private fun PlayerRuntimeController.currentPlayingTitle(): PlayingTitle? {
+    val id = contentId
+    val type = contentType
+    val fallbackImdbId = if (!id.isNullOrBlank() && !type.isNullOrBlank()) {
+        runCatching { metaRepository.getCachedMeta(type, id)?.imdbId }
+            .getOrNull()
+            ?.takeIf { it.startsWith("tt") }
+    } else {
+        null
+    }
+    return PlayingTitle.of(
+        contentId = id,
+        contentType = type,
+        title = contentName ?: title,
+        season = currentSeason,
+        episode = currentEpisode,
+        fallbackImdbId = fallbackImdbId,
+    )
+}
 
+/**
+ * One shared TMDB cast lookup for [playingTitle]: both InSight's cast list and Actor Recognition
+ * read from the same request, so "In this scene" always matches the cast below.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+private fun PlayerRuntimeController.inSightCastFor(playingTitle: PlayingTitle): Deferred<List<CastCandidate>> {
+    val existing = inSightCastDeferred
+    if (playingTitle.key == inSightCastKey && existing != null && !existing.isCancelled) {
+        val reusable = existing.isActive ||
+            (existing.isCompleted && runCatching { existing.getCompleted() }.getOrNull().orEmpty().isNotEmpty())
+        if (reusable) return existing
+    }
+    existing?.cancel()
+    inSightCastKey = playingTitle.key
+    return scope.async {
+        try {
+            // TMDB is queried even with metadata enrichment off: InSight is built on its cast.
+            val language = tmdbSettingsDataStore.settings.first().language
+            inSightCastProvider.fetchCast(playingTitle, language)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }.also { inSightCastDeferred = it }
+}
+
+private fun PlayerRuntimeController.loadInSightCast() {
+    val playingTitle = currentPlayingTitle()
     val addonCast = _uiState.value.castMembers
+    if (playingTitle == null) {
+        inSightCastJob?.cancel()
+        inSightCastDeferred?.cancel()
+        inSightCastDeferred = null
+        inSightCastKey = null
+        _uiState.update {
+            it.copy(
+                inSight = it.inSight.copy(
+                    cast = mergePauseCast(InSightCast.pick(emptyList(), addonCast)),
+                    isLoadingCast = false,
+                )
+            )
+        }
+        return
+    }
+
+    val previous = inSightCastDeferred
+    val deferred = inSightCastFor(playingTitle)
+    if (deferred === previous && _uiState.value.inSight.cast.isNotEmpty() && !_uiState.value.inSight.isLoadingCast) {
+        return
+    }
+
     _uiState.update {
         it.copy(
             inSight = it.inSight.copy(
-                cast = InSightCast.pick(isSeries, emptyList(), emptyList(), addonCast),
-                isLoadingCast = true
+                cast = mergePauseCast(InSightCast.pick(emptyList(), addonCast)),
+                isLoadingCast = true,
             )
         )
     }
 
     inSightCastJob?.cancel()
     inSightCastJob = scope.launch {
-        val (episodeCast, titleCast) = try {
-            fetchInSightTmdbCast(isSeries, season, episode)
+        val tmdbCast = try {
+            deferred.await()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            emptyList<MetaCastMember>() to emptyList()
+            emptyList()
         }
         _uiState.update {
             it.copy(
                 inSight = it.inSight.copy(
-                    cast = mergePauseCast(InSightCast.pick(isSeries, episodeCast, titleCast, it.castMembers)),
-                    isLoadingCast = false
+                    cast = mergePauseCast(InSightCast.pick(tmdbCast, it.castMembers)),
+                    isLoadingCast = false,
                 )
             )
         }
     }
-}
-
-/**
- * The episode's and the title's TMDB cast, both empty when TMDB doesn't know the title. TMDB is
- * asked even with metadata enrichment off: InSight is built on its cast, and only reads it.
- */
-private suspend fun PlayerRuntimeController.fetchInSightTmdbCast(
-    isSeries: Boolean,
-    season: Int?,
-    episode: Int?
-): Pair<List<MetaCastMember>, List<MetaCastMember>> {
-    val id = contentId
-    val type = contentType
-    if (id.isNullOrBlank() || type.isNullOrBlank() || type.equals("cloud", ignoreCase = true)) {
-        return emptyList<MetaCastMember>() to emptyList()
-    }
-    val settings = tmdbSettingsDataStore.settings.first()
-
-    val tmdbId = tmdbService.ensureTmdbId(id, type) ?: return emptyList<MetaCastMember>() to emptyList()
-    val episodeCast = if (isSeries && season != null && episode != null) {
-        tmdbMetadataService.fetchEpisodeCast(tmdbId, season, episode, settings.language)
-    } else {
-        emptyList()
-    }
-    val titleCast = if (episodeCast.isEmpty()) {
-        tmdbMetadataService.fetchEnrichment(
-            tmdbId = tmdbId,
-            contentType = if (isSeries) ContentType.SERIES else ContentType.MOVIE,
-            language = settings.language
-        )?.castMembers.orEmpty()
-    } else {
-        emptyList()
-    }
-    return episodeCast to titleCast
 }

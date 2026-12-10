@@ -162,9 +162,10 @@ private fun LazyListScope.personSection(
             modifier = Modifier.padding(top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xs)
         )
     }
+    val uniquePeople = people.distinctBy { it.tmdbId?.let { id -> "id_$id" } ?: "name_${it.name}" }
     itemsIndexed(
-        people,
-        key = { index, person -> "${keyPrefix}_${person.tmdbId ?: person.name}_$index" }
+        uniquePeople,
+        key = { _, person -> "${keyPrefix}_${person.tmdbId?.let { "id_$it" } ?: "name_${person.name}"}" }
     ) { index, person ->
         InSightPersonItem(
             person = person,

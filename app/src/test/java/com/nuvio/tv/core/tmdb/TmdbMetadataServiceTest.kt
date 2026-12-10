@@ -993,41 +993,6 @@ class TmdbMetadataServiceTest {
         coVerify(exactly = 0) { api.getCollectionDetails(10, any(), "en") }
     }
 
-    @Test
-    fun `fetchEpisodeCast lists the episode's regulars, then its guest stars, with portraits and characters`() = runTest {
-        val api = mockk<TmdbApi>()
-        coEvery { api.getTvEpisodeCredits(1396, 2, 8, any(), any()) } returns Response.success(
-            TmdbEpisodeCreditsResponse(
-                cast = listOf(
-                    TmdbCastMember(id = 17419, name = "Bryan Cranston", character = "Walter White", profilePath = "/bc.jpg"),
-                    TmdbCastMember(id = 84497, name = "Aaron Paul", character = "Jesse Pinkman")
-                ),
-                guestStars = listOf(
-                    TmdbCastMember(id = 11160, name = "Danny Trejo", character = "Tortuga", profilePath = "/dt.jpg"),
-                    TmdbCastMember(id = 17419, name = "Bryan Cranston", character = "Heisenberg")
-                )
-            )
-        )
-
-        val cast = TmdbMetadataService(api).fetchEpisodeCast(tmdbId = "1396", season = 2, episode = 8, language = "en")
-
-        assertEquals(listOf("Bryan Cranston", "Aaron Paul", "Danny Trejo"), cast.map { it.name })
-        assertEquals(listOf("Walter White", "Jesse Pinkman", "Tortuga"), cast.map { it.character })
-        assertEquals(listOf(17419, 84497, 11160), cast.map { it.tmdbId })
-        assertEquals("https://image.tmdb.org/t/p/w500/bc.jpg", cast[0].photo)
-        assertNull(cast[1].photo)
-    }
-
-    @Test
-    fun `fetchEpisodeCast is empty when TMDB fails`() = runTest {
-        val api = mockk<TmdbApi>()
-        coEvery { api.getTvEpisodeCredits(any(), any(), any(), any(), any()) } throws java.io.IOException("offline")
-
-        val cast = TmdbMetadataService(api).fetchEpisodeCast(tmdbId = "1396", season = 2, episode = 8, language = "en")
-
-        assertTrue(cast.isEmpty())
-    }
-
     private data class MovieDiscoverCall(
         val sortBy: String?,
         val withCompanies: String?,

@@ -62,26 +62,36 @@ class CastReferenceStore(
     @Inject
     constructor(
         castProvider: InSightCastProvider,
-        downloader: HttpPortraitDownloader,
+        httpDownloader: HttpPortraitDownloader,
         cache: PersonEmbeddingCache,
-    ) : this(castProvider, downloader as PortraitDownloader, cache)
+    ) : this(castProvider = castProvider, downloader = httpDownloader, cache = cache)
 
     /** Portrait URL -> when it last failed (no download, or no face in it). */
     private val failedPortraits = ConcurrentHashMap<String, Long>()
 
     /**
-     * Starts filling the references for [context] in [scope] and returns their state right away.
+     * Starts filling the references for the title whose [cast] InSight loads (the same cast it
+     * lists, see [InSightCastProvider.fetchCast]) in [scope] and returns their state right away.
      * [embedder] is called one portrait at a time, off the main thread; cancel [scope] before
      * freeing the models behind it.
      */
-    fun prepare(context: PlayingTitle, embedder: PortraitEmbedder, scope: CoroutineScope): StateFlow<CastReferences> {
+    fun prepare(
+        cast: suspend () -> List<CastCandidate>,
+        embedder: PortraitEmbedder,
+        scope: CoroutineScope,
+    ): StateFlow<CastReferences> {
         val state = MutableStateFlow(CastReferences())
-        scope.launch(ioDispatcher) { fill(context, embedder, state) }
+        scope.launch(ioDispatcher) { fill(cast, embedder, state) }
         return state.asStateFlow()
     }
 
-    private suspend fun fill(context: PlayingTitle, embedder: PortraitEmbedder, state: MutableStateFlow<CastReferences>) {
-        val candidates = castProvider.fetchCast(context).take(MAX_REFERENCE_CANDIDATES)
+    private suspend fun fill(
+        cast: suspend () -> List<CastCandidate>,
+        embedder: PortraitEmbedder,
+        state: MutableStateFlow<CastReferences>,
+    ) {
+        pruneExpiredFailures()
+        val candidates = castProvider.withExtraPortraits(cast().take(MAX_REFERENCE_CANDIDATES))
         val billing = candidates.withIndex().associate { (index, person) -> person.tmdbId to index }
 
         // What's already known about these people, from this or earlier titles.
@@ -129,7 +139,16 @@ class CastReferenceStore(
 
     private fun recentlyFailed(url: String): Boolean {
         val failedAt = failedPortraits[url] ?: return false
-        return clock() - failedAt < FAILURE_RETRY_MILLIS
+        if (clock() - failedAt < FAILURE_RETRY_MILLIS) return true
+        failedPortraits.remove(url, failedAt)
+        return false
+    }
+
+    private fun pruneExpiredFailures() {
+        val now = clock()
+        failedPortraits.forEach { (url, failedAt) ->
+            if (now - failedAt >= FAILURE_RETRY_MILLIS) failedPortraits.remove(url, failedAt)
+        }
     }
 
     private suspend fun embedSafely(embedder: PortraitEmbedder, portrait: ByteArray): FloatArray? = try {

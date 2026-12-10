@@ -16,6 +16,7 @@ import com.nuvio.tv.data.remote.api.TmdbFindResponse
 import com.nuvio.tv.data.remote.api.TmdbFindResult
 import com.nuvio.tv.data.remote.api.TmdbImage
 import com.nuvio.tv.data.remote.api.TmdbPersonImagesResponse
+import com.nuvio.tv.domain.model.ContentType
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -24,7 +25,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import retrofit2.Response
 
-class SceneCastProviderTest {
+class InSightCastProviderTest {
 
     private val api = mockk<TmdbApi>()
     private val provider = InSightCastProvider(api, TmdbService(api))
@@ -44,7 +45,7 @@ class SceneCastProviderTest {
         )
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
-        val cast = provider.fetchCast(PlayingTitle(contentId = "tt0133093", contentType = "movie", title = "The Matrix"))
+        val cast = provider.fetchCast(PlayingTitle(contentId = "tt0133093", type = ContentType.MOVIE, title = "The Matrix"))
 
         assertEquals(
             listOf(
@@ -72,7 +73,9 @@ class SceneCastProviderTest {
             )
         }
 
-        val cast = provider.fetchCast(PlayingTitle(contentId = "tmdb:603", contentType = "movie", title = "The Matrix"))
+        val cast = provider.withExtraPortraits(
+            provider.fetchCast(PlayingTitle(contentId = "tmdb:603", type = ContentType.MOVIE, title = "The Matrix"))
+        )
 
         assertEquals(
             listOf("/p1.jpg", "/a1.jpg", "/b1.jpg", "/c1.jpg", "/d1.jpg").map { "https://image.tmdb.org/t/p/w342$it" },
@@ -96,7 +99,7 @@ class SceneCastProviderTest {
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
         val cast = provider.fetchCast(
-            PlayingTitle(contentId = "tt2741602:2:5", contentType = "series", title = "The Blacklist", season = 2, episode = 5)
+            PlayingTitle(contentId = "tt2741602:2:5", type = ContentType.SERIES, title = "The Blacklist", season = 2, episode = 5)
         )
 
         assertEquals(
@@ -125,8 +128,8 @@ class SceneCastProviderTest {
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
         val expected = listOf(CastCandidate(2, "Ryan Eggold", "Tom", listOf("https://image.tmdb.org/t/p/w342/eggold.jpg")))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", "series", season = 2, episode = 5)))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", "series", season = 2, episode = 6)))
+        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5)))
+        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 6)))
     }
 
     @Test
@@ -147,8 +150,8 @@ class SceneCastProviderTest {
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
         val expected = listOf(CastCandidate(3, "Megan Boone", "Liz", listOf("https://image.tmdb.org/t/p/w342/boone.jpg")))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", "series", season = 2, episode = 5)))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:1399", "series")))
+        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5)))
+        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:1399", ContentType.SERIES)))
     }
 
     @Test
@@ -167,18 +170,60 @@ class SceneCastProviderTest {
         )
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
-        val series = provider.fetchCast(PlayingTitle(contentId = "kitsu:46474", contentType = "series", title = " Frieren "))
-        val movie = provider.fetchCast(PlayingTitle(contentId = "mal:437", contentType = "movie", title = "Perfect Blue"))
+        val series = provider.fetchCast(PlayingTitle(contentId = "kitsu:46474", type = ContentType.SERIES, title = " Frieren "))
+        val movie = provider.fetchCast(PlayingTitle(contentId = "mal:437", type = ContentType.MOVIE, title = "Perfect Blue"))
 
         assertEquals(listOf("Atsumi Tanezaki"), series.map { it.name })
         assertEquals(listOf("Junko Iwao"), movie.map { it.name })
     }
 
     @Test
+    fun `cast and guest stars are each in billing order, regulars first`() = runTest {
+        coEvery { api.getTvEpisodeCredits(46952, 2, 5, any(), any()) } returns Response.success(
+            TmdbEpisodeCreditsResponse(
+                cast = listOf(
+                    TmdbCastMember(id = 3, name = "Third", order = 2),
+                    TmdbCastMember(id = 9, name = "Unordered"),
+                    TmdbCastMember(id = 1, name = "Lead", order = 0),
+                ),
+                guestStars = listOf(
+                    TmdbCastMember(id = 7, name = "Late guest", order = 5),
+                    TmdbCastMember(id = 6, name = "Early guest", order = 1),
+                ),
+            )
+        )
+
+        val cast = provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5))
+
+        assertEquals(listOf("Lead", "Third", "Unordered", "Early guest", "Late guest"), cast.map { it.name })
+    }
+
+    @Test
+    fun `credits are asked in the given language`() = runTest {
+        coEvery { api.getMovieCredits(603, any(), "pt-BR") } returns Response.success(
+            TmdbCreditsResponse(cast = listOf(TmdbCastMember(id = 6384, name = "Keanu Reeves", character = "Neo")))
+        )
+
+        val cast = provider.fetchCast(PlayingTitle("tmdb:603", ContentType.MOVIE), language = "pt_br")
+
+        assertEquals(listOf("Neo"), cast.map { it.character })
+    }
+
+    @Test
+    fun `there is no title to look up without an id, or for cloud files`() {
+        assertEquals(null, PlayingTitle.of(contentId = " ", contentType = "movie"))
+        assertEquals(null, PlayingTitle.of(contentId = "tt1", contentType = null))
+        assertEquals(null, PlayingTitle.of(contentId = "cloud:abc", contentType = "cloud"))
+        assertEquals(true, PlayingTitle.of(contentId = "tt1", contentType = "tv")?.isSeries)
+        assertEquals(true, PlayingTitle.of(contentId = "tt1", contentType = "Series")?.isSeries)
+        assertEquals(false, PlayingTitle.of(contentId = "tt1", contentType = "movie")?.isSeries)
+    }
+
+    @Test
     fun `an unknown title has no cast`() = runTest {
         coEvery { api.searchMovie(any(), any()) } returns Response.success(TmdbMovieSearchResponse(results = emptyList()))
 
-        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("mal:1", "movie", title = "Nothing")))
-        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("mal:1", "movie", title = null)))
+        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("mal:1", ContentType.MOVIE, title = "Nothing")))
+        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("mal:1", ContentType.MOVIE, title = null)))
     }
 }

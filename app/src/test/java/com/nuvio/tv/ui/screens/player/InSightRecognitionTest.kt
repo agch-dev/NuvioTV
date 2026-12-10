@@ -1,8 +1,9 @@
-package com.nuvio.tv.ui.screens.player.insight
+package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.core.insight.FaceModelPaths
-import com.nuvio.tv.core.insight.RecognizedActor
 import com.nuvio.tv.core.insight.CastCandidate
+import com.nuvio.tv.core.insight.FaceModelPaths
+import com.nuvio.tv.core.insight.RecognitionSession
+import com.nuvio.tv.core.insight.RecognizedActor
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,10 +19,10 @@ class InSightRecognitionTest {
 
     private val models = FaceModelPaths(File("yunet.onnx"), File("sface.onnx"))
 
-    private class FakeSession : InSightRecognitionSession {
+    private class FakeSession : RecognitionSession {
         val events = mutableListOf<String>()
         override val recognized = MutableStateFlow<List<RecognizedActor>>(emptyList())
-        override fun start() { events += "start" }
+        override fun start(isPlaying: Boolean) { events += "start($isPlaying)" }
         override fun onPlaybackPaused() { events += "paused" }
         override fun onPlaybackResumed() { events += "resumed" }
         override fun onSeek() { events += "seek" }
@@ -80,7 +81,7 @@ class InSightRecognitionTest {
         runCurrent()
 
         assertEquals(1, h.ensureCalls)
-        assertEquals(listOf("start"), h.sessions.single().events)
+        assertEquals(listOf("start(true)"), h.sessions.single().events)
         assertEquals(
             listOf(
                 MetaCastMember("Keanu Reeves", "role 6384", "https://img/6384-a.jpg", 6384),
@@ -88,6 +89,20 @@ class InSightRecognitionTest {
             ),
             h.inThisScene,
         )
+    }
+
+    @Test
+    fun `opening while paused starts the session paused`() = runTest {
+        val h = Harness().apply {
+            models = this@InSightRecognitionTest.models
+            isPlaying.value = false
+        }
+        val recognition = recognition(h)
+
+        recognition.open()
+        runCurrent()
+
+        assertEquals(listOf("start(false)"), h.sessions.single().events)
     }
 
     @Test
@@ -102,7 +117,7 @@ class InSightRecognitionTest {
         recognition.close()
         runCurrent()
 
-        assertEquals(listOf("start", "close"), h.sessions.single().events)
+        assertEquals(listOf("start(true)", "close"), h.sessions.single().events)
         assertEquals(emptyList<MetaCastMember>(), h.inThisScene)
     }
 
@@ -120,7 +135,7 @@ class InSightRecognitionTest {
 
         recognition.open()
         runCurrent()
-        assertEquals(listOf("start"), h.sessions.single().events)
+        assertEquals(listOf("start(true)"), h.sessions.single().events)
     }
 
     @Test
@@ -133,7 +148,7 @@ class InSightRecognitionTest {
         recognition.close()
         recognition.close()
 
-        assertEquals(listOf("start", "close"), h.sessions.single().events)
+        assertEquals(listOf("start(true)", "close"), h.sessions.single().events)
     }
 
     @Test
@@ -149,7 +164,7 @@ class InSightRecognitionTest {
         h.isPlaying.value = true
         runCurrent()
 
-        assertEquals(listOf("start", "paused", "seek", "resumed"), h.sessions.single().events)
+        assertEquals(listOf("start(true)", "paused", "seek", "resumed"), h.sessions.single().events)
     }
 
     @Test
@@ -164,7 +179,7 @@ class InSightRecognitionTest {
         h.isPlaying.value = false
         runCurrent()
 
-        assertEquals(listOf("start", "close"), h.sessions.single().events)
+        assertEquals(listOf("start(true)", "close"), h.sessions.single().events)
     }
 
     @Test
@@ -180,7 +195,7 @@ class InSightRecognitionTest {
         h.openFails = false
         recognition.open()
         runCurrent()
-        assertEquals(listOf("start"), h.sessions.single().events)
+        assertEquals(listOf("start(true)"), h.sessions.single().events)
     }
 
     @Test
@@ -202,7 +217,7 @@ class InSightRecognitionTest {
         recognition.open()
         runCurrent()
         assertEquals(2, h.ensureCalls)
-        assertEquals(listOf("start"), h.sessions.single().events)
+        assertEquals(listOf("start(true)"), h.sessions.single().events)
     }
 
     @Test

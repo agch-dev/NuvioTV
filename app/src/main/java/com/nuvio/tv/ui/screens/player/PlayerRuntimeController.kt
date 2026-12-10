@@ -112,6 +112,7 @@ class PlayerRuntimeController(
     internal val serverStreams: ServerStreams,
     internal val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
     internal val faceModels: com.nuvio.tv.core.insight.FaceModels,
+    internal val inSightCastProvider: com.nuvio.tv.core.insight.InSightCastProvider,
     internal val actorRecognition: com.nuvio.tv.core.insight.ActorRecognition,
     internal val party: com.nuvio.tv.core.party.PartyRepository,
     internal val profileId: Int,
@@ -563,6 +564,7 @@ class PlayerRuntimeController(
     internal var metaGenres: List<String> = emptyList()
     internal var metaCountry: String? = null
     internal var metaFetchJob: Job? = null
+    internal var inSightCastDeferred: kotlinx.coroutines.Deferred<List<com.nuvio.tv.core.insight.CastCandidate>>? = null
     internal var inSightCastJob: Job? = null
     /** The title and episode the InSight cast was loaded for; a different one loads it again. */
     internal var inSightCastKey: String? = null

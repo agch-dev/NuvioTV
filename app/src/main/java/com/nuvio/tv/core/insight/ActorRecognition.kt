@@ -14,29 +14,30 @@ class ActorRecognition @Inject constructor(
     private val castReferences: CastReferenceStore,
 ) {
     /**
-     * A session for [context], not started yet. [models] come from `FaceModels.ensure()`; the
-     * models load off the main thread on [ActorRecognitionSession.start].
+     * A session for the title whose [cast] InSight lists, not started yet. [models] come from
+     * `FaceModels.ensure()`; the models load off the main thread once the session starts.
      *
      * @param scope the player's main scope; the session's work runs in a child of it.
+     * @param cast the cast InSight loaded for the panel (see [InSightCastProvider.fetchCast]), so
+     *   both come from the same TMDB requests.
      * @param grabFrame one frame from the player, or null; the session recycles it. Runs off the
      *   main thread and must not need it (e.g. `InSightFrameCapture.capture`).
-     * @param isPlaying / [positionMs] read the player's state; called on [scope]'s thread.
+     * @param releaseFrames frees what [grabFrame] reads from, when the session closes.
+     * @param positionMs reads the player's position; called on [scope]'s thread.
      */
     fun open(
         scope: CoroutineScope,
-        context: PlayingTitle,
+        cast: suspend () -> List<CastCandidate>,
         models: FaceModelPaths,
         grabFrame: suspend () -> Bitmap?,
-        isPlaying: () -> Boolean,
+        releaseFrames: () -> Unit,
         positionMs: () -> Long,
-        config: ActorRecognitionConfig = ActorRecognitionConfig(),
     ): ActorRecognitionSession = ActorRecognitionSession(
         scope = scope,
         loadPipeline = { OpenCvFacePipeline.load(models) },
-        prepareReferences = { embedder, referenceScope -> castReferences.prepare(context, embedder, referenceScope) },
+        prepareReferences = { embedder, referenceScope -> castReferences.prepare(cast, embedder, referenceScope) },
         grabFrame = grabFrame,
-        isPlaying = isPlaying,
+        releaseFrames = releaseFrames,
         positionMs = positionMs,
-        config = config,
     )
 }
