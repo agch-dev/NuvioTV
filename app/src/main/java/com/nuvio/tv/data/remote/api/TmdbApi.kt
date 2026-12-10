@@ -164,6 +164,13 @@ interface TmdbApi {
         @Query("api_key") apiKey: String
     ): Response<TmdbPersonImagesResponse>
 
+    /** One role of a person (a `credit_id` from their credits): for a series, the episodes and seasons it covers. */
+    @GET("credit/{credit_id}")
+    suspend fun getCreditDetails(
+        @Path("credit_id") creditId: String,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbCreditDetailsResponse>
+
     @GET("company/{company_id}")
     suspend fun getCompanyDetails(
         @Path("company_id") companyId: Int,
@@ -784,7 +791,14 @@ data class TmdbPersonCreditCast(
     @Json(name = "vote_average") val voteAverage: Double? = null,
     @Json(name = "vote_count") val voteCount: Int? = null,
     @Json(name = "overview") val overview: String? = null,
-    @Json(name = "genre_ids") val genreIds: List<Int>? = null
+    @Json(name = "genre_ids") val genreIds: List<Int>? = null,
+    @Json(name = "popularity") val popularity: Double? = null,
+    /** Place in a movie's cast (0 is top billed); TMDB gives none for series. */
+    @Json(name = "order") val order: Int? = null,
+    /** How many episodes of a series this role is credited in. */
+    @Json(name = "episode_count") val episodeCount: Int? = null,
+    /** Key for `credit/{credit_id}`, which lists the role's episodes and seasons. */
+    @Json(name = "credit_id") val creditId: String? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -856,4 +870,33 @@ data class TmdbNetworkDetailsResponse(
     @Json(name = "homepage") val homepage: String? = null,
     @Json(name = "logo_path") val logoPath: String? = null,
     @Json(name = "origin_country") val originCountry: String? = null
+)
+
+// ── Credit details (`credit/{credit_id}`) ──
+
+@JsonClass(generateAdapter = true)
+data class TmdbCreditDetailsResponse(
+    @Json(name = "id") val id: String? = null,
+    @Json(name = "media_type") val mediaType: String? = null,
+    @Json(name = "media") val media: TmdbCreditDetailsMedia? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbCreditDetailsMedia(
+    @Json(name = "id") val id: Int? = null,
+    /** The episodes the role is credited in (a guest or recurring role). */
+    @Json(name = "episodes") val episodes: List<TmdbCreditDetailsEpisode>? = null,
+    /** The seasons the role is credited for as a whole (a regular), with no episodes listed. */
+    @Json(name = "seasons") val seasons: List<TmdbCreditDetailsSeason>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbCreditDetailsEpisode(
+    @Json(name = "season_number") val seasonNumber: Int? = null,
+    @Json(name = "episode_number") val episodeNumber: Int? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbCreditDetailsSeason(
+    @Json(name = "season_number") val seasonNumber: Int? = null
 )

@@ -1,0 +1,87 @@
+{
+ "credit_type": "cast",
+ "department": "Acting",
+ "job": "Actor",
+ "media": {
+  "adult": false,
+  "backdrop_path": "/n9I6q0oHVKrSSxt9wSc7q3peuZW.jpg",
+  "genre_ids": [
+   16,
+   10765,
+   10759
+  ],
+  "id": 62125,
+  "name": "Vixen",
+  "original_language": "en",
+  "original_name": "Vixen",
+  "overview": "Originally from Africa, Mari McGabe's parents were killed by local greed, corruption and wanton violence. But the orphaned Marl refuses to succumb to the terrors surrounding her. Inheriting her family's Tantu Totem, Mari can access the powers of animals - anything from the super-strength of a gorilla to the speed of a cheetah. As Vixen she fights valiantly to protect the world from threats like those that claimed her family.",
+  "popularity": 8.1789,
+  "poster_path": "/tf0guyMkK92Bvsnk7vfMTM7ybt5.jpg",
+  "first_air_date": "2015-08-25",
+  "softcore": false,
+  "vote_average": 6.901,
+  "vote_count": 136,
+  "media_type": "tv",
+  "origin_country": [
+   "US"
+  ],
+  "character": "Felicity Smoak (voice)",
+  "episodes": [
+   {
+    "id": 1237073,
+    "name": "Trial by Fire: Episode 4",
+    "overview": "Vixen goes totem hunting in Star City with assistance from some super-helpful friends.",
+    "vote_average": 7.5,
+    "vote_count": 4,
+    "media_type": "tv_episode",
+    "air_date": "2016-11-04",
+    "episode_number": 4,
+    "episode_type": "standard",
+    "production_code": "",
+    "runtime": 5,
+    "season_number": 2,
+    "show_id": 62125,
+    "still_path": "/qDLo3edoixQQIEoSlRWKBFzMmIO.jpg"
+   }
+  ],
+  "seasons": [
+   {
+    "id": 65209,
+    "name": "Family Reunion",
+    "overview": "",
+    "poster_path": "/uMwN42j6PBsrjAkXdb46BSxXVbj.jpg",
+    "vote_average": 7.1,
+    "media_type": "tv_season",
+    "air_date": "2015-08-25",
+    "season_number": 1,
+    "show_id": 62125,
+    "episode_count": 6
+   },
+   {
+    "id": 81088,
+    "name": "Trial by Fire",
+    "overview": "",
+    "poster_path": "/7YTPBf8HPiHqOAocvd0MHd77dMF.jpg",
+    "vote_average": 7.7,
+    "media_type": "tv_season",
+    "air_date": "2016-10-13",
+    "season_number": 2,
+    "show_id": 62125,
+    "episode_count": 6
+   }
+  ]
+ },
+ "media_type": "tv",
+ "id": "55db59de925141721d006997",
+ "person": {
+  "adult": false,
+  "id": 1224027,
+  "name": "Emily Bett Rickards",
+  "original_name": "Emily Bett Rickards",
+  "popularity": 1.6273,
+  "media_type": "person",
+  "gender": 1,
+  "known_for_department": "Acting",
+  "profile_path": "/eyMfgXd9U7gld8L7zdfAcmTCbtr.jpg"
+ }
+}
