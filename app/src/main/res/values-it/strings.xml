@@ -2163,6 +2163,8 @@
 <string name="cast_detail_error">Qualcosa è andato storto</string>
 <string name="cast_detail_retry">Riprova</string>
 <string name="cast_detail_filmography">Filmografia</string>
+<string name="cast_detail_from_your_history">Dalla tua cronologia</string>
+<string name="cast_detail_history_watched_episodes">%1$d ep.</string>
 <string name="cast_detail_born">Nato: %1$s</string>
 <string name="cast_detail_born_died">Nato: %1$s — †%2$s</string>
 <string name="cast_detail_age">età %1$d</string>

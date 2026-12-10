@@ -1906,6 +1906,8 @@
     <string name="cast_detail_error">Něco se pokazilo</string>
     <string name="cast_detail_retry">Opakovat</string>
     <string name="cast_detail_filmography">Filmografie</string>
+    <string name="cast_detail_from_your_history">Z vaší historie</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Narozen/a: %1$s</string>
     <string name="cast_detail_born_died">Narozen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">věk %1$d</string>

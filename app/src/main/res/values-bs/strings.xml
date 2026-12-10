@@ -1200,6 +1200,8 @@
     <string name="cast_detail_error">Nešto je pošlo po zlu</string>
     <string name="cast_detail_retry">Pokušaj ponovo</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iz tvoje historije</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Rođen/a: %1$s</string>
     <string name="cast_detail_born_died">Rođen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d god.</string>

@@ -2554,6 +2554,8 @@
     <string name="cast_detail_error">Đã xảy ra lỗi</string>
     <string name="cast_detail_retry">Thử lại</string>
     <string name="cast_detail_filmography">Sự nghiệp</string>
+    <string name="cast_detail_from_your_history">Từ lịch sử của bạn</string>
+    <string name="cast_detail_history_watched_episodes">%1$d tập</string>
     <string name="cast_detail_filter_all">Tất cả</string>
     <string name="cast_detail_born">Sinh: %1$s</string>
     <string name="cast_detail_born_died">Sinh: %1$s — †%2$s</string>

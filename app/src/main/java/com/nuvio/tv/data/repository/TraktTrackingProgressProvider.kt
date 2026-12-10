@@ -9,6 +9,7 @@ import com.nuvio.tv.data.local.TraktAuthDataStore
 import com.nuvio.tv.data.local.TraktSettingsDataStore
 import com.nuvio.tv.data.trakt.TraktHistoryService
 import com.nuvio.tv.data.trakt.TraktSyncRepository
+import com.nuvio.tv.data.trakt.watchHistory
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import java.util.concurrent.ConcurrentHashMap
@@ -98,6 +99,11 @@ class TraktTrackingProgressProvider @Inject constructor(
     override suspend fun watchedShowEpisodes(): Map<String, Set<Pair<Int, Int>>> {
         syncRepository.ensureLoaded()
         return syncRepository.projection.value.watchedShowEpisodes
+    }
+
+    override suspend fun watchHistory(): List<WatchedItem> {
+        syncRepository.ensureLoaded()
+        return syncRepository.state.value.snapshot.watchHistory()
     }
 
     override suspend fun showIdSiblings(): Map<String, Set<String>> {

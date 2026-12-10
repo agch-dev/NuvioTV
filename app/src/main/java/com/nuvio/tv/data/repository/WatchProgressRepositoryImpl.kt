@@ -781,6 +781,12 @@ class WatchProgressRepositoryImpl @Inject constructor(
             .mapValues { (_, items) -> items.map { it.season!! to it.episode!! }.toSet() }
     }
 
+    override suspend fun getWatchHistory(): List<WatchedItem> {
+        val profileId = profileManager.activeProfileId.value
+        return activeProgressProvider()?.watchHistory()
+            ?: watchedItemsPreferences.getAllItems(profileId)
+    }
+
     override suspend fun getShowIdSiblings(): Map<String, Set<String>> {
         return activeProgressProvider()?.showIdSiblings().orEmpty()
     }

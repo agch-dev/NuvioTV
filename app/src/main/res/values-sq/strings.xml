@@ -1979,6 +1979,8 @@
     <string name="cast_detail_error">Diçka shkoi keq</string>
     <string name="cast_detail_retry">Provo përsëri</string>
     <string name="cast_detail_filmography">Filmografia</string>
+    <string name="cast_detail_from_your_history">Nga historiku yt</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Lindur: %1$s</string>
     <string name="cast_detail_born_died">Lindur: %1$s — †%2$s</string>
     <string name="cast_detail_age">mosha %1$d</string>

@@ -1032,6 +1032,8 @@
     <string name="cast_detail_error">Noe gikk galt</string>
     <string name="cast_detail_retry">Prøv igjen</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Fra historikken din</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>

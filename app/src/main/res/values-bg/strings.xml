@@ -2360,6 +2360,8 @@
     <string name="cast_detail_error">Нещо се обърка</string>
     <string name="cast_detail_retry">Повторен опит</string>
     <string name="cast_detail_filmography">Филмография</string>
+    <string name="cast_detail_from_your_history">От историята ви</string>
+    <string name="cast_detail_history_watched_episodes">%1$d еп.</string>
     <string name="cast_detail_born">Роден: %1$s</string>
     <string name="cast_detail_born_died">Роден: %1$s — †%2$s</string>
     <string name="cast_detail_age">възраст %1$d</string>

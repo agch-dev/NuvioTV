@@ -3,6 +3,7 @@ package com.nuvio.tv.domain.repository
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.domain.model.WatchedItem
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 
 /**
@@ -22,6 +23,12 @@ interface WatchProgressRepository {
 
     val watchedItems: Flow<List<WatchedItem>>
         get() = flowOf(emptyList())
+
+    /**
+     * Every watched movie and episode with when it was watched, from the active source (Trakt,
+     * Simkl, MDBList or the local history).
+     */
+    suspend fun getWatchHistory(): List<WatchedItem> = watchedItems.first()
     
     /**
      * Get watch progress for a specific content item (movie or series)

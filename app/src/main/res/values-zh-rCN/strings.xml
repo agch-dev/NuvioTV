@@ -2237,6 +2237,8 @@
     <string name="cast_detail_error">出错了</string>
     <string name="cast_detail_retry">重试</string>
     <string name="cast_detail_filmography">作品集</string>
+    <string name="cast_detail_from_your_history">来自你的观看记录</string>
+    <string name="cast_detail_history_watched_episodes">%1$d 集</string>
     <string name="cast_detail_born">出生：%1$s</string>
     <string name="cast_detail_born_died">出生：%1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d 岁</string>

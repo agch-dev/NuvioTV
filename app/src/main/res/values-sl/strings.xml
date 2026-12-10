@@ -1464,6 +1464,8 @@
     <string name="cast_detail_error">Nekaj je šlo narobe</string>
 	<string name="cast_detail_retry">Poskusi znova</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iz vaše zgodovine</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Rojen/a: %1$s</string>
 	<string name="cast_detail_born_died">Rojen/a: %1$s — †%2$s</string>
     <string name="cast_detail_age">starost %1$d</string>

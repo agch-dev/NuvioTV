@@ -1725,6 +1725,8 @@
     <string name="cast_detail_error">Niečo sa pokazilo</string>
     <string name="cast_detail_retry">Skúsiť znova</string>
     <string name="cast_detail_filmography">Filmografia</string>
+    <string name="cast_detail_from_your_history">Z vašej histórie</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Narodený: %1$s</string>
     <string name="cast_detail_born_died">Narodený: %1$s — †%2$s</string>
     <string name="cast_detail_age">vek %1$d</string>

@@ -1712,6 +1712,8 @@
     <string name="cast_detail_error">Terjadi kesalahan</string>
     <string name="cast_detail_retry">Coba Lagi</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Dari riwayat Anda</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_born">Lahir: %1$s</string>
     <string name="cast_detail_born_died">Lahir: %1$s — †%2$s</string>
     <string name="cast_detail_age">usia %1$d</string>

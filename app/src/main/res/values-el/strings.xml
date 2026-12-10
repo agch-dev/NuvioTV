@@ -2309,6 +2309,8 @@
   <string name="cast_detail_error">Κάτι πήγε στραβά</string>
   <string name="cast_detail_retry">Δοκιμάστε ξανά</string>
   <string name="cast_detail_filmography">Φιλμογραφία</string>
+  <string name="cast_detail_from_your_history">Από το ιστορικό σας</string>
+  <string name="cast_detail_history_watched_episodes">%1$d επ.</string>
   <string name="cast_detail_filter_all">Όλα</string>
   <string name="cast_detail_born">Γεννήθηκε: %1$s</string>
   <string name="cast_detail_born_died">Γεννήθηκε: %1$s — †%2$s</string>

@@ -1841,6 +1841,8 @@
     <string name="cast_detail_error">Något gick fel</string>
     <string name="cast_detail_retry">Försök igen</string>
     <string name="cast_detail_filmography">Filmografi</string>
+    <string name="cast_detail_from_your_history">Från din historik</string>
+    <string name="cast_detail_history_watched_episodes">%1$d avs.</string>
     <string name="cast_detail_filter_all">Alla</string>
 
     <!-- CatalogSeeAllScreen -->

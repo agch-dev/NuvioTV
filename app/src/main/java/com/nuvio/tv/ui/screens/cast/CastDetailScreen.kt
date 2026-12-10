@@ -120,6 +120,7 @@ fun CastDetailScreen(
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
+    val historyCards by viewModel.historyCards.collectAsState()
     var isBiographyExpanded by rememberSaveable(viewModel.personId) { mutableStateOf(false) }
 
     BackHandler {
@@ -160,7 +161,8 @@ fun CastDetailScreen(
                         isItemWatched = { item ->
                             if (item.apiType == "movie") item.id in watchedMovieIds
                             else item.id in watchedSeriesIds
-                        }
+                        },
+                        historyCards = historyCards
                     )
                 }
             }
@@ -216,7 +218,8 @@ private fun CastDetailContent(
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit,
     posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     posterCardCornerRadiusDp: Int = 12,
-    isItemWatched: (MetaPreview) -> Boolean = { false }
+    isItemWatched: (MetaPreview) -> Boolean = { false },
+    historyCards: List<PersonHistoryCard> = emptyList()
 ) {
     val backgroundColor = NuvioTheme.colors.Background
     val accentColor = NuvioTheme.colors.Secondary
@@ -315,7 +318,14 @@ private fun CastDetailContent(
             visible = true,
             enter = fadeIn()
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
+            // Scrolls so the rails below the filmography come into view (not while the
+            // biography is expanded: the hero then takes the remaining height).
+            val pageScrollState = rememberScrollState()
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .then(if (isBiographyExpanded) Modifier else Modifier.verticalScroll(pageScrollState))
+            ) {
                 HeroSection(
                     person = person,
                     isBiographyExpanded = isBiographyExpanded,
@@ -373,6 +383,16 @@ private fun CastDetailContent(
                             )
                         }
                     }
+                }
+
+                if (!isBiographyExpanded) {
+                    PersonHistorySection(
+                        cards = historyCards,
+                        posterCardStyle = filmographyPosterStyle,
+                        onItemClick = { item -> onNavigateToDetail(item.id, item.apiType, null) },
+                        onItemLongPress = { item -> posterOptions.show(item, null) },
+                        isItemWatched = isItemWatched
+                    )
                 }
             }
         }
@@ -604,7 +624,7 @@ private fun HeroSection(
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun SectionHeader(
+internal fun SectionHeader(
     title: String,
     count: Int,
     trailingContent: @Composable () -> Unit = {}
