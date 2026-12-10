@@ -114,6 +114,18 @@ fun truthy(value: String?): Boolean {
 }
 
 val buildingAppBundle = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+val supportedAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val requestedAbis = providers.gradleProperty("abi").orNull
+    ?.split(",")
+    ?.map { it.trim() }
+    ?.filter { it.isNotEmpty() }
+    ?.also { abis ->
+        val unknown = abis.filterNot { it in supportedAbis }
+        require(unknown.isEmpty()) {
+            "Unsupported -Pabi value(s): ${unknown.joinToString(", ")}. Supported: ${supportedAbis.joinToString(", ")}"
+        }
+    }
+    ?.takeIf { it.isNotEmpty() }
 val useDebugReleaseSigning = env("CI_USE_DEBUG_SIGNING").equals("true", ignoreCase = true)
 val useLocalFfmpegDecoder = truthy(
     providers.gradleProperty("useLocalFfmpegDecoder").orNull
@@ -306,8 +318,8 @@ android {
         abi {
             isEnable = !buildingAppBundle
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-            isUniversalApk = true
+            include(*(requestedAbis ?: supportedAbis).toTypedArray())
+            isUniversalApk = requestedAbis == null
         }
     }
 
