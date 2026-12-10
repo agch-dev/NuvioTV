@@ -349,6 +349,9 @@ android {
             keepDebugSymbols += "**/libnuvio_usenet.so"
             // Audio Sync uses the JNI API; these unused native APIs duplicate runtime code.
             excludes += listOf("lib/*/libsherpa-onnx-c-api.so", "lib/*/libsherpa-onnx-cxx-api.so")
+            // InSight Actor Recognition: OpenCV ships ~97 MB of emulator libs that break packaging the
+            // universal APK. x86 devices fall back to the TMDB cast (the pipeline fails to load).
+            excludes += listOf("lib/x86/libopencv_java4.so", "lib/x86_64/libopencv_java4.so")
             // Keep one consistent native set across dependencies.
             pickFirsts += listOf(
                 "lib/*/libc++_shared.so",
@@ -631,6 +634,9 @@ dependencies {
     // Performance profiling
     implementation("androidx.metrics:metrics-performance:1.0.0-rc01")  // JankStats
     debugImplementation("androidx.compose.runtime:runtime-tracing")
+
+    // InSight Actor Recognition: YuNet + SFace through OpenCV DNN (docs/adr/0001).
+    implementation("org.opencv:opencv:4.12.0")
 
     add("fullImplementation", "org.webjars.npm:crypto-js:4.2.0")
 
