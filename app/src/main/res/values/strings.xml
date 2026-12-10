@@ -2161,6 +2161,8 @@
     <string name="player_insight_in_this_scene">In this scene</string>
     <string name="player_insight_loading_cast">Loading cast…</string>
     <string name="player_insight_no_cast">No cast information for this title</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight Actor Recognition</string>
+    <string name="licenses_attributions_actor_recognition_body">On first use, Actor Recognition downloads two models from the OpenCV Zoo: YuNet for face detection (MIT, Shiqi Yu) and SFace int8 for face recognition (Apache-2.0, Yaoyao Zhong).</string>
     <string name="pause_back_to_details">Back to details</string>
     <string name="pause_as_character">as %1$s</string>
 
