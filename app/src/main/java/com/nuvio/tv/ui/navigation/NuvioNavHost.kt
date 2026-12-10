@@ -1226,6 +1226,10 @@ private fun PlaybackNavHost(
                     )
                 },
                 onOpenPartyMedia = ::openPartyMedia,
+                onOpenPersonPage = { personId, personName ->
+                    // The player stays below the Person page, so Back returns to it.
+                    navController.navigate(Screen.CastDetail.createRoute(personId, personName))
+                },
                 onPlaybackErrorBack = {
                     val returnedToStream = popBackToStream()
                     if (!returnedToStream) {

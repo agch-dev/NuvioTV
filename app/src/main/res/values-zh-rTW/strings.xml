@@ -1867,6 +1867,9 @@
 
     <string name="pause_you_are_watching">您正在觀看</string>
     <string name="pause_cast_label">演員</string>
+    <string name="player_insight_in_this_scene">本場景中</string>
+    <string name="player_insight_loading_cast">正在載入演員…</string>
+    <string name="player_insight_no_cast">暫無演員資訊</string>
     <string name="pause_back_to_details">返回詳情</string>
     <string name="pause_as_character">飾演 %1$s</string>
 

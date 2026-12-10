@@ -874,6 +874,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du ser</string>
     <string name="pause_cast_label">Kast</string>
+    <string name="player_insight_in_this_scene">I denne scenen</string>
+    <string name="player_insight_loading_cast">Laster inn rollebesetning…</string>
+    <string name="player_insight_no_cast">Ingen informasjon om rollebesetningen</string>
     <string name="pause_back_to_details">Tilbake til detaljer</string>
     <string name="pause_as_character">som %1$s</string>
 

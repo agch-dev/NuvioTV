@@ -1926,6 +1926,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">أنت تشاهد</string>
     <string name="pause_cast_label">طاقم العمل</string>
+    <string name="player_insight_in_this_scene">في هذا المشهد</string>
+    <string name="player_insight_loading_cast">جارٍ تحميل طاقم التمثيل…</string>
+    <string name="player_insight_no_cast">لا تتوفر معلومات عن طاقم التمثيل</string>
     <string name="pause_back_to_details">العودة للتفاصيل</string>
     <string name="pause_as_character">بدور %1$s</string>
 

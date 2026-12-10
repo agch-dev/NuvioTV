@@ -757,6 +757,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Jūs žiūrite</string>
     <string name="pause_cast_label">Aktoriai</string>
+    <string name="player_insight_in_this_scene">Šioje scenoje</string>
+    <string name="player_insight_loading_cast">Įkeliami aktoriai…</string>
+    <string name="player_insight_no_cast">Informacijos apie aktorius nėra</string>
     <string name="pause_back_to_details">Grįžti į informaciją</string>
     <string name="pause_as_character">Vaidmuo: %1$s</string>
 

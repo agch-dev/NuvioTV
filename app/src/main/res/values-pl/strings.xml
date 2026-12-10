@@ -967,6 +967,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Oglądasz</string>
     <string name="pause_cast_label">Obsada</string>
+    <string name="player_insight_in_this_scene">W tej scenie</string>
+    <string name="player_insight_loading_cast">Wczytywanie obsady…</string>
+    <string name="player_insight_no_cast">Brak informacji o obsadzie</string>
     <string name="pause_back_to_details">Wróć do szczegółów</string>
     <string name="pause_as_character">jako %1$s</string>
 

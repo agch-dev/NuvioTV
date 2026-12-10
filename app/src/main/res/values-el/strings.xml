@@ -1955,6 +1955,9 @@
   <!-- PauseOverlay -->
   <string name="pause_you_are_watching">Παρακολουθείτε</string>
   <string name="pause_cast_label">Ηθοποιοί</string>
+  <string name="player_insight_in_this_scene">Σε αυτή τη σκηνή</string>
+  <string name="player_insight_loading_cast">Φόρτωση ηθοποιών…</string>
+  <string name="player_insight_no_cast">Δεν υπάρχουν πληροφορίες για τους ηθοποιούς</string>
   <string name="pause_back_to_details">Επιστροφή σε λεπτομέρειες</string>
   <string name="pause_as_character">ως %1$s</string>
   <!-- PostPlayOverlay -->

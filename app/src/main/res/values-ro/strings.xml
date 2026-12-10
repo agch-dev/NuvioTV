@@ -2118,6 +2118,9 @@
 
     <string name="pause_you_are_watching">Vizionezi</string>
     <string name="pause_cast_label">Distribuție</string>
+    <string name="player_insight_in_this_scene">În această scenă</string>
+    <string name="player_insight_loading_cast">Se încarcă distribuția…</string>
+    <string name="player_insight_no_cast">Nu există informații despre distribuție</string>
     <string name="pause_back_to_details">Înapoi la detalii</string>
     <string name="pause_as_character">în rolul %1$s</string>
 

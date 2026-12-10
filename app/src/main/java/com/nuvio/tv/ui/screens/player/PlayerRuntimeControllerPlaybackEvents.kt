@@ -1524,6 +1524,7 @@ fun PlayerRuntimeController.scheduleHideControls() {
             !_uiState.value.showEpisodesPanel && !_uiState.value.showSourcesPanel &&
             !_uiState.value.showChaptersPanel &&
             !_uiState.value.showPartyPanel &&
+            !_uiState.value.showInSightPanel &&
             !_uiState.value.showStreamInfoOverlay) {
             _uiState.update { it.copy(showControls = false) }
         }
@@ -1633,7 +1634,8 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showStreamInfoOverlay ||
-            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel
+            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel ||
+            s.showInSightPanel
         if (!s.isPlaying && s.pauseOverlayEnabled && s.error == null && !anyPanelOpen) {
             _uiState.update { it.copy(showPauseOverlay = true, showControls = false) }
         }
@@ -2165,6 +2167,12 @@ fun PlayerRuntimeController.onEvent(
         }
         PlayerEvent.OnDismissPartyPanel -> {
             dismissPartyPanel()
+        }
+        PlayerEvent.OnShowInSightPanel -> {
+            showInSightPanel()
+        }
+        PlayerEvent.OnDismissInSightPanel -> {
+            dismissInSightPanel()
         }
         PlayerEvent.OnReloadSourceStreams -> {
             loadSourceStreams(forceRefresh = true)

@@ -1616,6 +1616,9 @@
 
     <string name="pause_you_are_watching">Právě sledujete</string>
     <string name="pause_cast_label">Obsazení</string>
+    <string name="player_insight_in_this_scene">V této scéně</string>
+    <string name="player_insight_loading_cast">Načítání obsazení…</string>
+    <string name="player_insight_no_cast">Informace o obsazení nejsou k dispozici</string>
     <string name="pause_back_to_details">Zpět na podrobnosti</string>
     <string name="pause_as_character">jako %1$s</string>
 

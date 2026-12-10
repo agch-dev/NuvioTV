@@ -2157,6 +2157,9 @@
 
     <string name="pause_you_are_watching">Vous regardez</string>
     <string name="pause_cast_label">Distribution</string>
+    <string name="player_insight_in_this_scene">Dans cette scène</string>
+    <string name="player_insight_loading_cast">Chargement de la distribution…</string>
+    <string name="player_insight_no_cast">Aucune information sur la distribution</string>
     <string name="pause_back_to_details">Retour aux détails</string>
     <string name="pause_as_character">dans le rôle de %1$s</string>
 

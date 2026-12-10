@@ -1524,6 +1524,9 @@
 
     <string name="pause_you_are_watching">Du ser</string>
     <string name="pause_cast_label">Medvirkende</string>
+    <string name="player_insight_in_this_scene">I denne scene</string>
+    <string name="player_insight_loading_cast">Indlæser medvirkende…</string>
+    <string name="player_insight_no_cast">Ingen oplysninger om medvirkende</string>
     <string name="pause_back_to_details">Tilbage til detaljer</string>
     <string name="pause_as_character">som %1$s</string>
 

@@ -1794,6 +1794,9 @@
 
 <string name="pause_you_are_watching">Stai guardando</string>
 <string name="pause_cast_label">Interpreti</string>
+<string name="player_insight_in_this_scene">In questa scena</string>
+<string name="player_insight_loading_cast">Caricamento del cast…</string>
+<string name="player_insight_no_cast">Nessuna informazione sul cast</string>
 <string name="pause_back_to_details">Torna ai dettagli</string>
 <string name="pause_as_character">nel ruolo di %1$s</string>
 

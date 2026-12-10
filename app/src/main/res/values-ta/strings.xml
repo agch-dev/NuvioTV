@@ -1303,6 +1303,9 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">நீங்கள் பார்க்கிறது</string>
     <string name="pause_cast_label">நடிகர்கள்</string>
+    <string name="player_insight_in_this_scene">இந்தக் காட்சியில்</string>
+    <string name="player_insight_loading_cast">நடிகர்கள் ஏற்றப்படுகின்றனர்…</string>
+    <string name="player_insight_no_cast">நடிகர்கள் பற்றிய தகவல் இல்லை</string>
     <string name="pause_back_to_details">விவரங்களுக்கு திரும்பு</string>
     <string name="pause_as_character">%1$s ஆக</string>
 

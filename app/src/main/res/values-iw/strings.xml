@@ -2145,6 +2145,9 @@
 
     <string name="pause_you_are_watching">על המסך עכשיו</string>
     <string name="pause_cast_label">שחקנים</string>
+    <string name="player_insight_in_this_scene">בסצנה הזו</string>
+    <string name="player_insight_loading_cast">טוען שחקנים…</string>
+    <string name="player_insight_no_cast">אין מידע על השחקנים</string>
     <string name="pause_back_to_details">חזרה לפרטים</string>
     <string name="pause_as_character">בתפקיד %1$s</string>
 
