@@ -1,9 +1,16 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.os.SystemClock
+import com.nuvio.tv.core.insight.SceneContext
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.ui.screens.player.insight.FaceModelPaths
+import com.nuvio.tv.ui.screens.player.insight.InSightRecognition
+import com.nuvio.tv.ui.screens.player.insight.InSightRecognitionSession
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -33,11 +40,83 @@ internal fun PlayerRuntimeController.showInSightPanel() {
         )
     }
     loadInSightCast()
+    inSightRecognition.open()
 }
 
 internal fun PlayerRuntimeController.dismissInSightPanel() {
+    inSightRecognition.close()
     _uiState.update { it.copy(showInSightPanel = false) }
     scheduleHideControls()
+}
+
+/**
+ * Closes InSight before the player is released, switched or backgrounded: Actor Recognition must
+ * stop grabbing frames before mpv's `releasePlayer()`, and holds no models while InSight is closed.
+ */
+internal fun PlayerRuntimeController.closeInSightForPlayerChange() {
+    inSightRecognition.close()
+    if (_uiState.value.showInSightPanel) {
+        _uiState.update { it.copy(showInSightPanel = false) }
+    }
+}
+
+/** Seeks reset the scene: who was on screen before isn't there anymore. */
+internal fun PlayerRuntimeController.onInSightSeek() {
+    if (_uiState.value.showInSightPanel) inSightRecognition.onSeek()
+}
+
+internal fun PlayerRuntimeController.createInSightRecognition() = InSightRecognition(
+    scope = scope,
+    isEnabled = { playerSettingsDataStore.playerSettings.first().recognizeActorsEnabled },
+    ensureModels = { faceModels.ensure() },
+    openSession = { models -> openActorRecognitionSession(models) },
+    isPlaying = _uiState.map { it.isPlaying }.distinctUntilChanged(),
+    publish = { actors ->
+        _uiState.update { it.copy(inSight = it.inSight.copy(inThisScene = actors)) }
+    },
+    now = SystemClock::elapsedRealtime,
+)
+
+private fun PlayerRuntimeController.openActorRecognitionSession(models: FaceModelPaths): InSightRecognitionSession {
+    val id = contentId
+    val type = contentType
+    require(!id.isNullOrBlank() && !type.isNullOrBlank() && !type.equals("cloud", ignoreCase = true)) {
+        "No title to recognize actors for"
+    }
+    val fallbackImdbId = runCatching { metaRepository.getCachedMeta(type, id)?.imdbId }
+        .getOrNull()
+        ?.takeIf { it.startsWith("tt") }
+    val capture = InSightFrameCapture()
+    val session = actorRecognition.open(
+        scope = scope,
+        context = SceneContext(
+            contentId = id,
+            contentType = type,
+            title = contentName ?: title,
+            season = currentSeason,
+            episode = currentEpisode,
+            fallbackImdbId = fallbackImdbId,
+        ),
+        models = models,
+        grabFrame = { (capture.capture(inSightFrameSource()) as? InSightFrame.Captured)?.bitmap },
+        isPlaying = { _uiState.value.isPlaying },
+        positionMs = { currentPlaybackPositionMs() ?: 0L },
+    )
+    return object : InSightRecognitionSession {
+        override val recognized = session.recognized
+        override fun start() = session.start()
+        override fun onPlaybackPaused() = session.onPlaybackPaused()
+        override fun onPlaybackResumed() = session.onPlaybackResumed()
+        override fun onSeek() = session.onSeek()
+        override fun close() {
+            // The session first waits out a frame grab in flight; only then can the capture thread go.
+            try {
+                session.close()
+            } finally {
+                capture.release()
+            }
+        }
+    }
 }
 
 /**
@@ -52,6 +131,7 @@ internal fun PlayerRuntimeController.onOpenPersonPageFromInSight() {
             _uiState.update { it.copy(pendingSeekPosition = position) }
         }
     }
+    inSightRecognition.close()
     _uiState.update { it.copy(showInSightPanel = false) }
 }
 

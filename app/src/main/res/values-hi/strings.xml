@@ -760,6 +760,11 @@
     <string name="player_insight_in_this_scene">इस दृश्य में</string>
     <string name="player_insight_loading_cast">कलाकार लोड हो रहे हैं…</string>
     <string name="player_insight_no_cast">कलाकारों की जानकारी उपलब्ध नहीं है</string>
+    <string name="playback_insight_recognize_actors">अभिनेताओं को पहचानें</string>
+    <string name="playback_insight_recognize_actors_sub">InSight दिखाता है कि स्क्रीन पर कौन है। चेहरे के मॉडल (लगभग 10 MB) पहली बार डाउनलोड होते हैं।</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight अभिनेता पहचान</string>
+    <string name="licenses_attributions_actor_recognition_body">पहली बार उपयोग पर अभिनेता पहचान OpenCV Zoo से दो मॉडल डाउनलोड करती है: चेहरा पहचानने के लिए YuNet (MIT, Shiqi Yu) और चेहरा मिलान के लिए SFace int8 (Apache-2.0, Yaoyao Zhong)।</string>
+    <string name="licenses_attributions_opencv_body">अभिनेता पहचान अपने चेहरे के मॉडल OpenCV 4.12 पर चलाती है (Apache-2.0, OpenCV टीम)।</string>
     <string name="pause_back_to_details">डिटेल्स पर वापस जाएँ</string>
     <string name="pause_as_character">%1$s के रूप में</string>
 

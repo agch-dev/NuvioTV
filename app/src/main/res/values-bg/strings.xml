@@ -1990,6 +1990,11 @@
     <string name="player_insight_in_this_scene">В тази сцена</string>
     <string name="player_insight_loading_cast">Зареждане на актьорите…</string>
     <string name="player_insight_no_cast">Няма информация за актьорския състав</string>
+    <string name="playback_insight_recognize_actors">Разпознаване на актьори</string>
+    <string name="playback_insight_recognize_actors_sub">InSight показва кой е на екрана. Моделите за лица (около 10 MB) се изтеглят при първото използване.</string>
+    <string name="licenses_attributions_actor_recognition_title">Разпознаване на актьори в InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">При първото използване разпознаването на актьори изтегля два модела от OpenCV Zoo: YuNet за откриване на лица (MIT, Shiqi Yu) и SFace int8 за разпознаване на лица (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Разпознаването на актьори изпълнява моделите за лица чрез OpenCV 4.12 (Apache-2.0, екипът на OpenCV).</string>
     <string name="pause_back_to_details">Обратно към подробностите</string>
     <string name="pause_as_character">като %1$s</string>
 

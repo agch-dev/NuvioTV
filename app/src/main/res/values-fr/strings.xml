@@ -2160,6 +2160,11 @@
     <string name="player_insight_in_this_scene">Dans cette scène</string>
     <string name="player_insight_loading_cast">Chargement de la distribution…</string>
     <string name="player_insight_no_cast">Aucune information sur la distribution</string>
+    <string name="playback_insight_recognize_actors">Reconnaître les acteurs</string>
+    <string name="playback_insight_recognize_actors_sub">InSight montre qui est à l’écran. Les modèles de visage (environ 10 Mo) sont téléchargés la première fois.</string>
+    <string name="licenses_attributions_actor_recognition_title">Reconnaissance des acteurs InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">À la première utilisation, la reconnaissance des acteurs télécharge deux modèles de l’OpenCV Zoo : YuNet pour la détection des visages (MIT, Shiqi Yu) et SFace int8 pour leur reconnaissance (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">La reconnaissance des acteurs exécute ses modèles de visage avec OpenCV 4.12 (Apache-2.0, équipe OpenCV).</string>
     <string name="pause_back_to_details">Retour aux détails</string>
     <string name="pause_as_character">dans le rôle de %1$s</string>
 

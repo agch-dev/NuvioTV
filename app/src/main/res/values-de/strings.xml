@@ -1322,6 +1322,11 @@
     <string name="player_insight_in_this_scene">In dieser Szene</string>
     <string name="player_insight_loading_cast">Besetzung wird geladen…</string>
     <string name="player_insight_no_cast">Keine Angaben zur Besetzung</string>
+    <string name="playback_insight_recognize_actors">Schauspieler erkennen</string>
+    <string name="playback_insight_recognize_actors_sub">InSight zeigt, wer im Bild ist. Die Gesichtsmodelle (ca. 10 MB) werden beim ersten Mal heruntergeladen.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight-Schauspielererkennung</string>
+    <string name="licenses_attributions_actor_recognition_body">Beim ersten Einsatz lädt die Schauspielererkennung zwei Modelle aus dem OpenCV Zoo: YuNet zur Gesichtserkennung (MIT, Shiqi Yu) und SFace int8 zur Gesichtszuordnung (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Die Schauspielererkennung führt ihre Gesichtsmodelle mit OpenCV 4.12 aus (Apache-2.0, OpenCV-Team).</string>
     <string name="pause_back_to_details">Zurück zu den Details</string>
     <string name="pause_as_character">als %1$s</string>
 

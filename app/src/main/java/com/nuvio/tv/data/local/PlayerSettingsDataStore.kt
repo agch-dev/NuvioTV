@@ -361,6 +361,8 @@ data class PlayerSettings(
     val osdClockEnabled: Boolean = true,
     val skipIntroEnabled: Boolean = true,
     val parentalGuideEnabled: Boolean = true,
+    /** InSight's Actor Recognition; off means no face models are downloaded or loaded. */
+    val recognizeActorsEnabled: Boolean = true,
     val autoSkipSegmentTypes: Set<AutoSkipSegmentType> = emptySet(),
     // Dolby Vision settings (libdovi conversion). dv7HandlingMode == HDR10_BASE_LAYER
     // replaces the legacy mapDV7ToHevc boolean (strip DV7, play HEVC base layer).
@@ -717,6 +719,7 @@ class PlayerSettingsDataStore @Inject constructor(
     private val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
     private val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
     private val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
+    private val recognizeActorsEnabledKey = booleanPreferencesKey("insight_recognize_actors_enabled")
     private val autoSkipSegmentTypesKey = stringSetPreferencesKey("auto_skip_segment_types")
 
     // DV Keys
@@ -1136,6 +1139,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 osdClockEnabled = prefs[osdClockEnabledKey] ?: true,
                 skipIntroEnabled = prefs[skipIntroEnabledKey] ?: true,
                 parentalGuideEnabled = prefs[parentalGuideEnabledKey] ?: true,
+                recognizeActorsEnabled = prefs[recognizeActorsEnabledKey] ?: true,
                 autoSkipSegmentTypes = prefs[autoSkipSegmentTypesKey]
                     ?.mapNotNull(AutoSkipSegmentType::fromStoredValue)
                     ?.toSet()
@@ -1503,6 +1507,12 @@ class PlayerSettingsDataStore @Inject constructor(
     suspend fun setParentalGuideEnabled(enabled: Boolean) {
         store().edit { prefs ->
             prefs[parentalGuideEnabledKey] = enabled
+        }
+    }
+
+    suspend fun setRecognizeActorsEnabled(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[recognizeActorsEnabledKey] = enabled
         }
     }
 

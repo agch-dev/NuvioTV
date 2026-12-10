@@ -111,6 +111,8 @@ class PlayerRuntimeController(
     internal val serverPlayback: ServerPlayback,
     internal val serverStreams: ServerStreams,
     internal val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
+    internal val faceModels: com.nuvio.tv.ui.screens.player.insight.FaceModels,
+    internal val actorRecognition: com.nuvio.tv.core.insight.ActorRecognition,
     internal val party: com.nuvio.tv.core.party.PartyRepository,
     internal val profileId: Int,
     internal val savedStateHandle: SavedStateHandle,
@@ -564,6 +566,8 @@ class PlayerRuntimeController(
     internal var inSightCastJob: Job? = null
     /** The title and episode the InSight cast was loaded for; a different one loads it again. */
     internal var inSightCastKey: String? = null
+    /** Actor Recognition for "In this scene"; open only while the InSight panel is. */
+    internal val inSightRecognition by lazy { createInSightRecognition() }
     /** Playback was running when a Person page was opened from InSight, so it resumes on return. */
     internal var resumePlaybackAfterPersonPage: Boolean = false
     internal var nextEpisodeVideo: Video? = null

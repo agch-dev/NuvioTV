@@ -1619,6 +1619,11 @@
     <string name="player_insight_in_this_scene">V této scéně</string>
     <string name="player_insight_loading_cast">Načítání obsazení…</string>
     <string name="player_insight_no_cast">Informace o obsazení nejsou k dispozici</string>
+    <string name="playback_insight_recognize_actors">Rozpoznávat herce</string>
+    <string name="playback_insight_recognize_actors_sub">InSight ukazuje, kdo je na obrazovce. Modely obličejů (asi 10 MB) se stáhnou při prvním použití.</string>
+    <string name="licenses_attributions_actor_recognition_title">Rozpoznávání herců v InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Při prvním použití stáhne rozpoznávání herců dva modely z OpenCV Zoo: YuNet pro detekci obličejů (MIT, Shiqi Yu) a SFace int8 pro rozpoznávání obličejů (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Rozpoznávání herců spouští modely obličejů v OpenCV 4.12 (Apache-2.0, tým OpenCV).</string>
     <string name="pause_back_to_details">Zpět na podrobnosti</string>
     <string name="pause_as_character">jako %1$s</string>
 

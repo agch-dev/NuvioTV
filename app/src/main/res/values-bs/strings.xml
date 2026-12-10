@@ -1006,6 +1006,11 @@
     <string name="player_insight_in_this_scene">U ovoj sceni</string>
     <string name="player_insight_loading_cast">Učitavanje glumaca…</string>
     <string name="player_insight_no_cast">Nema podataka o glumcima</string>
+    <string name="playback_insight_recognize_actors">Prepoznaj glumce</string>
+    <string name="playback_insight_recognize_actors_sub">InSight prikazuje ko je na ekranu. Modeli lica (oko 10 MB) preuzimaju se pri prvoj upotrebi.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight prepoznavanje glumaca</string>
+    <string name="licenses_attributions_actor_recognition_body">Pri prvoj upotrebi, prepoznavanje glumaca preuzima dva modela iz OpenCV Zoo: YuNet za detekciju lica (MIT, Shiqi Yu) i SFace int8 za prepoznavanje lica (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Prepoznavanje glumaca pokreće modele lica na OpenCV 4.12 (Apache-2.0, OpenCV tim).</string>
     <string name="pause_back_to_details">Nazad na detalje</string>
     <string name="pause_as_character">kao %1$s</string>
 

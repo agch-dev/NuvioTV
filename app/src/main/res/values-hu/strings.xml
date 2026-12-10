@@ -2150,6 +2150,11 @@
     <string name="player_insight_in_this_scene">Ebben a jelenetben</string>
     <string name="player_insight_loading_cast">Szereplők betöltése…</string>
     <string name="player_insight_no_cast">Nincs információ a szereplőkről</string>
+    <string name="playback_insight_recognize_actors">Színészek felismerése</string>
+    <string name="playback_insight_recognize_actors_sub">Az InSight megmutatja, ki van a képernyőn. Az arcmodellek (kb. 10 MB) az első használatkor töltődnek le.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight színészfelismerés</string>
+    <string name="licenses_attributions_actor_recognition_body">Első használatkor a színészfelismerés két modellt tölt le az OpenCV Zoo-ból: YuNet az arcok észleléséhez (MIT, Shiqi Yu) és SFace int8 az arcfelismeréshez (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">A színészfelismerés az arcmodelleket OpenCV 4.12-vel futtatja (Apache-2.0, OpenCV csapat).</string>
     <string name="pause_back_to_details">Vissza a részletekhez</string>
     <string name="pause_as_character">mint %1$s</string>
 

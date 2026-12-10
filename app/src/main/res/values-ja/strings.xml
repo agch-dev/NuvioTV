@@ -2019,6 +2019,11 @@
     <string name="player_insight_in_this_scene">このシーンの出演者</string>
     <string name="player_insight_loading_cast">キャストを読み込み中…</string>
     <string name="player_insight_no_cast">キャスト情報がありません</string>
+    <string name="playback_insight_recognize_actors">俳優を認識</string>
+    <string name="playback_insight_recognize_actors_sub">InSight で画面に映っている人を表示します。顔モデル（約 10 MB）は初回にダウンロードされます。</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight 俳優認識</string>
+    <string name="licenses_attributions_actor_recognition_body">初回使用時、俳優認識は OpenCV Zoo から 2 つのモデルをダウンロードします：顔検出用の YuNet（MIT、Shiqi Yu）と顔認識用の SFace int8（Apache-2.0、Yaoyao Zhong）。</string>
+    <string name="licenses_attributions_opencv_body">俳優認識は顔モデルを OpenCV 4.12 で実行します（Apache-2.0、OpenCV チーム）。</string>
     <string name="pause_back_to_details">詳細に戻る</string>
     <string name="pause_as_character">%1$s 役</string>
 
