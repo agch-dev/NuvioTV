@@ -23,6 +23,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.MetaTrailer
 import com.nuvio.tv.domain.model.PersonDetail
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.domain.model.newestFirst
 import java.time.LocalDate
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -1422,7 +1423,8 @@ class TmdbMetadataService(
                     fallbackEnglish = englishTitlesById[credit.id],
                     preferredLanguage = preferredLanguage
                 ) ?: return@mapNotNull null
-                val year = credit.releaseDate?.take(4)
+                val date = credit.releaseDate?.takeIf { it.isNotBlank() }
+                val year = date?.take(4)
                 MetaPreview(
                     id = "tmdb:${credit.id}",
                     type = ContentType.MOVIE,
@@ -1433,10 +1435,12 @@ class TmdbMetadataService(
                     logo = null,
                     description = credit.overview?.takeIf { it.isNotBlank() },
                     releaseInfo = year,
+                    released = date,
                     imdbRating = credit.voteAverage?.toFloat(),
                     genres = emptyList()
                 )
             }
+            .newestFirst()
     }
 
     private fun mapMovieCreditsFromCrew(
@@ -1456,7 +1460,8 @@ class TmdbMetadataService(
                     fallbackEnglish = englishTitlesById[credit.id],
                     preferredLanguage = preferredLanguage
                 ) ?: return@mapNotNull null
-                val year = credit.releaseDate?.take(4)
+                val date = credit.releaseDate?.takeIf { it.isNotBlank() }
+                val year = date?.take(4)
                 MetaPreview(
                     id = "tmdb:${credit.id}",
                     type = ContentType.MOVIE,
@@ -1467,10 +1472,12 @@ class TmdbMetadataService(
                     logo = null,
                     description = credit.overview?.takeIf { it.isNotBlank() },
                     releaseInfo = year,
+                    released = date,
                     imdbRating = credit.voteAverage?.toFloat(),
                     genres = emptyList()
                 )
             }
+            .newestFirst()
     }
 
     private fun mapTvCreditsFromCast(
@@ -1490,7 +1497,8 @@ class TmdbMetadataService(
                     fallbackEnglish = englishTitlesById[credit.id],
                     preferredLanguage = preferredLanguage
                 ) ?: return@mapNotNull null
-                val year = credit.firstAirDate?.take(4)
+                val date = credit.firstAirDate?.takeIf { it.isNotBlank() }
+                val year = date?.take(4)
                 MetaPreview(
                     id = "tmdb:${credit.id}",
                     type = ContentType.SERIES,
@@ -1501,10 +1509,12 @@ class TmdbMetadataService(
                     logo = null,
                     description = credit.overview?.takeIf { it.isNotBlank() },
                     releaseInfo = year,
+                    released = date,
                     imdbRating = credit.voteAverage?.toFloat(),
                     genres = emptyList()
                 )
             }
+            .newestFirst()
     }
 
     private fun mapTvCreditsFromCrew(
@@ -1524,7 +1534,8 @@ class TmdbMetadataService(
                     fallbackEnglish = englishTitlesById[credit.id],
                     preferredLanguage = preferredLanguage
                 ) ?: return@mapNotNull null
-                val year = credit.firstAirDate?.take(4)
+                val date = credit.firstAirDate?.takeIf { it.isNotBlank() }
+                val year = date?.take(4)
                 MetaPreview(
                     id = "tmdb:${credit.id}",
                     type = ContentType.SERIES,
@@ -1535,10 +1546,12 @@ class TmdbMetadataService(
                     logo = null,
                     description = credit.overview?.takeIf { it.isNotBlank() },
                     releaseInfo = year,
+                    released = date,
                     imdbRating = credit.voteAverage?.toFloat(),
                     genres = emptyList()
                 )
             }
+            .newestFirst()
     }
 }
 

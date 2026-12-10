@@ -912,6 +912,60 @@ class TmdbMetadataServiceTest {
     }
 
     @Test
+    fun `fetchPersonDetail lists movies and series newest first with undated titles last`() = runTest {
+        val api = mockk<TmdbApi>()
+        coEvery { api.getPersonDetails(700, any(), "en") } returns Response.success(
+            TmdbPersonResponse(id = 700, name = "Jane Doe", knownForDepartment = "Acting")
+        )
+        coEvery { api.getPersonCombinedCredits(700, any(), "en") } returns Response.success(
+            TmdbPersonCreditsResponse(
+                cast = listOf(
+                    TmdbPersonCreditCast(
+                        id = 1, title = "Old Classic", mediaType = "movie", posterPath = "/1.jpg",
+                        releaseDate = "1999-05-01", voteAverage = 9.5
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 2, title = "Upcoming", mediaType = "movie", posterPath = "/2.jpg",
+                        releaseDate = "", voteAverage = 8.0
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 3, title = "Late 2020", mediaType = "movie", posterPath = "/3.jpg",
+                        releaseDate = "2020-11-20", voteAverage = 5.0
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 4, title = "Early 2020", mediaType = "movie", posterPath = "/4.jpg",
+                        releaseDate = "2020-02-01", voteAverage = 7.0
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 5, name = "Long Runner", mediaType = "tv", posterPath = "/5.jpg",
+                        firstAirDate = "2005-09-01", voteAverage = 9.0
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 6, name = "New Show", mediaType = "tv", posterPath = "/6.jpg",
+                        firstAirDate = "2024-01-10", voteAverage = 6.0
+                    ),
+                    TmdbPersonCreditCast(
+                        id = 7, name = "Undated Show", mediaType = "tv", posterPath = "/7.jpg",
+                        voteAverage = 9.9
+                    )
+                )
+            )
+        )
+
+        val service = TmdbMetadataService(api)
+        val detail = service.fetchPersonDetail(personId = 700, language = "en")
+
+        assertEquals(
+            listOf("Late 2020", "Early 2020", "Old Classic", "Upcoming"),
+            detail?.movieCredits?.map { it.name }
+        )
+        assertEquals(
+            listOf("New Show", "Long Runner", "Undated Show"),
+            detail?.tvCredits?.map { it.name }
+        )
+    }
+
+    @Test
     fun `fetchMovieCollection falls back CJK titles to English`() = runTest {
         val api = mockk<TmdbApi>()
         coEvery { api.getCollectionDetails(10, any(), "tr-TR") } returns Response.success(
