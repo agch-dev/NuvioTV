@@ -47,8 +47,8 @@ data class SceneCastCandidate(
 /**
  * Gathers the cast of what's playing from TMDB, in billing order, with portrait URLs for
  * Actor Recognition. Mirrors tvOS `SceneCastProvider`: movie credits, or the episode's credits
- * (regulars, then guest stars), falling back to the series' `aggregate_credits` only when the
- * episode has none or they can't be fetched; the top
+ * (regulars, then guest stars), falling back to the series' `aggregate_credits` and then its
+ * `credits`, each only when the previous step has no usable cast or can't be fetched; the top
  * [EXTRA_PORTRAIT_PEOPLE] people get up to [EXTRA_PORTRAITS_PER_PERSON] more portraits from
  * `person/{id}/images`. Never throws for TMDB failures: an unknown title has no cast.
  */
@@ -89,8 +89,9 @@ class SceneCastProvider @Inject constructor(
 
     /**
      * Only the episode's credits (they name who is actually in it, guest stars included), as tvOS
-     * does. The series' aggregate credits are the fallback for when the episode yields no usable
-     * cast or its request fails: anime and older series often have no episode credits at all.
+     * does. Each fallback runs only when the step before yields no usable cast or its request
+     * fails: the series' aggregate credits (anime and older series often have no episode credits
+     * at all), then the series' plain `credits`.
      */
     private suspend fun seriesCast(tmdbId: Int, season: Int?, episode: Int?): List<SceneCastCandidate> {
         if (season != null && episode != null) {
@@ -100,12 +101,16 @@ class SceneCastProvider @Inject constructor(
                 .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
             if (episodeCast.isNotEmpty()) return episodeCast
         }
-        return runCatchingTmdb { tmdbApi.getTvAggregateCredits(tmdbId, apiKey()).body() }
+        val aggregateCast = runCatchingTmdb { tmdbApi.getTvAggregateCredits(tmdbId, apiKey()).body() }
             ?.cast.orEmpty()
             .mapNotNull { member ->
                 val character = member.roles.orEmpty().firstNotNullOfOrNull { role -> role.character?.takeIf { it.isNotBlank() } }
                 candidate(member.id, member.name ?: member.originalName, character, member.profilePath)
             }
+        if (aggregateCast.isNotEmpty()) return aggregateCast
+        return runCatchingTmdb { tmdbApi.getTvCredits(tmdbId, apiKey()).body() }
+            ?.cast.orEmpty()
+            .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
     }
 
     private suspend fun withExtraPortraits(people: List<SceneCastCandidate>): List<SceneCastCandidate> = coroutineScope {

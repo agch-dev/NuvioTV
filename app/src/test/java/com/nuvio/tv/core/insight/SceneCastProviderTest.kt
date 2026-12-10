@@ -130,6 +130,28 @@ class SceneCastProviderTest {
     }
 
     @Test
+    fun `series cast falls back to the series credits when the aggregate credits are empty or fail`() = runTest {
+        coEvery { api.getTvEpisodeCredits(46952, 2, 5, any(), any()) } returns Response.success(TmdbEpisodeCreditsResponse())
+        coEvery { api.getTvAggregateCredits(46952, any(), any()) } returns Response.success(
+            TmdbAggregateCreditsResponse(cast = listOf(TmdbAggregateCastMember(id = 0, name = "Bad id")))
+        )
+        coEvery { api.getTvAggregateCredits(1399, any(), any()) } throws RuntimeException("TMDB down")
+        coEvery { api.getTvCredits(any(), any(), any()) } returns Response.success(
+            TmdbCreditsResponse(
+                cast = listOf(
+                    TmdbCastMember(id = 3, name = "Megan Boone", character = "Liz", profilePath = "/boone.jpg"),
+                    TmdbCastMember(id = 4, name = " ")
+                )
+            )
+        )
+        coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
+
+        val expected = listOf(SceneCastCandidate(3, "Megan Boone", "Liz", listOf("https://image.tmdb.org/t/p/w342/boone.jpg")))
+        assertEquals(expected, provider.fetchCast(SceneContext("tmdb:46952", "series", season = 2, episode = 5)))
+        assertEquals(expected, provider.fetchCast(SceneContext("tmdb:1399", "series")))
+    }
+
+    @Test
     fun `a title TMDB can't resolve by id is searched by its name`() = runTest {
         coEvery { api.searchTv(any(), "Frieren") } returns Response.success(
             TmdbTvSearchResponse(results = listOf(TmdbTvSearchResult(id = 209867)))
