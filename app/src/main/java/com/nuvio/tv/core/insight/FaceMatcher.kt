@@ -68,4 +68,16 @@ object FaceMatcher {
         if (second != Float.NEGATIVE_INFINITY && margin < thresholds.margin) return null
         return FaceMatch(bestId, best, margin)
     }
+
+    /** Highest-scoring candidate person IDs and their best cosine similarity, for diagnostics. */
+    fun topCandidates(
+        face: FloatArray,
+        referencesByPerson: Map<Int, List<FloatArray>>,
+        limit: Int = 2,
+    ): List<Pair<Int, Float>> = referencesByPerson.entries
+        .mapNotNull { (personId, embeddings) ->
+            if (embeddings.isEmpty()) null else personId to embeddings.maxOf { cosine(face, it) }
+        }
+        .sortedByDescending { it.second }
+        .take(limit)
 }

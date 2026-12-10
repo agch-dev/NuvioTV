@@ -145,6 +145,34 @@ class CastReferenceStoreTest {
         assertEquals(emptyList<CastReference>(), references.references)
     }
 
+    @Test
+    fun `cached embeddings are published immediately without waiting for extra portrait lookups`() = runTest(dispatcher) {
+        val cache = PersonEmbeddingCache(folder.root)
+        cache.put(embedder.modelId, 1, "https://img/neo.jpg", floatArrayOf(1f))
+        val extrasGate = CompletableDeferred<Unit>()
+        coEvery { castProvider.withExtraPortraits(any()) } coAnswers {
+            extrasGate.await()
+            firstArg()
+        }
+        val store = CastReferenceStore(
+            castProvider,
+            downloader,
+            cache,
+            clock = { now },
+            ioDispatcher = dispatcher,
+        )
+
+        val state = store.prepare(castOf(person(1, "neo.jpg")), embedder, backgroundScope)
+        runCurrent()
+
+        assertEquals(listOf("neo.jpg"), state.value.portraits())
+        assertFalse(state.value.isComplete)
+
+        extrasGate.complete(Unit)
+        runCurrent()
+        assertTrue(state.value.isComplete)
+    }
+
     private fun TestScope.prepared(store: CastReferenceStore, cast: suspend () -> List<CastCandidate>): CastReferences {
         val state = store.prepare(cast, embedder, backgroundScope)
         runCurrent()

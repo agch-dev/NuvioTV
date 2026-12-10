@@ -22,6 +22,8 @@ import kotlinx.coroutines.launch
 internal fun PlayerRuntimeController.showInSightPanel() {
     hideControlsJob?.cancel()
     cancelPauseOverlay()
+    val isEpisode = currentPlayingTitle()?.isSeriesEpisode
+        ?: (currentSeason != null && currentEpisode != null)
     _uiState.update {
         it.copy(
             showInSightPanel = true,
@@ -38,15 +40,26 @@ internal fun PlayerRuntimeController.showInSightPanel() {
             showEpisodeStreams = false,
             showChaptersPanel = false,
             showPartyPanel = false,
+            inSight = it.inSight.copy(
+                inThisScene = emptyList(),
+                isEpisode = isEpisode,
+                recognitionStatus = InSightRecognitionStatus.Pending,
+                showFullCast = false,
+            ),
         )
     }
     loadInSightCast()
     inSightRecognition.open()
 }
 
+internal fun PlayerRuntimeController.revealInSightCast() {
+    _uiState.update { it.copy(inSight = it.inSight.copy(showFullCast = true)) }
+}
+
 internal fun PlayerRuntimeController.dismissInSightPanel() {
-    inSightRecognition.close()
+    // Flip showInSightPanel first so closing the session doesn't mutate the panel while it slides out.
     _uiState.update { it.copy(showInSightPanel = false) }
+    inSightRecognition.close()
     scheduleHideControls()
 }
 
@@ -55,10 +68,10 @@ internal fun PlayerRuntimeController.dismissInSightPanel() {
  * stop grabbing frames before mpv's `releasePlayer()`, and holds no models while InSight is closed.
  */
 internal fun PlayerRuntimeController.closeInSightForPlayerChange() {
-    inSightRecognition.close()
     if (_uiState.value.showInSightPanel) {
         _uiState.update { it.copy(showInSightPanel = false) }
     }
+    inSightRecognition.close()
 }
 
 /** Seeks reset the scene: who was on screen before isn't there anymore. */
@@ -73,9 +86,17 @@ internal fun PlayerRuntimeController.createInSightRecognition() = InSightRecogni
     openSession = { models -> openActorRecognitionSession(models) },
     isPlaying = _uiState.map { it.isPlaying }.distinctUntilChanged(),
     publish = { actors ->
-        _uiState.update { it.copy(inSight = it.inSight.copy(inThisScene = actors)) }
+        _uiState.update { state ->
+            if (state.showInSightPanel) state.copy(inSight = state.inSight.copy(inThisScene = actors)) else state
+        }
     },
     now = SystemClock::elapsedRealtime,
+    modelsReady = { faceModels.ready() },
+    publishStatus = { status ->
+        _uiState.update { state ->
+            if (state.showInSightPanel) state.copy(inSight = state.inSight.copy(recognitionStatus = status)) else state
+        }
+    },
 )
 
 private fun PlayerRuntimeController.openActorRecognitionSession(models: FaceModelPaths): RecognitionSession {
@@ -105,8 +126,8 @@ internal fun PlayerRuntimeController.onOpenPersonPageFromInSight() {
             _uiState.update { it.copy(pendingSeekPosition = position) }
         }
     }
-    inSightRecognition.close()
     _uiState.update { it.copy(showInSightPanel = false) }
+    inSightRecognition.close()
 }
 
 /** Back from a Person page: playback continues if it was running when the page opened. */
@@ -166,6 +187,9 @@ private fun PlayerRuntimeController.inSightCastFor(playingTitle: PlayingTitle): 
 private fun PlayerRuntimeController.loadInSightCast() {
     val playingTitle = currentPlayingTitle()
     val addonCast = _uiState.value.castMembers
+    val isEpisode = playingTitle?.isSeriesEpisode
+        ?: (currentSeason != null && currentEpisode != null)
+    val allowAddonFallback = !isEpisode
     if (playingTitle == null) {
         inSightCastJob?.cancel()
         inSightCastDeferred?.cancel()
@@ -174,8 +198,9 @@ private fun PlayerRuntimeController.loadInSightCast() {
         _uiState.update {
             it.copy(
                 inSight = it.inSight.copy(
-                    cast = mergePauseCast(InSightCast.pick(emptyList(), addonCast)),
+                    cast = mergePauseCast(InSightCast.pick(emptyList(), addonCast, allowAddonFallback = allowAddonFallback)),
                     isLoadingCast = false,
+                    isEpisode = isEpisode,
                 )
             )
         }
@@ -191,8 +216,13 @@ private fun PlayerRuntimeController.loadInSightCast() {
     _uiState.update {
         it.copy(
             inSight = it.inSight.copy(
-                cast = mergePauseCast(InSightCast.pick(emptyList(), addonCast)),
+                cast = if (allowAddonFallback) {
+                    mergePauseCast(InSightCast.pick(emptyList(), addonCast, allowAddonFallback = true))
+                } else {
+                    emptyList()
+                },
                 isLoadingCast = true,
+                isEpisode = isEpisode,
             )
         )
     }
@@ -209,8 +239,11 @@ private fun PlayerRuntimeController.loadInSightCast() {
         _uiState.update {
             it.copy(
                 inSight = it.inSight.copy(
-                    cast = mergePauseCast(InSightCast.pick(tmdbCast, it.castMembers)),
+                    cast = mergePauseCast(
+                        InSightCast.pick(tmdbCast, it.castMembers, allowAddonFallback = allowAddonFallback)
+                    ),
                     isLoadingCast = false,
+                    isEpisode = isEpisode,
                 )
             )
         }

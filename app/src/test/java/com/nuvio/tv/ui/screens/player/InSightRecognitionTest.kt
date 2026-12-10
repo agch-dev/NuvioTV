@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.core.insight.CastCandidate
 import com.nuvio.tv.core.insight.FaceModelPaths
 import com.nuvio.tv.core.insight.RecognitionSession
+import com.nuvio.tv.core.insight.RecognitionSessionStatus
 import com.nuvio.tv.core.insight.RecognizedActor
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CompletableDeferred
@@ -22,6 +23,7 @@ class InSightRecognitionTest {
     private class FakeSession : RecognitionSession {
         val events = mutableListOf<String>()
         override val recognized = MutableStateFlow<List<RecognizedActor>>(emptyList())
+        override val status = MutableStateFlow(RecognitionSessionStatus.Loading)
         override fun start(isPlaying: Boolean) { events += "start($isPlaying)" }
         override fun onPlaybackPaused() { events += "paused" }
         override fun onPlaybackResumed() { events += "resumed" }
@@ -31,12 +33,14 @@ class InSightRecognitionTest {
 
     private class Harness {
         var enabled = true
+        var modelsReady: FaceModelPaths? = null
         var models: FaceModelPaths? = null
         var ensureCalls = 0
         val sessions = mutableListOf<FakeSession>()
         var openFails = false
         val isPlaying = MutableStateFlow(true)
         var inThisScene: List<MetaCastMember> = emptyList()
+        val statuses = mutableListOf<InSightRecognitionStatus>()
         var clock = 0L
         var ensureGate: CompletableDeferred<Unit>? = null
     }
@@ -52,6 +56,8 @@ class InSightRecognitionTest {
         isPlaying = h.isPlaying,
         publish = { h.inThisScene = it },
         now = { h.clock },
+        modelsReady = { h.modelsReady },
+        publishStatus = { h.statuses += it },
     )
 
     private fun actor(id: Int, name: String) = RecognizedActor(
@@ -234,5 +240,59 @@ class InSightRecognitionTest {
 
         assertEquals(1, h.sessions.size)
         assertEquals(1, h.ensureCalls)
+    }
+
+    @Test
+    fun `reports downloading models then recognizing then ready`() = runTest {
+        val gate = CompletableDeferred<Unit>()
+        val h = Harness().apply {
+            models = this@InSightRecognitionTest.models
+            ensureGate = gate
+        }
+        val recognition = recognition(h)
+
+        recognition.open()
+        runCurrent()
+        assertEquals(InSightRecognitionStatus.DownloadingModels, h.statuses.last())
+
+        gate.complete(Unit)
+        runCurrent()
+        assertEquals(InSightRecognitionStatus.Recognizing, h.statuses.last())
+
+        h.sessions.single().status.value = RecognitionSessionStatus.Ready
+        runCurrent()
+        assertEquals(InSightRecognitionStatus.Ready, h.statuses.last())
+    }
+
+    @Test
+    fun `skips downloading status when models are already on disk`() = runTest {
+        val h = Harness().apply {
+            modelsReady = this@InSightRecognitionTest.models
+            models = this@InSightRecognitionTest.models
+        }
+        val recognition = recognition(h)
+
+        recognition.open()
+        runCurrent()
+
+        assertEquals(0, h.ensureCalls)
+        assertTrue(InSightRecognitionStatus.DownloadingModels !in h.statuses)
+        assertEquals(InSightRecognitionStatus.Recognizing, h.statuses.last())
+    }
+
+    @Test
+    fun `closing resets status to pending rather than disabled so the cast never flashes on exit`() = runTest {
+        val h = Harness().apply {
+            modelsReady = this@InSightRecognitionTest.models
+            models = this@InSightRecognitionTest.models
+        }
+        val recognition = recognition(h)
+        recognition.open()
+        runCurrent()
+
+        recognition.close()
+        runCurrent()
+
+        assertEquals(InSightRecognitionStatus.Pending, h.statuses.last())
     }
 }
