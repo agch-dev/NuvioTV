@@ -157,6 +157,13 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbPersonCreditsResponse>
 
+    /** Every profile portrait TMDB has of a person: extra references for Actor Recognition. */
+    @GET("person/{person_id}/images")
+    suspend fun getPersonImages(
+        @Path("person_id") personId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbPersonImagesResponse>
+
     @GET("company/{company_id}")
     suspend fun getCompanyDetails(
         @Path("company_id") companyId: Int,
@@ -291,7 +298,30 @@ interface TmdbApi {
         @Query("api_key") apiKey: String,
         @Query("query") query: String
     ): Response<TmdbTvSearchResponse>
+
+    /** Movies whose titles match [query]. */
+    @GET("search/movie")
+    suspend fun searchMovie(
+        @Query("api_key") apiKey: String,
+        @Query("query") query: String
+    ): Response<TmdbMovieSearchResponse>
 }
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieSearchResponse(
+    @Json(name = "results") val results: List<TmdbMovieSearchResult>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieSearchResult(
+    @Json(name = "id") val id: Int,
+    @Json(name = "title") val title: String? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonImagesResponse(
+    @Json(name = "profiles") val profiles: List<TmdbImage>? = null
+)
 
 @JsonClass(generateAdapter = true)
 data class TmdbTvSearchResponse(
