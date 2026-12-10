@@ -17,6 +17,7 @@ import com.nuvio.tv.data.remote.api.TmdbFindResult
 import com.nuvio.tv.data.remote.api.TmdbImage
 import com.nuvio.tv.data.remote.api.TmdbPersonImagesResponse
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -82,7 +83,7 @@ class SceneCastProviderTest {
     }
 
     @Test
-    fun `series cast is the episode's regulars and guest stars, then the rest of the series cast`() = runTest {
+    fun `series cast is only the episode's regulars and guest stars when TMDB credits the episode`() = runTest {
         coEvery { api.findByExternalId("tt2741602", any(), any()) } returns Response.success(
             TmdbFindResponse(tvResults = listOf(TmdbFindResult(id = 46952)))
         )
@@ -90,14 +91,6 @@ class SceneCastProviderTest {
             TmdbEpisodeCreditsResponse(
                 cast = listOf(TmdbCastMember(id = 1, name = "James Spader", character = "Red", profilePath = "/spader.jpg")),
                 guestStars = listOf(TmdbCastMember(id = 9, name = "Guest", character = "Villain", profilePath = "/guest.jpg"))
-            )
-        )
-        coEvery { api.getTvAggregateCredits(46952, any(), any()) } returns Response.success(
-            TmdbAggregateCreditsResponse(
-                cast = listOf(
-                    TmdbAggregateCastMember(id = 1, name = "James Spader", roles = listOf(TmdbAggregateRole(character = "Red"))),
-                    TmdbAggregateCastMember(id = 2, name = "Ryan Eggold", roles = listOf(TmdbAggregateRole(character = "Tom")), profilePath = "/eggold.jpg")
-                )
             )
         )
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
@@ -109,11 +102,31 @@ class SceneCastProviderTest {
         assertEquals(
             listOf(
                 SceneCastCandidate(1, "James Spader", "Red", listOf("https://image.tmdb.org/t/p/w342/spader.jpg")),
-                SceneCastCandidate(9, "Guest", "Villain", listOf("https://image.tmdb.org/t/p/w342/guest.jpg")),
-                SceneCastCandidate(2, "Ryan Eggold", "Tom", listOf("https://image.tmdb.org/t/p/w342/eggold.jpg"))
+                SceneCastCandidate(9, "Guest", "Villain", listOf("https://image.tmdb.org/t/p/w342/guest.jpg"))
             ),
             cast
         )
+        coVerify(exactly = 0) { api.getTvAggregateCredits(any(), any(), any()) }
+    }
+
+    @Test
+    fun `series cast falls back to the aggregate credits when the episode has none or they fail`() = runTest {
+        coEvery { api.getTvEpisodeCredits(46952, 2, 5, any(), any()) } returns Response.success(
+            TmdbEpisodeCreditsResponse(cast = emptyList(), guestStars = listOf(TmdbCastMember(id = null, name = "No id")))
+        )
+        coEvery { api.getTvEpisodeCredits(46952, 2, 6, any(), any()) } throws RuntimeException("TMDB down")
+        coEvery { api.getTvAggregateCredits(46952, any(), any()) } returns Response.success(
+            TmdbAggregateCreditsResponse(
+                cast = listOf(
+                    TmdbAggregateCastMember(id = 2, name = "Ryan Eggold", roles = listOf(TmdbAggregateRole(character = "Tom")), profilePath = "/eggold.jpg")
+                )
+            )
+        )
+        coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
+
+        val expected = listOf(SceneCastCandidate(2, "Ryan Eggold", "Tom", listOf("https://image.tmdb.org/t/p/w342/eggold.jpg")))
+        assertEquals(expected, provider.fetchCast(SceneContext("tmdb:46952", "series", season = 2, episode = 5)))
+        assertEquals(expected, provider.fetchCast(SceneContext("tmdb:46952", "series", season = 2, episode = 6)))
     }
 
     @Test
