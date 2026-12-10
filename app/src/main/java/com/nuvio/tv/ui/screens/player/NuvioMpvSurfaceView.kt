@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.util.AttributeSet
 import android.util.Log
 import android.util.TypedValue
@@ -587,6 +588,16 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         return mpvMediaInfo { name ->
             runCatching { mpv.getPropertyString(name) }.getOrNull()?.trim()?.takeIf { it.isNotBlank() }
         }
+    }
+
+    /**
+     * One decoded video frame via mpv's `screenshot-raw video`, scaled so its long side is
+     * [maxLongSide]. Null before init or when the vo can't be read back (e.g. mediacodec_embed).
+     * Blocking: call off the main thread.
+     */
+    fun grabVideoFrame(maxLongSide: Int): Bitmap? {
+        if (!initialized) return null
+        return runCatching { mpv.grabThumbnail(maxLongSide) }.getOrNull()
     }
 
     /** True for PQ/HLG video, false for any other transfer, null until mpv knows the video params. */
