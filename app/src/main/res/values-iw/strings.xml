@@ -2539,6 +2539,8 @@
     <string name="cast_detail_error">משהו השתבש</string>
     <string name="cast_detail_retry">ניסיון נוסף</string>
     <string name="cast_detail_filmography">פילמוגרפיה</string>
+    <string name="cast_detail_from_your_history">מההיסטוריה שלך</string>
+    <string name="cast_detail_history_watched_episodes">%1$d פרקים</string>
     <string name="cast_detail_filter_all">הכול</string>
     <string name="cast_detail_born">תאריך לידה: %1$s</string>
     <string name="cast_detail_born_died">%1$s — †%2$s</string>

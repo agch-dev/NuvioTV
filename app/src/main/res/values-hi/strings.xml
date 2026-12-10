@@ -915,6 +915,8 @@
     <string name="cast_detail_error">कुछ गलत हो गया</string>
     <string name="cast_detail_retry">फिर से कोशिश करें</string>
     <string name="cast_detail_filmography">फिल्मोग्राफी</string>
+    <string name="cast_detail_from_your_history">आपके इतिहास से</string>
+    <string name="cast_detail_history_watched_episodes">%1$d एपि.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s से</string>

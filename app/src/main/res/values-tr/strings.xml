@@ -2447,6 +2447,8 @@
     <string name="cast_detail_error">Bir şeyler ters gitti</string>
     <string name="cast_detail_retry">Tekrar Dene</string>
     <string name="cast_detail_filmography">Yapımları ve Filmografisi</string>
+    <string name="cast_detail_from_your_history">Geçmişinden</string>
+    <string name="cast_detail_history_watched_episodes">%1$d bölüm</string>
     <string name="cast_detail_born">Doğum: %1$s</string>
     <string name="cast_detail_born_died">Doğum: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d yaşında</string>

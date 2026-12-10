@@ -2234,6 +2234,8 @@
     <string name="cast_detail_error">發生錯誤</string>
     <string name="cast_detail_retry">重試</string>
     <string name="cast_detail_filmography">作品集</string>
+    <string name="cast_detail_from_your_history">來自你的觀看紀錄</string>
+    <string name="cast_detail_history_watched_episodes">%1$d 集</string>
     <string name="cast_detail_born">出生：%1$s</string>
     <string name="cast_detail_born_died">出生：%1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d 歲</string>

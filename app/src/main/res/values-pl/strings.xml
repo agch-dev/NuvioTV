@@ -1161,6 +1161,8 @@
     <string name="cast_detail_error">Coś poszło nie tak</string>
     <string name="cast_detail_retry">Ponów</string>
     <string name="cast_detail_filmography">Filmografia</string>
+    <string name="cast_detail_from_your_history">Z Twojej historii</string>
+    <string name="cast_detail_history_watched_episodes">%1$d odc.</string>
     <string name="cast_detail_born">Urodziny: %1$s</string>
     <string name="cast_detail_born_died">Urodziny: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d lat</string>

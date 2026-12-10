@@ -1792,6 +1792,8 @@
     <string name="cast_detail_error">Щось пішло не так</string>
     <string name="cast_detail_retry">Повторити</string>
     <string name="cast_detail_filmography">Фільмографія</string>
+    <string name="cast_detail_from_your_history">З вашої історії</string>
+    <string name="cast_detail_history_watched_episodes">%1$d еп.</string>
     <string name="cast_detail_born">Народився: %1$s</string>
     <string name="cast_detail_born_died">Роки життя: %1$s — †%2$s</string>
     <string name="cast_detail_age">вік %1$d</string>

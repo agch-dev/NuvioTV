@@ -2491,6 +2491,8 @@
     <string name="cast_detail_error">Ceva nu a mers bine</string>
     <string name="cast_detail_retry">Reîncearcă</string>
     <string name="cast_detail_filmography">Filmografie</string>
+    <string name="cast_detail_from_your_history">Din istoricul tău</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ep.</string>
     <string name="cast_detail_filter_all">Toate</string>
     <string name="cast_detail_born">Născut(ă): %1$s</string>
     <string name="cast_detail_born_died">Născut(ă): %1$s — †%2$s</string>

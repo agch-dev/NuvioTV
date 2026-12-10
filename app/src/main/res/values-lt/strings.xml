@@ -915,6 +915,8 @@
     <string name="cast_detail_error">Nepavyko įkelti informacijos</string>
     <string name="cast_detail_retry">Bandyti dar kartą</string>
     <string name="cast_detail_filmography">Filmografija</string>
+    <string name="cast_detail_from_your_history">Iš jūsų istorijos</string>
+    <string name="cast_detail_history_watched_episodes">%1$d ser.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">iš %1$s</string>

@@ -1524,6 +1524,8 @@
     <string name="cast_detail_error">ஏதோ தவறு ஏற்பட்டது</string>
     <string name="cast_detail_retry">மீண்டும் முயற்சி</string>
     <string name="cast_detail_filmography">திரைப்பட பட்டியல்</string>
+    <string name="cast_detail_from_your_history">உங்கள் வரலாற்றிலிருந்து</string>
+    <string name="cast_detail_history_watched_episodes">%1$d எபி.</string>
     <string name="cast_detail_born">பிறப்பு: %1$s</string>
     <string name="cast_detail_born_died">பிறப்பு: %1$s — †%2$s</string>
     <string name="cast_detail_age">வயது %1$d</string>

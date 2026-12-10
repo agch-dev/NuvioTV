@@ -25,6 +25,7 @@ class CastDetailViewModel @Inject constructor(
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     private val layoutPreferenceDataStore: com.nuvio.tv.data.local.LayoutPreferenceDataStore,
+    private val personAppearancesService: com.nuvio.tv.core.tmdb.TmdbPersonAppearancesService,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -41,6 +42,10 @@ class CastDetailViewModel @Inject constructor(
     private val _watchedMovieIds = MutableStateFlow<Set<String>>(emptySet())
     val watchedMovieIds: StateFlow<Set<String>> = _watchedMovieIds.asStateFlow()
     val watchedSeriesIds: StateFlow<Set<String>> = watchedSeriesStateHolder.fullyWatchedSeriesIds
+
+    /** "From your history": empty (and hidden) until loaded, or when nothing matches. */
+    private val _historyCards = MutableStateFlow<List<PersonHistoryCard>>(emptyList())
+    val historyCards: StateFlow<List<PersonHistoryCard>> = _historyCards.asStateFlow()
 
     private val _posterCardCornerRadiusDp = MutableStateFlow(12)
     val posterCardCornerRadiusDp: StateFlow<Int> = _posterCardCornerRadiusDp.asStateFlow()
@@ -86,15 +91,36 @@ class CastDetailViewModel @Inject constructor(
                         )
                     } else detail
                     _uiState.value = CastDetailUiState.Success(overlaidDetail)
+                    loadHistory(overlaidDetail)
                 } else {
                     _uiState.value = CastDetailUiState.Error(
                         context.getString(R.string.cast_error_load_details_for, personName)
                     )
                 }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
             } catch (e: Exception) {
                 _uiState.value = CastDetailUiState.Error(
                     e.message ?: context.getString(R.string.error_unknown)
                 )
+            }
+        }
+    }
+
+    private fun loadHistory(detail: com.nuvio.tv.domain.model.PersonDetail) {
+        viewModelScope.launch {
+            try {
+                _historyCards.value = loadPersonHistoryCards(
+                    personId = personId,
+                    language = tmdbSettingsDataStore.settings.first().language,
+                    pageCredits = detail.movieCredits + detail.tvCredits,
+                    watchProgressRepository = watchProgressRepository,
+                    appearancesService = personAppearancesService
+                )
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                android.util.Log.w("CastDetailViewModel", "History rail failed: ${e.message}")
             }
         }
     }

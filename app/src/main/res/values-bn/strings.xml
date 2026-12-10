@@ -2219,6 +2219,8 @@
     <string name="cast_detail_error">কিছু ভুল হয়েছে</string>
     <string name="cast_detail_retry">আবার চেষ্টা করুন</string>
     <string name="cast_detail_filmography">ফিল্মোগ্রাফি</string>
+    <string name="cast_detail_from_your_history">আপনার ইতিহাস থেকে</string>
+    <string name="cast_detail_history_watched_episodes">%1$d পর্ব</string>
     <string name="cast_detail_born">জন্ম: %1$s</string>
     <string name="cast_detail_born_died">জন্ম: %1$s — †%2$s</string>
     <string name="cast_detail_age">বয়স %1$d</string>
