@@ -113,7 +113,9 @@ import com.nuvio.tv.core.util.firstGraphemeOrNull
 fun CastDetailScreen(
     viewModel: CastDetailViewModel = hiltViewModel(),
     onBackPress: () -> Unit,
-    onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit
+    onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit,
+    onNavigateToPersonEpisodes: (personId: Int, personName: String, seriesId: String, seriesName: String) -> Unit =
+        { _, _, _, _ -> }
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -170,9 +172,39 @@ fun CastDetailScreen(
             controller = viewModel.posterOptions,
             onNavigateToDetail = { id, type, addonBaseUrl ->
                 onNavigateToDetail(id, type, addonBaseUrl.takeIf { it.isNotBlank() })
+            },
+            extraActions = { state ->
+                personEpisodesAction(
+                    state = state,
+                    personId = viewModel.personId,
+                    personName = (uiState as? CastDetailUiState.Success)?.personDetail?.name ?: viewModel.personName,
+                    onNavigateToPersonEpisodes = onNavigateToPersonEpisodes
+                )
             }
         )
     }
+}
+
+/** "Episodes with <person>" on a series card's menu: the episodes of it the person is in. */
+@Composable
+private fun personEpisodesAction(
+    state: com.nuvio.tv.ui.components.posteroptions.PosterOptionsState,
+    personId: Int,
+    personName: String,
+    onNavigateToPersonEpisodes: (personId: Int, personName: String, seriesId: String, seriesName: String) -> Unit
+): List<com.nuvio.tv.ui.components.posteroptions.PosterOptionsAction> {
+    val target = state.target ?: return emptyList()
+    // The card's own id ("tmdb:<id>"), before the menu swaps it for the IMDb one.
+    val seriesId = state.originalItemId ?: target.id
+    if (!com.nuvio.tv.domain.model.isSeriesLikeType(target.apiType) || !seriesId.startsWith("tmdb:")) {
+        return emptyList()
+    }
+    val label = stringResource(R.string.person_episodes_with, personName)
+    return listOf(
+        com.nuvio.tv.ui.components.posteroptions.PosterOptionsAction(label) {
+            onNavigateToPersonEpisodes(personId, personName, seriesId, target.name)
+        }
+    )
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

@@ -1527,6 +1527,9 @@
     <string name="cast_detail_born">பிறப்பு: %1$s</string>
     <string name="cast_detail_born_died">பிறப்பு: %1$s — †%2$s</string>
     <string name="cast_detail_age">வயது %1$d</string>
+    <string name="person_episodes_with">%1$s நடித்த எபிசோடுகள்</string>
+    <string name="person_episodes_regular">முதன்மை நடிகர்கள்</string>
+    <string name="person_episodes_unknown">%1$s இன் எந்த எபிசோடுகளில் %2$s உள்ளார் என்று TMDB குறிப்பிடவில்லை.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">%1$s இலிருந்து</string>

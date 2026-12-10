@@ -1164,6 +1164,9 @@
     <string name="cast_detail_born">Urodziny: %1$s</string>
     <string name="cast_detail_born_died">Urodziny: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d lat</string>
+    <string name="person_episodes_with">Odcinki z: %1$s</string>
+    <string name="person_episodes_regular">Główna obsada</string>
+    <string name="person_episodes_unknown">TMDB nie podaje, w których odcinkach %1$s występuje %2$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">z %1$s</string>

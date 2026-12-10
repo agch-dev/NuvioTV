@@ -2495,6 +2495,9 @@
     <string name="cast_detail_born">Născut(ă): %1$s</string>
     <string name="cast_detail_born_died">Născut(ă): %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d ani</string>
+    <string name="person_episodes_with">Episoade cu %1$s</string>
+    <string name="person_episodes_regular">Distribuție principală</string>
+    <string name="person_episodes_unknown">TMDB nu precizează în ce episoade din %1$s apare %2$s.</string>
 
     <string name="catalog_see_all_from">din %1$s</string>
     <string name="catalog_see_all_empty_title">Nu există elemente disponibile</string>

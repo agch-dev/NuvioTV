@@ -2555,6 +2555,9 @@
     <string name="cast_detail_born">Naissance&#160;: %1$s</string>
     <string name="cast_detail_born_died">Naissance&#160;: %1$s — Décès&#160;: %2$s</string>
     <string name="cast_detail_age">%1$d ans</string>
+    <string name="person_episodes_with">Épisodes avec %1$s</string>
+    <string name="person_episodes_regular">Distribution principale</string>
+    <string name="person_episodes_unknown">TMDB n\'indique pas dans quels épisodes de %1$s apparaît %2$s.</string>
 
     <string name="catalog_see_all_from">depuis %1$s</string>
     <string name="catalog_see_all_empty_title">Aucun élément disponible</string>

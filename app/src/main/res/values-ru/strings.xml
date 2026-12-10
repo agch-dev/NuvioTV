@@ -1461,6 +1461,9 @@
     <string name="cast_detail_born">Родился: %1$s</string>
     <string name="cast_detail_born_died">Годы жизни: %1$s — †%2$s</string>
     <string name="cast_detail_age">возраст %1$d</string>
+    <string name="person_episodes_with">Эпизоды с %1$s</string>
+    <string name="person_episodes_regular">Основной состав</string>
+    <string name="person_episodes_unknown">TMDB не указывает, в каких эпизодах %1$s снимается %2$s.</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">из %1$s</string>

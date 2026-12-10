@@ -1801,6 +1801,9 @@
     <string name="cast_detail_born">Født: %1$s</string>
     <string name="cast_detail_born_died">Født: %1$s — †%2$s</string>
     <string name="cast_detail_age">alder %1$d</string>
+    <string name="person_episodes_with">Afsnit med %1$s</string>
+    <string name="person_episodes_regular">Hovedrolle</string>
+    <string name="person_episodes_unknown">TMDB oplyser ikke, hvilke afsnit af %1$s %2$s medvirker i.</string>
 
     <string name="catalog_see_all_from">fra %1$s</string>
     <string name="catalog_see_all_empty_title">Ingen indhold tilgængeligt</string>

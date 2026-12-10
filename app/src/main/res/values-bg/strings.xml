@@ -2360,6 +2360,9 @@
     <string name="cast_detail_born">Роден: %1$s</string>
     <string name="cast_detail_born_died">Роден: %1$s — †%2$s</string>
     <string name="cast_detail_age">възраст %1$d</string>
+    <string name="person_episodes_with">Епизоди с %1$s</string>
+    <string name="person_episodes_regular">Основен актьорски състав</string>
+    <string name="person_episodes_unknown">TMDB не посочва в кои епизоди на %1$s участва %2$s.</string>
     
     <string name="catalog_see_all_from">от %1$s</string>
     <string name="catalog_see_all_empty_title">Няма налични артикули</string>

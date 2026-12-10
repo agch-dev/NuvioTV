@@ -2389,6 +2389,9 @@
     <string name="cast_detail_born">生年月日: %1$s</string>
     <string name="cast_detail_born_died">生年月日: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d歳</string>
+    <string name="person_episodes_with">%1$s の出演エピソード</string>
+    <string name="person_episodes_regular">メインキャスト</string>
+    <string name="person_episodes_unknown">TMDB には %2$s が %1$s のどのエピソードに出演しているかの情報がありません。</string>
 
     <string name="catalog_see_all_from">%1$s より</string>
     <string name="catalog_see_all_empty_title">利用可能なアイテムがありません</string>

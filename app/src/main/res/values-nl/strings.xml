@@ -2486,6 +2486,9 @@
     <string name="cast_detail_born">Geboren: %1$s</string>
     <string name="cast_detail_born_died">Geboren: %1$s — †%2$s</string>
     <string name="cast_detail_age">%1$d jaar</string>
+    <string name="person_episodes_with">Afleveringen met %1$s</string>
+    <string name="person_episodes_regular">Hoofdcast</string>
+    <string name="person_episodes_unknown">TMDB vermeldt niet in welke afleveringen van %1$s %2$s speelt.</string>
 
     <string name="catalog_see_all_from">van %1$s</string>
     <string name="catalog_see_all_empty_title">Geen items beschikbaar</string>

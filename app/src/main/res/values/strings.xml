@@ -2557,6 +2557,9 @@
     <string name="cast_detail_born">Born: %1$s</string>
     <string name="cast_detail_born_died">Born: %1$s — †%2$s</string>
     <string name="cast_detail_age">age %1$d</string>
+    <string name="person_episodes_with">Episodes with %1$s</string>
+    <string name="person_episodes_regular">Main cast</string>
+    <string name="person_episodes_unknown">TMDB doesn\'t list which episodes of %1$s %2$s is in.</string>
 
     <string name="catalog_see_all_from">from %1$s</string>
     <string name="catalog_see_all_empty_title">No items available</string>
