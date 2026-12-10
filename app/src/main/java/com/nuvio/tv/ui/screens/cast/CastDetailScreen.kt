@@ -90,6 +90,8 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.core.tmdb.PersonCompletion
+import com.nuvio.tv.core.tmdb.PersonCreditMediaType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PersonDetail
 import com.nuvio.tv.domain.model.newestFirst
@@ -121,7 +123,26 @@ fun CastDetailScreen(
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
     val watchedSeriesIds by viewModel.watchedSeriesIds.collectAsState()
     val historyCards by viewModel.historyCards.collectAsState()
+    val completion by viewModel.completion.collectAsState()
+    val toCompleteCards by viewModel.toCompleteCards.collectAsState()
+    val updatingItemId by viewModel.updatingItemId.collectAsState()
     var isBiographyExpanded by rememberSaveable(viewModel.personId) { mutableStateOf(false) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var hasResumedOnce by remember(viewModel.personId) { mutableStateOf(false) }
+    DisposableEffect(lifecycleOwner, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                if (hasResumedOnce) {
+                    viewModel.onResume()
+                } else {
+                    hasResumedOnce = true
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     BackHandler {
         if (isBiographyExpanded && uiState is CastDetailUiState.Success) {
@@ -151,18 +172,36 @@ fun CastDetailScreen(
                     )
                 }
                 is CastDetailUiState.Success -> {
+                    fun completionProgress(item: MetaPreview): Double? {
+                        val current = completion ?: return null
+                        val tmdbId = item.id.removePrefix("tmdb:").toIntOrNull() ?: return null
+                        val mediaType = if (com.nuvio.tv.domain.model.isSeriesLikeType(item.apiType)) {
+                            PersonCreditMediaType.TV
+                        } else {
+                            PersonCreditMediaType.MOVIE
+                        }
+                        return current.progressOf(tmdbId, mediaType)
+                    }
                     CastDetailContent(
                         person = state.personDetail,
+                        completion = completion,
                         isBiographyExpanded = isBiographyExpanded,
                         onBiographyExpandedChange = { isBiographyExpanded = it },
                         onNavigateToDetail = onNavigateToDetail,
                         posterOptions = viewModel.posterOptions,
                         posterCardCornerRadiusDp = viewModel.posterCardCornerRadiusDp.collectAsState().value,
                         isItemWatched = { item ->
-                            if (item.apiType == "movie") item.id in watchedMovieIds
+                            val progress = completionProgress(item)
+                            if (progress != null) progress >= 1.0
+                            else if (item.apiType == "movie") item.id in watchedMovieIds
                             else item.id in watchedSeriesIds
                         },
-                        historyCards = historyCards
+                        isItemUpdating = { item -> updatingItemId != null && item.id == updatingItemId },
+                        itemWatchProgress = { item ->
+                            completionProgress(item)?.toFloat()?.takeIf { it > 0f && it < 1f }
+                        },
+                        historyCards = historyCards,
+                        toCompleteCards = toCompleteCards
                     )
                 }
             }
@@ -213,13 +252,17 @@ private fun personEpisodesAction(
 @Composable
 private fun CastDetailContent(
     person: PersonDetail,
+    completion: PersonCompletion? = null,
     isBiographyExpanded: Boolean,
     onBiographyExpandedChange: (Boolean) -> Unit,
     onNavigateToDetail: (itemId: String, itemType: String, addonBaseUrl: String?) -> Unit,
     posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     posterCardCornerRadiusDp: Int = 12,
     isItemWatched: (MetaPreview) -> Boolean = { false },
-    historyCards: List<PersonHistoryCard> = emptyList()
+    isItemUpdating: (MetaPreview) -> Boolean = { false },
+    itemWatchProgress: (MetaPreview) -> Float? = { null },
+    historyCards: List<PersonHistoryCard> = emptyList(),
+    toCompleteCards: List<PersonCompletionCard> = emptyList()
 ) {
     val backgroundColor = NuvioTheme.colors.Background
     val accentColor = NuvioTheme.colors.Secondary
@@ -328,6 +371,7 @@ private fun CastDetailContent(
             ) {
                 HeroSection(
                     person = person,
+                    completion = completion,
                     isBiographyExpanded = isBiographyExpanded,
                     isBiographyTruncated = isBiographyTruncated,
                     onBiographyTruncationChanged = { isBiographyTruncated = it },
@@ -379,7 +423,9 @@ private fun CastDetailContent(
                                 onItemLongPress = { item ->
                                     posterOptions.show(item, null)
                                 },
-                                isItemWatched = isItemWatched
+                                isItemWatched = isItemWatched,
+                                isItemUpdating = isItemUpdating,
+                                itemWatchProgress = itemWatchProgress
                             )
                         }
                     }
@@ -391,7 +437,18 @@ private fun CastDetailContent(
                         posterCardStyle = filmographyPosterStyle,
                         onItemClick = { item -> onNavigateToDetail(item.id, item.apiType, null) },
                         onItemLongPress = { item -> posterOptions.show(item, null) },
-                        isItemWatched = isItemWatched
+                        isItemWatched = isItemWatched,
+                        isItemUpdating = isItemUpdating,
+                        itemWatchProgress = itemWatchProgress
+                    )
+
+                    PersonCompletionSection(
+                        cards = toCompleteCards,
+                        posterCardStyle = filmographyPosterStyle,
+                        onItemClick = { item -> onNavigateToDetail(item.id, item.apiType, null) },
+                        onItemLongPress = { item -> posterOptions.show(item, null) },
+                        isItemWatched = isItemWatched,
+                        isItemUpdating = isItemUpdating
                     )
                 }
             }
@@ -403,6 +460,7 @@ private fun CastDetailContent(
 @Composable
 private fun HeroSection(
     person: PersonDetail,
+    completion: PersonCompletion?,
     isBiographyExpanded: Boolean,
     isBiographyTruncated: Boolean,
     onBiographyTruncationChanged: (Boolean) -> Unit,
@@ -608,7 +666,7 @@ private fun HeroSection(
                             textDirection = bio.contentTextDirection()
                         ),
                         color = NuvioTheme.colors.TextSecondary,
-                        maxLines = 5,
+                        maxLines = if (completion != null) 3 else 5,
                         overflow = TextOverflow.Ellipsis,
                         onTextLayout = { result ->
                             if (result.hasVisualOverflow != isBiographyTruncated) {
@@ -617,6 +675,11 @@ private fun HeroSection(
                         }
                     )
                 }
+            }
+
+            if (!isBiographyExpanded && completion != null) {
+                Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+                PersonCompletionSummary(completion = completion)
             }
         }
     }
@@ -710,7 +773,9 @@ private fun FilmographyRow(
     onRestoreFocusHandled: () -> Unit = {},
     onItemClick: (MetaPreview) -> Unit,
     onItemLongPress: (MetaPreview) -> Unit = {},
-    isItemWatched: (MetaPreview) -> Boolean = { false }
+    isItemWatched: (MetaPreview) -> Boolean = { false },
+    isItemUpdating: (MetaPreview) -> Boolean = { false },
+    itemWatchProgress: (MetaPreview) -> Float? = { null }
 ) {
     val restoreFocusRequester = remember { FocusRequester() }
     var restorePending by remember { mutableStateOf(false) }
@@ -755,6 +820,8 @@ private fun FilmographyRow(
                 onClick = { onItemClick(item) },
                 onLongPress = { onItemLongPress(item) },
                 isWatched = isItemWatched(item),
+                isWatchedUpdating = isItemUpdating(item),
+                watchProgressFraction = itemWatchProgress(item),
                 modifier = Modifier
                     .focusProperties { up = upFocusRequester }
                     .then(

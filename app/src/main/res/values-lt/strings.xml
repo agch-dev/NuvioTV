@@ -917,6 +917,18 @@
     <string name="cast_detail_filmography">Filmografija</string>
     <string name="cast_detail_from_your_history">Iš jūsų istorijos</string>
     <string name="cast_detail_history_watched_episodes">%1$d ser.</string>
+    <string name="person_completion_titles">%1$d iš %2$d kūrinių</string>
+    <string name="person_completion_next_one">Dar 1 kūrinys iki %1$s</string>
+    <string name="person_completion_next_many">Dar %1$d kūrinių iki %2$s</string>
+    <string name="person_completion_done">Matėte viską</string>
+    <string name="person_completion_left_one">Liko 1 kūrinys</string>
+    <string name="person_completion_left_many">Liko %1$d kūrinių</string>
+    <string name="person_completion_episodes_left">liko %1$d ser.</string>
+    <string name="person_completion_curious">Smalsus</string>
+    <string name="person_completion_fan">Gerbėjas</string>
+    <string name="person_completion_superfan">Supergerbėjas</string>
+    <string name="person_completion_completionist">Komplektuotojas</string>
+    <string name="person_completion_rail">Užbaigti</string>
 
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">iš %1$s</string>
