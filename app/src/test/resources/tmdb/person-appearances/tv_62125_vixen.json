@@ -1,0 +1,135 @@
+{
+ "adult": false,
+ "backdrop_path": "/n9I6q0oHVKrSSxt9wSc7q3peuZW.jpg",
+ "created_by": [
+  {
+   "id": 171830,
+   "credit_id": "54f745439251416f37001c46",
+   "name": "Marc Guggenheim",
+   "original_name": "Marc Guggenheim",
+   "gender": 2,
+   "profile_path": "/7vEWjhtI4UGi9JJwx6OqH4u7VZJ.jpg"
+  }
+ ],
+ "episode_run_time": [
+  5
+ ],
+ "first_air_date": "2015-08-25",
+ "genres": [
+  {
+   "id": 16,
+   "name": "Animation"
+  },
+  {
+   "id": 10765,
+   "name": "Sci-Fi & Fantasy"
+  },
+  {
+   "id": 10759,
+   "name": "Action & Adventure"
+  }
+ ],
+ "homepage": "http://www.cwseed.com/shows/vixen",
+ "id": 62125,
+ "in_production": false,
+ "languages": [
+  "en"
+ ],
+ "last_air_date": "2016-11-18",
+ "last_episode_to_air": {
+  "id": 1240855,
+  "name": "Trial by Fire: Episode 6",
+  "overview": "Vixen accepts her destiny as she draws on all of the spirits of the animals to destroy the source of Eshu's power.",
+  "vote_average": 7.0,
+  "vote_count": 4,
+  "air_date": "2016-11-18",
+  "episode_number": 6,
+  "episode_type": "finale",
+  "production_code": "",
+  "runtime": 5,
+  "season_number": 2,
+  "show_id": 62125,
+  "still_path": "/8lbZBp9XXR8wx3QuoBBtRYO8rvx.jpg"
+ },
+ "name": "Vixen",
+ "next_episode_to_air": null,
+ "networks": [
+  {
+   "id": 1049,
+   "logo_path": "/wwo3PZyBpHL3Wz8eg4cr3kqVZQY.png",
+   "name": "CW seed",
+   "origin_country": "US"
+  }
+ ],
+ "number_of_episodes": 12,
+ "number_of_seasons": 2,
+ "origin_country": [
+  "US"
+ ],
+ "original_language": "en",
+ "original_name": "Vixen",
+ "overview": "Originally from Africa, Mari McGabe's parents were killed by local greed, corruption and wanton violence. But the orphaned Marl refuses to succumb to the terrors surrounding her. Inheriting her family's Tantu Totem, Mari can access the powers of animals - anything from the super-strength of a gorilla to the speed of a cheetah. As Vixen she fights valiantly to protect the world from threats like those that claimed her family.",
+ "popularity": 8.1789,
+ "poster_path": "/tf0guyMkK92Bvsnk7vfMTM7ybt5.jpg",
+ "production_companies": [
+  {
+   "id": 2785,
+   "logo_path": "/l5zW8jjmQOCx2dFmvnmbYmqoBmL.png",
+   "name": "Warner Bros. Animation",
+   "origin_country": "US"
+  },
+  {
+   "id": 72489,
+   "logo_path": "/ekwQYn2gVl2Y1UAYlIFgMbWGviI.png",
+   "name": "Blue Ribbon Content",
+   "origin_country": "US"
+  },
+  {
+   "id": 9993,
+   "logo_path": "/2Tc1P3Ac8M479naPp1kYT3izLS5.png",
+   "name": "DC Entertainment",
+   "origin_country": "US"
+  }
+ ],
+ "production_countries": [
+  {
+   "iso_3166_1": "US",
+   "name": "United States"
+  }
+ ],
+ "seasons": [
+  {
+   "air_date": "2015-08-25",
+   "episode_count": 6,
+   "id": 65209,
+   "name": "Family Reunion",
+   "overview": "",
+   "poster_path": "/uMwN42j6PBsrjAkXdb46BSxXVbj.jpg",
+   "season_number": 1,
+   "vote_average": 7.1
+  },
+  {
+   "air_date": "2016-10-13",
+   "episode_count": 6,
+   "id": 81088,
+   "name": "Trial by Fire",
+   "overview": "",
+   "poster_path": "/7YTPBf8HPiHqOAocvd0MHd77dMF.jpg",
+   "season_number": 2,
+   "vote_average": 7.7
+  }
+ ],
+ "softcore": false,
+ "spoken_languages": [
+  {
+   "english_name": "English",
+   "iso_639_1": "en",
+   "name": "English"
+  }
+ ],
+ "status": "Ended",
+ "tagline": "",
+ "type": "Scripted",
+ "vote_average": 6.901,
+ "vote_count": 136
+}
