@@ -2963,6 +2963,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Inga resultat</string>
     <string name="search_no_results_subtitle">Försök söka med andra nyckelord</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skådespeleri</string>
+    <string name="search_people_department_writing">Manus</string>
     <string name="discover_disabled_title">Utforska är inaktiverat</string>
     <string name="discover_disabled_subtitle">Aktivera Utforska i layoutinställningarna.</string>
 

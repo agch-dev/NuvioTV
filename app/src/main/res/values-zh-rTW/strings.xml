@@ -1928,6 +1928,9 @@
     <string name="search_voice_unavailable">此裝置不支援語音搜尋。</string>
     <string name="search_no_results_title">無結果</string>
     <string name="search_no_results_subtitle">請嘗試使用不同的關鍵字搜尋</string>
+    <string name="search_people_title">人物</string>
+    <string name="search_people_department_acting">演出</string>
+    <string name="search_people_department_writing">編劇</string>
     <string name="search_error_no_catalogs">在已安裝的擴充套件中找不到可搜尋的目錄</string>
 
     <string name="library_syncing">正在同步 Trakt 媒體庫…</string>

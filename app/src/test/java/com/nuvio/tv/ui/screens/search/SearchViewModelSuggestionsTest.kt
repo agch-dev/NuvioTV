@@ -453,6 +453,10 @@ class SearchViewModelSuggestionsTest {
             watchedSeriesStateHolder = watchedSeries,
             posterOptions = mockk<PosterOptionsController>(relaxed = true),
             serverCatalog = mockk { every { searchAddons } returns flowOf(emptyList()) },
+            personSearchService = mockk(relaxed = true),
+            tmdbSettingsDataStore = mockk {
+                every { settings } returns MutableStateFlow(com.nuvio.tv.domain.model.TmdbSettings())
+            },
             context = mockk<Context>(relaxed = true)
         )
     }

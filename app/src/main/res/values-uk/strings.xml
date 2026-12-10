@@ -1569,6 +1569,9 @@
     <string name="search_voice_unavailable">Голосовий пошук недоступний на цьому пристрої.</string>
     <string name="search_no_results_title">Немає результатів</string>
     <string name="search_no_results_subtitle">Спробуйте пошукати з іншими ключовими словами</string>
+    <string name="search_people_title">Люди</string>
+    <string name="search_people_department_acting">Акторська гра</string>
+    <string name="search_people_department_writing">Сценарій</string>
     <string name="search_error_no_catalogs">У встановлених адонах немає каталогів для пошуку</string>
 
     <string name="library_syncing">Синхронізація бібліотеки Trakt\u2026</string>

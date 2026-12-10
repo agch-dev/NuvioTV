@@ -2179,6 +2179,9 @@
     <string name="search_voice_unavailable">Căutarea vocală nu este disponibilă pe acest dispozitiv.</string>
     <string name="search_no_results_title">Niciun rezultat</string>
     <string name="search_no_results_subtitle">Încearcă să cauți cu alte cuvinte cheie</string>
+    <string name="search_people_title">Persoane</string>
+    <string name="search_people_department_acting">Actorie</string>
+    <string name="search_people_department_writing">Scenariu</string>
     <string name="search_error_no_catalogs">Nu s-au găsit cataloage în care se poate căuta în addon-urile instalate</string>
 
     <string name="library_syncing">Se sincronizează biblioteca Trakt\u2026</string>

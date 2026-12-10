@@ -1843,6 +1843,9 @@
     
     <string name="search_no_results_title">Žiadne výsledky</string>
     <string name="search_no_results_subtitle">Skúste vyhľadávať pomocou iných kľúčových slov</string>
+    <string name="search_people_title">Ľudia</string>
+    <string name="search_people_department_acting">Herectvo</string>
+    <string name="search_people_department_writing">Scenár</string>
     <string name="discover_disabled_title">Objavovanie je vypnuté</string>
     <string name="discover_disabled_subtitle">Povoľte Objavovanie v nastaveniach Rozloženia</string>
 

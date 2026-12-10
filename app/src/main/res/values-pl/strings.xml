@@ -1619,6 +1619,9 @@
 
     <string name="search_no_results_title">Brak wyników</string>
     <string name="search_no_results_subtitle">Spróbuj wyszukać z innymi słowami kluczowymi</string>
+    <string name="search_people_title">Osoby</string>
+    <string name="search_people_department_acting">Aktorstwo</string>
+    <string name="search_people_department_writing">Scenariusz</string>
     <string name="search_error_no_catalogs">Nie znaleziono katalogów z możliwością wyszukiwania w zainstalowanych dodatkach</string>
 
     <string name="stream_episode_label">S%1$d E%2$d</string>

@@ -1928,6 +1928,9 @@
     <string name="search_voice_unavailable">此设备不支持语音搜索。</string>
     <string name="search_no_results_title">无结果</string>
     <string name="search_no_results_subtitle">请尝试使用不同的关键词搜索</string>
+    <string name="search_people_title">人物</string>
+    <string name="search_people_department_acting">表演</string>
+    <string name="search_people_department_writing">编剧</string>
     <string name="search_error_no_catalogs">在已安装的扩展中找不到可搜索的目录</string>
 
     <string name="library_syncing">正在同步 Trakt 媒体库…</string>

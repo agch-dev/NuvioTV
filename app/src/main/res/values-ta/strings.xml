@@ -1642,6 +1642,9 @@
     <!-- Search -->
     <string name="search_no_results_title">முடிவுகள் இல்லை</string>
     <string name="search_no_results_subtitle">வேறு முக்கிய சொற்களுடன் தேட முயற்சிக்கவும்</string>
+    <string name="search_people_title">நபர்கள்</string>
+    <string name="search_people_department_acting">நடிப்பு</string>
+    <string name="search_people_department_writing">எழுத்து</string>
     <string name="discover_disabled_title">கண்டறிதல் முடக்கப்பட்டுள்ளது</string>
     <string name="discover_disabled_subtitle">வடிவமைப்பு அமைப்புகளில் கண்டறிதலை இயக்கு</string>
 

@@ -2077,6 +2077,9 @@
     <string name="search_voice_unavailable">このデバイスでは音声検索は利用できません</string>
     <string name="search_no_results_title">結果なし</string>
     <string name="search_no_results_subtitle">別のキーワードで検索してみてください</string>
+    <string name="search_people_title">人物</string>
+    <string name="search_people_department_acting">出演</string>
+    <string name="search_people_department_writing">脚本</string>
     <string name="search_error_no_catalogs">インストール済みアドオンに検索可能なカタログがありません</string>
 
     <string name="library_syncing">Traktライブラリを同期中\u2026</string>

@@ -2288,6 +2288,9 @@
     <string name="cd_remove_recent_search">Pašalinti %1$s iš paskutinių paieškų</string>
     <string name="search_no_results_title">Rezultatų nėra</string>
     <string name="search_no_results_subtitle">Pabandykite ieškoti pagal kitus raktažodžius</string>
+    <string name="search_people_title">Asmenys</string>
+    <string name="search_people_department_acting">Vaidyba</string>
+    <string name="search_people_department_writing">Scenarijus</string>
     <string name="search_error_no_catalogs">Įdiegtuose prieduose nerasta katalogų, kuriuose galima ieškoti</string>
     <string name="library_filter_genre">Žanras</string>
     <string name="library_filter_year">Metai</string>

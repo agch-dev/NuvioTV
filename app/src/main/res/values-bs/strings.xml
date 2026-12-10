@@ -1315,6 +1315,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Nema Rezultata</string>
     <string name="search_no_results_subtitle">Pokušaj pretragu sa drugačijim ključnim riječima</string>
+    <string name="search_people_title">Osobe</string>
+    <string name="search_people_department_acting">Gluma</string>
+    <string name="search_people_department_writing">Scenarij</string>
     <string name="discover_disabled_title">Otkrivanje je onemogućeno</string>
     <string name="discover_disabled_subtitle">Omogući Otkrij u Pretrazi u postavkama</string>
 

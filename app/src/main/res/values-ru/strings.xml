@@ -1579,6 +1579,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Нет результатов</string>
     <string name="search_no_results_subtitle">Попробуйте поискать с другими ключевыми словами</string>
+    <string name="search_people_title">Люди</string>
+    <string name="search_people_department_acting">Актёрская игра</string>
+    <string name="search_people_department_writing">Сценарий</string>
     <string name="discover_disabled_title">Навигатор отключен</string>
     <string name="discover_disabled_subtitle">Включите Навигатор в настройках поиска</string>
 

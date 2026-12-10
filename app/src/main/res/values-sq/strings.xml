@@ -1696,6 +1696,9 @@
     <string name="search_voice_unavailable">Kërkimi me zë nuk është i disponueshëm në këtë pajisje.</string>
     <string name="search_no_results_title">Nuk ka rezultate</string>
     <string name="search_no_results_subtitle">Provo të kërkosh me fjalë kyçe të tjera</string>
+    <string name="search_people_title">Njerëz</string>
+    <string name="search_people_department_acting">Aktrim</string>
+    <string name="search_people_department_writing">Skenar</string>
     <string name="search_error_no_catalogs">Nuk u gjetën katalogë të kërkueshëm në shtesat e instaluara</string>
     <string name="library_syncing">Duke sinkronizuar bibliotekën Trakt\u2026</string>
     <string name="library_title">Biblioteka</string>
