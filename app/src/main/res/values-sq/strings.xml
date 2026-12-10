@@ -1648,6 +1648,14 @@
     <string name="panel_failed_load_episodes">Ngarkimi i episodeve dështoi</string>
     <string name="pause_you_are_watching">Po shikon</string>
     <string name="pause_cast_label">Aktorët</string>
+    <string name="player_insight_in_this_scene">Në këtë skenë</string>
+    <string name="player_insight_loading_cast">Po ngarkohet kasti…</string>
+    <string name="player_insight_no_cast">Nuk ka informacion për kastin</string>
+    <string name="playback_insight_recognize_actors">Njih aktorët</string>
+    <string name="playback_insight_recognize_actors_sub">InSight tregon kush është në ekran. Modelet e fytyrave (rreth 10 MB) shkarkohen herën e parë.</string>
+    <string name="licenses_attributions_actor_recognition_title">Njohja e aktorëve në InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Në përdorimin e parë, njohja e aktorëve shkarkon dy modele nga OpenCV Zoo: YuNet për zbulimin e fytyrave (MIT, Shiqi Yu) dhe SFace int8 për njohjen e fytyrave (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Njohja e aktorëve ekzekuton modelet e fytyrave në OpenCV 4.12 (Apache-2.0, ekipi OpenCV).</string>
     <string name="pause_back_to_details">Kthehu te detajet</string>
     <string name="pause_as_character">si %1$s</string>
     <!-- PostPlayOverlay -->

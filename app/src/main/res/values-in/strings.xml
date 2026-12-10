@@ -1461,6 +1461,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Anda sedang menonton</string>
     <string name="pause_cast_label">Pemeran</string>
+    <string name="player_insight_in_this_scene">Dalam adegan ini</string>
+    <string name="player_insight_loading_cast">Memuat pemeran…</string>
+    <string name="player_insight_no_cast">Tidak ada informasi pemeran</string>
+    <string name="playback_insight_recognize_actors">Kenali aktor</string>
+    <string name="playback_insight_recognize_actors_sub">InSight menampilkan siapa yang ada di layar. Model wajah (sekitar 10 MB) diunduh saat pertama kali digunakan.</string>
+    <string name="licenses_attributions_actor_recognition_title">Pengenalan Aktor InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Saat pertama kali digunakan, pengenalan aktor mengunduh dua model dari OpenCV Zoo: YuNet untuk deteksi wajah (MIT, Shiqi Yu) dan SFace int8 untuk pengenalan wajah (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Pengenalan aktor menjalankan model wajahnya di OpenCV 4.12 (Apache-2.0, tim OpenCV).</string>
     <string name="pause_back_to_details">Kembali ke detail</string>
     <string name="pause_as_character">sebagai %1$s</string>
 

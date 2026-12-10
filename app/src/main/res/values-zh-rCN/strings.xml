@@ -1867,6 +1867,14 @@
 
     <string name="pause_you_are_watching">您正在观看</string>
     <string name="pause_cast_label">演员</string>
+    <string name="player_insight_in_this_scene">本场景中</string>
+    <string name="player_insight_loading_cast">正在加载演员…</string>
+    <string name="player_insight_no_cast">暂无演员信息</string>
+    <string name="playback_insight_recognize_actors">识别演员</string>
+    <string name="playback_insight_recognize_actors_sub">InSight 会显示画面中的人物。首次使用时会下载人脸模型（约 10 MB）。</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight 演员识别</string>
+    <string name="licenses_attributions_actor_recognition_body">首次使用时，演员识别会从 OpenCV Zoo 下载两个模型：用于人脸检测的 YuNet（MIT，Shiqi Yu）和用于人脸识别的 SFace int8（Apache-2.0，Yaoyao Zhong）。</string>
+    <string name="licenses_attributions_opencv_body">演员识别在 OpenCV 4.12 上运行其人脸模型（Apache-2.0，OpenCV 团队）。</string>
     <string name="pause_back_to_details">返回详情</string>
     <string name="pause_as_character">饰演 %1$s</string>
 

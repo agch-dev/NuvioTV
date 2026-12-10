@@ -1511,6 +1511,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du tittar på</string>
     <string name="pause_cast_label">Skådespelare</string>
+    <string name="player_insight_in_this_scene">I den här scenen</string>
+    <string name="player_insight_loading_cast">Läser in rollista…</string>
+    <string name="player_insight_no_cast">Ingen information om rollistan</string>
+    <string name="playback_insight_recognize_actors">Känn igen skådespelare</string>
+    <string name="playback_insight_recognize_actors_sub">InSight visar vem som syns i bild. Ansiktsmodellerna (cirka 10 MB) laddas ned första gången.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight-igenkänning av skådespelare</string>
+    <string name="licenses_attributions_actor_recognition_body">Vid första användningen laddar igenkänning av skådespelare ned två modeller från OpenCV Zoo: YuNet för ansiktsdetektering (MIT, Shiqi Yu) och SFace int8 för ansiktsigenkänning (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Igenkänning av skådespelare kör sina ansiktsmodeller på OpenCV 4.12 (Apache-2.0, OpenCV-teamet).</string>
     <string name="pause_back_to_details">Tillbaka till detaljer</string>
     <string name="pause_as_character">som %1$s</string>
 

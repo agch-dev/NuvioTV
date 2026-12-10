@@ -70,6 +70,7 @@ import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
@@ -216,7 +217,8 @@ fun PlayerScreen(
     onPlaybackEnded: ((nextVideoId: String?, nextSeason: Int?, nextEpisode: Int?, exitReason: PlayerExitReason?) -> Unit)? = null,
     onPlayRecommendation: (PostPlayRecommendation, manualSelection: Boolean) -> Unit = { _, _ -> },
     onOpenRecommendationDetails: (PostPlayRecommendation) -> Unit = {},
-    onOpenPartyMedia: (PartyMedia) -> Unit = {}
+    onOpenPartyMedia: (PartyMedia) -> Unit = {},
+    onOpenPersonPage: (personId: Int, personName: String) -> Unit = { _, _ -> }
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val playerBadges = rememberPlayerBadges(viewModel, uiState)
@@ -244,6 +246,7 @@ fun PlayerScreen(
     val episodesFocusRequester = remember { FocusRequester() }
     val chaptersFocusRequester = remember { FocusRequester() }
     val subtitleSyncFocusRequester = remember { FocusRequester() }
+    val inSightFocusRequester = remember { FocusRequester() }
     val streamsFocusRequester = remember { FocusRequester() }
     val sourceStreamsFocusRequester = remember { FocusRequester() }
     val skipIntroFocusRequester = remember { FocusRequester() }
@@ -394,6 +397,8 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnDismissSubtitleStylePanel)
         } else if (uiState.showPartyPanel) {
             viewModel.onEvent(PlayerEvent.OnDismissPartyPanel)
+        } else if (uiState.showInSightPanel) {
+            viewModel.onEvent(PlayerEvent.OnDismissInSightPanel)
         } else if (uiState.showSourcesPanel) {
             if (uiState.currentStreamUrl.isNullOrBlank()) {
                 exitPlayer()
@@ -513,6 +518,7 @@ fun PlayerScreen(
                     // Re-create the MediaSession so media controls work in foreground.
                     // Don't auto-resume playback — let the user press play.
                     viewModel.resumeForLifecycle()
+                    viewModel.onReturnFromPersonPage()
                 }
                 else -> {}
             }
@@ -580,6 +586,7 @@ fun PlayerScreen(
         uiState.showSourcesPanel,
         uiState.showChaptersPanel,
         uiState.showPartyPanel,
+        uiState.showInSightPanel,
         uiState.showSubtitleStylePanel,
         uiState.showSubtitleDelayOverlay,
         uiState.showSubtitleTimingDialog,
@@ -591,7 +598,7 @@ fun PlayerScreen(
     ) {
         if (shouldConfirmNextEpisodeOnEnd || postPlayRecommendationState.isVisible) return@LaunchedEffect
         if (uiState.error != null) return@LaunchedEffect
-        if (uiState.showPartyPanel) return@LaunchedEffect
+        if (uiState.showPartyPanel || uiState.showInSightPanel) return@LaunchedEffect
         if (uiState.showControls && !uiState.showEpisodesPanel && !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
             !uiState.showAudioOverlay && !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel && !uiState.showSubtitleDelayOverlay &&
@@ -719,7 +726,7 @@ fun PlayerScreen(
                         !uiState.showSubtitleDelayOverlay &&
                         !uiState.showEpisodesPanel &&
                         !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                        !uiState.showPartyPanel &&
+                        !uiState.showPartyPanel && !uiState.showInSightPanel &&
                         !uiState.showAudioOverlay &&
                         !uiState.showSubtitleOverlay &&
                         !uiState.showSubtitleStylePanel &&
@@ -736,7 +743,7 @@ fun PlayerScreen(
                 } else if (
                     !uiState.showEpisodesPanel &&
                     !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                    !uiState.showPartyPanel &&
+                    !uiState.showPartyPanel && !uiState.showInSightPanel &&
                     !uiState.showAudioOverlay &&
                     !uiState.showSubtitleOverlay &&
                     !uiState.showSubtitleStylePanel &&
@@ -860,6 +867,7 @@ fun PlayerScreen(
 
                 // When a side panel or dialog is open, let it handle all keys
                 val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
+                        uiState.showInSightPanel ||
                         uiState.showChaptersPanel ||
                         uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
                         uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
@@ -1080,7 +1088,7 @@ fun PlayerScreen(
                 !uiState.showStreamInfoOverlay &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
+                !uiState.showPartyPanel && !uiState.showInSightPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleStylePanel &&
@@ -1101,7 +1109,7 @@ fun PlayerScreen(
             !uiState.showSubtitleDelayOverlay &&
             !uiState.showEpisodesPanel &&
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-            !uiState.showPartyPanel &&
+            !uiState.showPartyPanel && !uiState.showInSightPanel &&
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) &&
@@ -1611,7 +1619,7 @@ fun PlayerScreen(
             !uiState.showPauseOverlay &&
             !uiState.showEpisodesPanel &&
             !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-            !uiState.showPartyPanel &&
+            !uiState.showPartyPanel && !uiState.showInSightPanel &&
             !uiState.showAudioOverlay &&
             !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel &&
@@ -1673,6 +1681,7 @@ fun PlayerScreen(
                 onSeekBackward = { viewModel.onEvent(PlayerEvent.OnSeekBackward) },
                 onSeekTo = { viewModel.onEvent(PlayerEvent.OnSeekTo(it)) },
                 onShowChaptersPanel = { viewModel.onEvent(PlayerEvent.OnShowChaptersPanel) },
+                onShowInSightPanel = { viewModel.onEvent(PlayerEvent.OnShowInSightPanel) },
                 onShowEpisodesPanel = { viewModel.onEvent(PlayerEvent.OnShowEpisodesPanel) },
                 onShowSourcesPanel = { viewModel.onEvent(PlayerEvent.OnShowSourcesPanel) },
                 onShowPartyPanel = if (partyAvailable && viewModel.canUseParty) {
@@ -1773,7 +1782,7 @@ fun PlayerScreen(
             val partyPausedBehind = uiState.partyBehind && !uiState.isPlaying && !uiState.isBuffering
             PartyStatusPill(
                 visible = (uiState.showControls || waitingNames.isNotEmpty() || !party.connected || noticeText != null || partyPausedBehind) &&
-                    !uiState.showPartyPanel && uiState.error == null,
+                    !uiState.showPartyPanel && !uiState.showInSightPanel && uiState.error == null,
                 members = party.members,
                 message = when {
                     !party.connected -> stringResource(R.string.party_reconnecting)
@@ -1816,7 +1825,7 @@ fun PlayerScreen(
                 !uiState.showSubtitleStylePanel &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
+                !uiState.showPartyPanel && !uiState.showInSightPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleTimingDialog &&
@@ -2058,6 +2067,41 @@ fun PlayerScreen(
             }
         }
 
+        // InSight side panel (slides in from right, over a scrim). Playback carries on behind it.
+        AnimatedVisibility(
+            visible = uiState.showInSightPanel && uiState.error == null,
+            enter = fadeIn(animationSpec = tween(120)),
+            exit = fadeOut(animationSpec = tween(120))
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.45f))
+            )
+        }
+        AnimatedVisibility(
+            visible = uiState.showInSightPanel && uiState.error == null,
+            enter = slideInHorizontally(animationSpec = tween(220), initialOffsetX = { it.towardEnd(isRtl) }),
+            exit = slideOutHorizontally(animationSpec = tween(220), targetOffsetX = { it.towardEnd(isRtl) }),
+            modifier = playerControlsDim
+        ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                InSightSidePanel(
+                    state = uiState.inSight,
+                    focusRequester = inSightFocusRequester,
+                    onPersonSelected = { person ->
+                        val personId = person.tmdbId
+                        if (personId != null) {
+                            viewModel.onOpenPersonPageFromInSight()
+                            onOpenPersonPage(personId, person.name)
+                        }
+                    },
+                    onClose = { viewModel.onEvent(PlayerEvent.OnDismissInSightPanel) },
+                    modifier = Modifier.align(Alignment.CenterEnd)
+                )
+            }
+        }
+
         // Subtitle style panel scrim
         AnimatedVisibility(
             visible = uiState.showSubtitleStylePanel && uiState.error == null,
@@ -2203,7 +2247,7 @@ fun PlayerScreen(
                 !uiState.showPauseOverlay &&
                 !uiState.showEpisodesPanel &&
                 !uiState.showSourcesPanel && !uiState.showChaptersPanel &&
-                !uiState.showPartyPanel &&
+                !uiState.showPartyPanel && !uiState.showInSightPanel &&
                 !uiState.showAudioOverlay &&
                 !uiState.showSubtitleOverlay &&
                 !uiState.showSubtitleStylePanel &&
@@ -2854,6 +2898,7 @@ private fun PlayerControlsOverlay(
     onSeekBackward: () -> Unit,
     onSeekTo: (Long) -> Unit,
     onShowChaptersPanel: () -> Unit,
+    onShowInSightPanel: () -> Unit,
     onShowEpisodesPanel: () -> Unit,
     onShowSourcesPanel: () -> Unit,
     onShowPartyPanel: (() -> Unit)?,
@@ -3134,6 +3179,17 @@ private fun PlayerControlsOverlay(
                             icon = Icons.AutoMirrored.Filled.Toc,
                             contentDescription = stringResource(R.string.player_chapters),
                             onClick = onShowChaptersPanel,
+                            upFocusRequester = progressUpTarget,
+                            onDownKey = onHideControls,
+                            onFocused = onResetHideTimer
+                        )
+                    }
+
+                    if (!isLivePlayback) {
+                        ControlButton(
+                            icon = Icons.Default.Face,
+                            contentDescription = stringResource(R.string.player_insight),
+                            onClick = onShowInSightPanel,
                             upFocusRequester = progressUpTarget,
                             onDownKey = onHideControls,
                             onFocused = onResetHideTimer

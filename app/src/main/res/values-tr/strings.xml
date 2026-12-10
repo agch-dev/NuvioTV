@@ -2092,6 +2092,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Şu an izliyorsunuz:</string>
     <string name="pause_cast_label">Oyuncular</string>
+    <string name="player_insight_in_this_scene">Bu sahnede</string>
+    <string name="player_insight_loading_cast">Oyuncular yükleniyor…</string>
+    <string name="player_insight_no_cast">Oyuncu bilgisi yok</string>
+    <string name="playback_insight_recognize_actors">Oyuncuları tanı</string>
+    <string name="playback_insight_recognize_actors_sub">InSight ekranda kimin olduğunu gösterir. Yüz modelleri (yaklaşık 10 MB) ilk kullanımda indirilir.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight Oyuncu Tanıma</string>
+    <string name="licenses_attributions_actor_recognition_body">İlk kullanımda oyuncu tanıma, OpenCV Zoo\'dan iki model indirir: yüz algılama için YuNet (MIT, Shiqi Yu) ve yüz tanıma için SFace int8 (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Oyuncu tanıma, yüz modellerini OpenCV 4.12 üzerinde çalıştırır (Apache-2.0, OpenCV ekibi).</string>
     <string name="pause_back_to_details">Ayrıntılara dön</string>
     <string name="pause_as_character">Karakter: %1$s</string>
 

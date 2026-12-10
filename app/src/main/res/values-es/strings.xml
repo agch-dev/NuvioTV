@@ -2011,6 +2011,14 @@ Utilizas esta función bajo tu entera responsabilidad. P2P se puede desactivar e
 
     <string name="pause_you_are_watching">Estás viendo</string>
     <string name="pause_cast_label">Elenco</string>
+    <string name="player_insight_in_this_scene">En esta escena</string>
+    <string name="player_insight_loading_cast">Cargando reparto…</string>
+    <string name="player_insight_no_cast">No hay información del reparto</string>
+    <string name="playback_insight_recognize_actors">Reconocer actores</string>
+    <string name="playback_insight_recognize_actors_sub">InSight muestra quién aparece en pantalla. Los modelos faciales (unos 10 MB) se descargan la primera vez.</string>
+    <string name="licenses_attributions_actor_recognition_title">Reconocimiento de actores de InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">En el primer uso, el reconocimiento de actores descarga dos modelos de OpenCV Zoo: YuNet para detectar caras (MIT, Shiqi Yu) y SFace int8 para reconocerlas (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">El reconocimiento de actores ejecuta sus modelos faciales en OpenCV 4.12 (Apache-2.0, equipo de OpenCV).</string>
     <string name="pause_back_to_details">Volver a detalles</string>
     <string name="pause_as_character">como %1$s</string>
 

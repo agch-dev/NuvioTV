@@ -1209,24 +1209,6 @@ class TmdbMetadataService(
         return "https://image.tmdb.org/t/p/$size$clean"
     }
 
-    private fun normalizeTmdbLanguage(language: String?): String {
-        val raw = language
-            ?.trim()
-            ?.takeIf { it.isNotBlank() }
-            ?.replace('_', '-')
-            ?: return "en"
-        // Normalize region code to uppercase (e.g. pt-br -> pt-BR)
-        val normalized = raw.split("-").let { parts ->
-            if (parts.size == 2) "${parts[0].lowercase(Locale.US)}-${parts[1].uppercase(Locale.US)}"
-            else raw.lowercase(Locale.US)
-        }
-        // Map codes unsupported by TMDB to their closest equivalent
-        return when (normalized) {
-            "es-419" -> "es-MX"
-            else -> normalized
-        }
-    }
-
     private fun selectBestLocalizedImagePath(
         images: List<TmdbImage>,
         normalizedLanguage: String
@@ -1861,4 +1843,23 @@ internal fun resolveDisplayLabel(
 
     // Otherwise fallback to whatever non-null exists
     return fallback ?: originalLabel ?: name
+}
+
+/** A language code as TMDB takes it (`pt_br` → `pt-BR`); `en` when there is none. */
+internal fun normalizeTmdbLanguage(language: String?): String {
+    val raw = language
+        ?.trim()
+        ?.takeIf { it.isNotBlank() }
+        ?.replace('_', '-')
+        ?: return "en"
+    // Normalize region code to uppercase (e.g. pt-br -> pt-BR)
+    val normalized = raw.split("-").let { parts ->
+        if (parts.size == 2) "${parts[0].lowercase(Locale.US)}-${parts[1].uppercase(Locale.US)}"
+        else raw.lowercase(Locale.US)
+    }
+    // Map codes unsupported by TMDB to their closest equivalent
+    return when (normalized) {
+        "es-419" -> "es-MX"
+        else -> normalized
+    }
 }

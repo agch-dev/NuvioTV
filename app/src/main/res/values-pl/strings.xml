@@ -967,6 +967,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Oglądasz</string>
     <string name="pause_cast_label">Obsada</string>
+    <string name="player_insight_in_this_scene">W tej scenie</string>
+    <string name="player_insight_loading_cast">Wczytywanie obsady…</string>
+    <string name="player_insight_no_cast">Brak informacji o obsadzie</string>
+    <string name="playback_insight_recognize_actors">Rozpoznawaj aktorów</string>
+    <string name="playback_insight_recognize_actors_sub">InSight pokazuje, kto jest na ekranie. Modele twarzy (ok. 10 MB) pobierane są przy pierwszym użyciu.</string>
+    <string name="licenses_attributions_actor_recognition_title">Rozpoznawanie aktorów InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Przy pierwszym użyciu rozpoznawanie aktorów pobiera dwa modele z OpenCV Zoo: YuNet do wykrywania twarzy (MIT, Shiqi Yu) i SFace int8 do rozpoznawania twarzy (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Rozpoznawanie aktorów uruchamia modele twarzy w OpenCV 4.12 (Apache-2.0, zespół OpenCV).</string>
     <string name="pause_back_to_details">Wróć do szczegółów</string>
     <string name="pause_as_character">jako %1$s</string>
 

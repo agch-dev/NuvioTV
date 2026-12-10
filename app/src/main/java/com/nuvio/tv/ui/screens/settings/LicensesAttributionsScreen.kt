@@ -77,6 +77,8 @@ private const val IntroDbUrl = "https://introdb.app/"
 private const val ImdbDatasetsUrl = "https://developer.imdb.com/non-commercial-datasets/"
 private const val ApacheLicenseUrl = "https://www.apache.org/licenses/LICENSE-2.0"
 private const val SherpaOnnxUrl = "https://github.com/k2-fsa/sherpa-onnx"
+private const val OpenCvZooUrl = "https://github.com/opencv/opencv_zoo"
+private const val OpenCvUrl = "https://github.com/opencv/opencv"
 private const val HazeLicenseUrl = "https://github.com/chrisbanes/haze/blob/1.7.2/LICENSE"
 private const val LibMpvAndroidUrl = "https://github.com/jarnedemeulemeester/libmpv-android"
 
@@ -424,5 +426,15 @@ private fun playbackLicenseItems() = listOf(
         title = stringResource(R.string.licenses_attributions_audio_sync_title),
         body = stringResource(R.string.licenses_attributions_audio_sync_body),
         url = SherpaOnnxUrl
+    ),
+    LicenseAttributionItem(
+        title = stringResource(R.string.licenses_attributions_actor_recognition_title),
+        body = stringResource(R.string.licenses_attributions_actor_recognition_body),
+        url = OpenCvZooUrl
+    ),
+    LicenseAttributionItem(
+        title = stringResource(R.string.licenses_attributions_opencv_title),
+        body = stringResource(R.string.licenses_attributions_opencv_body),
+        url = OpenCvUrl
     )
 )

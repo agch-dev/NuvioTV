@@ -1794,6 +1794,14 @@
 
 <string name="pause_you_are_watching">Stai guardando</string>
 <string name="pause_cast_label">Interpreti</string>
+<string name="player_insight_in_this_scene">In questa scena</string>
+<string name="player_insight_loading_cast">Caricamento del cast…</string>
+<string name="player_insight_no_cast">Nessuna informazione sul cast</string>
+    <string name="playback_insight_recognize_actors">Riconosci gli attori</string>
+    <string name="playback_insight_recognize_actors_sub">InSight mostra chi è sullo schermo. I modelli dei volti (circa 10 MB) vengono scaricati al primo utilizzo.</string>
+    <string name="licenses_attributions_actor_recognition_title">Riconoscimento attori di InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Al primo utilizzo, il riconoscimento attori scarica due modelli dall’OpenCV Zoo: YuNet per il rilevamento dei volti (MIT, Shiqi Yu) e SFace int8 per il riconoscimento dei volti (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Il riconoscimento attori esegue i suoi modelli dei volti su OpenCV 4.12 (Apache-2.0, team OpenCV).</string>
 <string name="pause_back_to_details">Torna ai dettagli</string>
 <string name="pause_as_character">nel ruolo di %1$s</string>
 

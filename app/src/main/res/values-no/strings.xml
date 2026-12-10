@@ -874,6 +874,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Du ser</string>
     <string name="pause_cast_label">Kast</string>
+    <string name="player_insight_in_this_scene">I denne scenen</string>
+    <string name="player_insight_loading_cast">Laster inn rollebesetning…</string>
+    <string name="player_insight_no_cast">Ingen informasjon om rollebesetningen</string>
+    <string name="playback_insight_recognize_actors">Gjenkjenn skuespillere</string>
+    <string name="playback_insight_recognize_actors_sub">InSight viser hvem som er på skjermen. Ansiktsmodellene (ca. 10 MB) lastes ned første gang.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight-gjenkjenning av skuespillere</string>
+    <string name="licenses_attributions_actor_recognition_body">Ved første bruk laster gjenkjenning av skuespillere ned to modeller fra OpenCV Zoo: YuNet for ansiktsdeteksjon (MIT, Shiqi Yu) og SFace int8 for ansiktsgjenkjenning (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Gjenkjenning av skuespillere kjører ansiktsmodellene på OpenCV 4.12 (Apache-2.0, OpenCV-teamet).</string>
     <string name="pause_back_to_details">Tilbake til detaljer</string>
     <string name="pause_as_character">som %1$s</string>
 

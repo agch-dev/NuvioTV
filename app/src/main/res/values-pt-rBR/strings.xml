@@ -2014,6 +2014,14 @@
 
     <string name="pause_you_are_watching">Você está assistindo</string>
     <string name="pause_cast_label">Elenco</string>
+    <string name="player_insight_in_this_scene">Nesta cena</string>
+    <string name="player_insight_loading_cast">Carregando elenco…</string>
+    <string name="player_insight_no_cast">Nenhuma informação de elenco</string>
+    <string name="playback_insight_recognize_actors">Reconhecer atores</string>
+    <string name="playback_insight_recognize_actors_sub">O InSight mostra quem está na tela. Os modelos de rosto (cerca de 10 MB) são baixados na primeira vez.</string>
+    <string name="licenses_attributions_actor_recognition_title">Reconhecimento de atores do InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">No primeiro uso, o reconhecimento de atores baixa dois modelos do OpenCV Zoo: YuNet para detecção de rostos (MIT, Shiqi Yu) e SFace int8 para reconhecimento de rostos (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">O reconhecimento de atores executa seus modelos de rosto no OpenCV 4.12 (Apache-2.0, equipe OpenCV).</string>
     <string name="pause_back_to_details">Voltar para detalhes</string>
     <string name="pause_as_character">como %1$s</string>
 

@@ -2145,6 +2145,14 @@
 
     <string name="pause_you_are_watching">על המסך עכשיו</string>
     <string name="pause_cast_label">שחקנים</string>
+    <string name="player_insight_in_this_scene">בסצנה הזו</string>
+    <string name="player_insight_loading_cast">טוען שחקנים…</string>
+    <string name="player_insight_no_cast">אין מידע על השחקנים</string>
+    <string name="playback_insight_recognize_actors">זיהוי שחקנים</string>
+    <string name="playback_insight_recognize_actors_sub">InSight מציג מי מופיע על המסך. מודלי הפנים (כ-10 MB) יורדים בשימוש הראשון.</string>
+    <string name="licenses_attributions_actor_recognition_title">זיהוי שחקנים ב-InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">בשימוש הראשון, זיהוי השחקנים מוריד שני מודלים מ-OpenCV Zoo: ‏YuNet לאיתור פנים (MIT, Shiqi Yu) ו-SFace int8 לזיהוי פנים (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">זיהוי השחקנים מריץ את מודלי הפנים על OpenCV 4.12 (Apache-2.0, צוות OpenCV).</string>
     <string name="pause_back_to_details">חזרה לפרטים</string>
     <string name="pause_as_character">בתפקיד %1$s</string>
 

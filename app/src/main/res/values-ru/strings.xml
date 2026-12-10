@@ -1186,6 +1186,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Вы смотрите</string>
     <string name="pause_cast_label">В ролях</string>
+    <string name="player_insight_in_this_scene">В этой сцене</string>
+    <string name="player_insight_loading_cast">Загрузка актёров…</string>
+    <string name="player_insight_no_cast">Нет информации об актёрах</string>
+    <string name="playback_insight_recognize_actors">Распознавать актёров</string>
+    <string name="playback_insight_recognize_actors_sub">InSight показывает, кто в кадре. Модели лиц (около 10 МБ) загружаются при первом использовании.</string>
+    <string name="licenses_attributions_actor_recognition_title">Распознавание актёров InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">При первом использовании распознавание актёров загружает две модели из OpenCV Zoo: YuNet для поиска лиц (MIT, Shiqi Yu) и SFace int8 для распознавания лиц (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Распознавание актёров запускает модели лиц на OpenCV 4.12 (Apache-2.0, команда OpenCV).</string>
     <string name="pause_back_to_details">Назад к деталям</string>
     <string name="pause_as_character">роль: %1$s</string>
 

@@ -13,6 +13,8 @@ private const val MPV_RESUME_SEEK_TOLERANCE_MS = 1500L
 
 internal fun PlayerRuntimeController.attachMpvView(view: NuvioMpvSurfaceView?) {
     if (mpvView === view) return
+    // The old view is going away: InSight must stop grabbing frames from it first.
+    if (mpvView != null) closeInSightForPlayerChange()
     mpvView = view
 
     if (view == null) return
@@ -226,6 +228,7 @@ internal fun PlayerRuntimeController.initializeMpvPlayer(
 }
 
 internal fun PlayerRuntimeController.releaseMpvPlayer() {
+    closeInSightForPlayerChange()
     unregisterMpvEventRelay()
     runCatching { mpvView?.releasePlayer() }
 }
@@ -247,6 +250,8 @@ internal fun PlayerRuntimeController.pauseForLifecycle() {
     }
     // Mark we're in background so onPlayerError can defer recovery to onResume.
     isInBackground = true
+    // No recognition while the app isn't visible (a Person page from InSight has already closed it).
+    closeInSightForPlayerChange()
 
     // Release the session while backgrounded so Bluetooth controls cannot resume playback.
     releaseMediaSession()
@@ -533,6 +538,7 @@ private fun PlayerRuntimeController.applyMpvTrackSnapshot(snapshot: MpvTrackSnap
 private fun PlayerRuntimeController.performPendingMpvHardRestartIfNeeded(view: NuvioMpvSurfaceView): Boolean {
     if (!pendingMpvHardRestartOnNextAttach) return false
     pendingMpvHardRestartOnNextAttach = false
+    closeInSightForPlayerChange()
     runCatching {
         Log.d(PlayerRuntimeController.TAG, "Applying MPV hard restart for startup engine failover")
         view.releasePlayer()
@@ -597,6 +603,7 @@ internal fun PlayerRuntimeController.applyPendingMpvSeekIfNeeded(
     val canSeekNow = durationMs > 0L || currentPositionMs > 0L || hasRenderedFirstFrame
     if (!canSeekNow) return
 
+    onInSightSeek()
     view.seekToMs(target)
     view.setSubtitleDelayMs(mpvSubtitleDelayMs(state.subtitleDelayMs))
     view.setAudioDelayMs(state.audioDelayMs)
@@ -655,6 +662,7 @@ internal fun PlayerRuntimeController.seekPlaybackTo(
     exact: Boolean = false
 ) {
     if (isUsingMpvEngine()) {
+        onInSightSeek()
         mpvView?.let { view ->
             if (exact) view.seekToMsExact(positionMs) else view.seekToMs(positionMs)
             // Keep subtitle/audio delay sticky during FF/RW seeks.

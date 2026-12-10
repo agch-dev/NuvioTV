@@ -187,6 +187,13 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setParentalGuideEnabled(!settings.parentalGuideEnabled) } },
         enabled = internalPlayer
     )
+    SettingsToggleRow(
+        title = stringResource(R.string.playback_insight_recognize_actors),
+        subtitle = stringResource(R.string.playback_insight_recognize_actors_sub),
+        checked = settings.recognizeActorsEnabled,
+        onToggle = { onUpdate { setRecognizeActorsEnabled(!settings.recognizeActorsEnabled) } },
+        enabled = internalPlayer
+    )
     // Chapters work on both engines.
     SettingsToggleRow(
         title = stringResource(R.string.playback_exo_chapters_title),

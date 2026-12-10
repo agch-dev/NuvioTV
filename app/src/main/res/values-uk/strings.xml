@@ -1518,6 +1518,14 @@
 
     <string name="pause_you_are_watching">Ви дивитесь</string>
     <string name="pause_cast_label">У ролях</string>
+    <string name="player_insight_in_this_scene">У цій сцені</string>
+    <string name="player_insight_loading_cast">Завантаження акторів…</string>
+    <string name="player_insight_no_cast">Немає інформації про акторів</string>
+    <string name="playback_insight_recognize_actors">Розпізнавати акторів</string>
+    <string name="playback_insight_recognize_actors_sub">InSight показує, хто в кадрі. Моделі облич (близько 10 МБ) завантажуються під час першого використання.</string>
+    <string name="licenses_attributions_actor_recognition_title">Розпізнавання акторів InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">Під час першого використання розпізнавання акторів завантажує дві моделі з OpenCV Zoo: YuNet для виявлення облич (MIT, Shiqi Yu) і SFace int8 для розпізнавання облич (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Розпізнавання акторів запускає моделі облич на OpenCV 4.12 (Apache-2.0, команда OpenCV).</string>
     <string name="pause_back_to_details">Назад до деталей</string>
     <string name="pause_as_character">роль: %1$s</string>
 

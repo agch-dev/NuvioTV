@@ -1867,6 +1867,14 @@
     <string name="panel_failed_load_episodes">এপিসোড লোড করতে ব্যর্থ হয়েছে</string>
     <string name="pause_you_are_watching">আপনি দেখছেন</string>
     <string name="pause_cast_label">কাস্ট</string>
+    <string name="player_insight_in_this_scene">এই দৃশ্যে</string>
+    <string name="player_insight_loading_cast">অভিনয়শিল্পীদের তথ্য লোড হচ্ছে…</string>
+    <string name="player_insight_no_cast">অভিনয়শিল্পীদের কোনো তথ্য নেই</string>
+    <string name="playback_insight_recognize_actors">অভিনেতা শনাক্ত করুন</string>
+    <string name="playback_insight_recognize_actors_sub">InSight দেখায় পর্দায় কে আছেন। প্রথমবার মুখের মডেলগুলো (প্রায় ১০ MB) ডাউনলোড হয়।</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight অভিনেতা শনাক্তকরণ</string>
+    <string name="licenses_attributions_actor_recognition_body">প্রথম ব্যবহারে অভিনেতা শনাক্তকরণ OpenCV Zoo থেকে দুটি মডেল ডাউনলোড করে: মুখ খোঁজার জন্য YuNet (MIT, Shiqi Yu) এবং মুখ চেনার জন্য SFace int8 (Apache-2.0, Yaoyao Zhong)।</string>
+    <string name="licenses_attributions_opencv_body">অভিনেতা শনাক্তকরণ তার মুখের মডেলগুলো OpenCV 4.12-এ চালায় (Apache-2.0, OpenCV টিম)।</string>
     <string name="pause_back_to_details">বিস্তারিততে ফিরে যান</string>
     <string name="pause_as_character">%1$s হিসেবে</string>
     <string name="next_episode_label">পরবর্তী পর্ব</string>

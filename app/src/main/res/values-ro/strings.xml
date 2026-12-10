@@ -2118,6 +2118,14 @@
 
     <string name="pause_you_are_watching">Vizionezi</string>
     <string name="pause_cast_label">Distribuție</string>
+    <string name="player_insight_in_this_scene">În această scenă</string>
+    <string name="player_insight_loading_cast">Se încarcă distribuția…</string>
+    <string name="player_insight_no_cast">Nu există informații despre distribuție</string>
+    <string name="playback_insight_recognize_actors">Recunoaște actorii</string>
+    <string name="playback_insight_recognize_actors_sub">InSight arată cine este pe ecran. Modelele faciale (circa 10 MB) se descarcă la prima utilizare.</string>
+    <string name="licenses_attributions_actor_recognition_title">Recunoașterea actorilor InSight</string>
+    <string name="licenses_attributions_actor_recognition_body">La prima utilizare, recunoașterea actorilor descarcă două modele din OpenCV Zoo: YuNet pentru detectarea fețelor (MIT, Shiqi Yu) și SFace int8 pentru recunoașterea fețelor (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Recunoașterea actorilor rulează modelele faciale pe OpenCV 4.12 (Apache-2.0, echipa OpenCV).</string>
     <string name="pause_back_to_details">Înapoi la detalii</string>
     <string name="pause_as_character">în rolul %1$s</string>
 

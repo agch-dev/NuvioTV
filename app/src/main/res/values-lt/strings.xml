@@ -757,6 +757,14 @@
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Jūs žiūrite</string>
     <string name="pause_cast_label">Aktoriai</string>
+    <string name="player_insight_in_this_scene">Šioje scenoje</string>
+    <string name="player_insight_loading_cast">Įkeliami aktoriai…</string>
+    <string name="player_insight_no_cast">Informacijos apie aktorius nėra</string>
+    <string name="playback_insight_recognize_actors">Atpažinti aktorius</string>
+    <string name="playback_insight_recognize_actors_sub">InSight rodo, kas yra ekrane. Veidų modeliai (apie 10 MB) atsisiunčiami pirmą kartą.</string>
+    <string name="licenses_attributions_actor_recognition_title">InSight aktorių atpažinimas</string>
+    <string name="licenses_attributions_actor_recognition_body">Pirmą kartą naudojant, aktorių atpažinimas atsisiunčia du modelius iš OpenCV Zoo: YuNet veidams aptikti (MIT, Shiqi Yu) ir SFace int8 veidams atpažinti (Apache-2.0, Yaoyao Zhong).</string>
+    <string name="licenses_attributions_opencv_body">Aktorių atpažinimas veidų modelius vykdo su OpenCV 4.12 (Apache-2.0, OpenCV komanda).</string>
     <string name="pause_back_to_details">Grįžti į informaciją</string>
     <string name="pause_as_character">Vaidmuo: %1$s</string>
 

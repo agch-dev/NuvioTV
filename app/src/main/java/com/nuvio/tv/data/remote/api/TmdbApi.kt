@@ -134,6 +134,15 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbSeasonResponse>
 
+    @GET("tv/{tv_id}/season/{season_number}/episode/{episode_number}/credits")
+    suspend fun getTvEpisodeCredits(
+        @Path("tv_id") tvId: Int,
+        @Path("season_number") seasonNumber: Int,
+        @Path("episode_number") episodeNumber: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null
+    ): Response<TmdbEpisodeCreditsResponse>
+
     @GET("person/{person_id}")
     suspend fun getPersonDetails(
         @Path("person_id") personId: Int,
@@ -147,6 +156,13 @@ interface TmdbApi {
         @Query("api_key") apiKey: String,
         @Query("language") language: String? = null
     ): Response<TmdbPersonCreditsResponse>
+
+    /** Every profile portrait TMDB has of a person: extra references for Actor Recognition. */
+    @GET("person/{person_id}/images")
+    suspend fun getPersonImages(
+        @Path("person_id") personId: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbPersonImagesResponse>
 
     @GET("company/{company_id}")
     suspend fun getCompanyDetails(
@@ -282,7 +298,30 @@ interface TmdbApi {
         @Query("api_key") apiKey: String,
         @Query("query") query: String
     ): Response<TmdbTvSearchResponse>
+
+    /** Movies whose titles match [query]. */
+    @GET("search/movie")
+    suspend fun searchMovie(
+        @Query("api_key") apiKey: String,
+        @Query("query") query: String
+    ): Response<TmdbMovieSearchResponse>
 }
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieSearchResponse(
+    @Json(name = "results") val results: List<TmdbMovieSearchResult>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbMovieSearchResult(
+    @Json(name = "id") val id: Int,
+    @Json(name = "title") val title: String? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbPersonImagesResponse(
+    @Json(name = "profiles") val profiles: List<TmdbImage>? = null
+)
 
 @JsonClass(generateAdapter = true)
 data class TmdbTvSearchResponse(
@@ -451,6 +490,12 @@ data class TmdbCreditsResponse(
 )
 
 @JsonClass(generateAdapter = true)
+data class TmdbEpisodeCreditsResponse(
+    @Json(name = "cast") val cast: List<TmdbCastMember>? = null,
+    @Json(name = "guest_stars") val guestStars: List<TmdbCastMember>? = null
+)
+
+@JsonClass(generateAdapter = true)
 data class TmdbAggregateCreditsResponse(
     @Json(name = "cast") val cast: List<TmdbAggregateCastMember>? = null,
     @Json(name = "crew") val crew: List<TmdbAggregateCrewMember>? = null
@@ -463,7 +508,8 @@ data class TmdbAggregateCastMember(
     @Json(name = "original_name") val originalName: String? = null,
     @Json(name = "roles") val roles: List<TmdbAggregateRole>? = null,
     @Json(name = "profile_path") val profilePath: String? = null,
-    @Json(name = "total_episode_count") val totalEpisodeCount: Int? = null
+    @Json(name = "total_episode_count") val totalEpisodeCount: Int? = null,
+    @Json(name = "order") val order: Int? = null
 )
 
 @JsonClass(generateAdapter = true)
@@ -495,7 +541,8 @@ data class TmdbCastMember(
     @Json(name = "name") val name: String? = null,
     @Json(name = "original_name") val originalName: String? = null,
     @Json(name = "character") val character: String? = null,
-    @Json(name = "profile_path") val profilePath: String? = null
+    @Json(name = "profile_path") val profilePath: String? = null,
+    @Json(name = "order") val order: Int? = null
 )
 
 @JsonClass(generateAdapter = true)
