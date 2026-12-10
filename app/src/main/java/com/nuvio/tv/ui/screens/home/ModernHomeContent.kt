@@ -223,7 +223,9 @@ fun ModernHomeContent(
     val stableFocusedItemByRow = remember { StableRef<MutableMap<String, Int>>(focusedItemByRow) }
     val stableRowListStates = remember { StableRef<MutableMap<String, LazyListState>>(rowListStates) }
     val stableLoadMoreRequestedTotals = remember { StableRef<MutableMap<String, Int>>(loadMoreRequestedTotals) }
-    val enrichedCardArtStore = remember { EnrichedCardArtStore() }
+    val enrichedCardArtStore = remember {
+        EnrichedCardArtStore(Snapshot.withoutReadObservation { enrichedPreviews.value })
+    }
     val targetFocusStore = remember { TargetFocusStore() }
     LaunchedEffect(enrichedPreviews) {
         snapshotFlow { enrichedPreviews.value }
@@ -921,11 +923,12 @@ fun ModernHomeContent(
                 }
             }
             val stableHeroRef = remember { arrayOfNulls<ModernHeroSceneState>(1) }
+            val latestLiveHeroSceneState = rememberUpdatedState(liveHeroSceneState)
 
-            val heroSceneStateLambda = remember(liveHeroSceneState, verticalRowListState, isRapidHorizontalNav) {
+            val heroSceneStateLambda = remember {
                 {
-                    val currentLive = liveHeroSceneState.value
-                    val isScrolling = verticalRowListState.isScrollInProgress
+                    val currentLive = latestLiveHeroSceneState.value.value
+                    val isScrolling = latestVerticalRowListState.isScrollInProgress
                     val isRapidNav = isRapidHorizontalNav.value
                     val existingStable = stableHeroRef[0]
                     val stableHasPreview = existingStable?.preview?.title?.isNotBlank() == true
@@ -943,23 +946,17 @@ fun ModernHomeContent(
                             }
                         }
                     }
-                    val stable = stableHeroRef[0]
-                    val finalStableHasPreview = stable?.preview?.title?.isNotBlank() == true
-
-                    when {
-                        // During vertical scroll: freeze stable to avoid flashing
-                        // transient addon data before enrichment completes
-                        isScrolling && finalStableHasPreview -> stable!!
-                        // During rapid horizontal nav: freeze to avoid backdrop flashing
-                        isRapidNav && stable != null -> stable
-                        // Normal: show live state
-                        else -> currentLive
-                    }
+                    resolveHeroSceneState(
+                        currentLive = currentLive,
+                        stable = stableHeroRef[0],
+                        isScrolling = isScrolling,
+                        isRapidNav = isRapidNav
+                    )
                 }
             }
 
             val isFullScreenState = remember {
-                derivedStateOf { liveHeroSceneState.value.fullScreenBackdrop }
+                derivedStateOf { latestLiveHeroSceneState.value.value.fullScreenBackdrop }
             }
             val isFullScreenLambda = remember {
                 { isFullScreenState.value }
