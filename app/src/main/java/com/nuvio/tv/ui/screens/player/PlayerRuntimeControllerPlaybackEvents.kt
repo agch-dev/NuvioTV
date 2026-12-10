@@ -2156,6 +2156,9 @@ fun PlayerRuntimeController.onEvent(
         PlayerEvent.OnDismissInSightPanel -> {
             dismissInSightPanel()
         }
+        PlayerEvent.OnRevealInSightCast -> {
+            revealInSightCast()
+        }
         PlayerEvent.OnReloadSourceStreams -> {
             loadSourceStreams(forceRefresh = true)
         }

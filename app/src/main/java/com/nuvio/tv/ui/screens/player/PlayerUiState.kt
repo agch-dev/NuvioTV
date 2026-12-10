@@ -419,6 +419,7 @@ sealed class PlayerEvent {
     data object OnDismissPartyPanel : PlayerEvent()
     data object OnShowInSightPanel : PlayerEvent()
     data object OnDismissInSightPanel : PlayerEvent()
+    data object OnRevealInSightCast : PlayerEvent()
     data object OnReloadSourceStreams : PlayerEvent()
     data class OnSourceAddonFilterSelected(val addonName: String?) : PlayerEvent()
     data class OnSourceStreamSelected(val stream: Stream) : PlayerEvent()

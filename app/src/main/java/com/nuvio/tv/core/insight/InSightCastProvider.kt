@@ -28,6 +28,9 @@ data class PlayingTitle(
     /** `tv` is TMDB's name for a series. */
     val isSeries: Boolean get() = type == ContentType.SERIES || type == ContentType.TV
 
+    /** A specific episode of a series, whose cast must come only from episode credits (no series spoiler fallback). */
+    val isSeriesEpisode: Boolean get() = isSeries && season != null && episode != null
+
     /** Identifies the cast this title resolves to: a different key is a different cast. */
     val key: String get() = listOf(contentId, type, season, episode).joinToString(":")
 
@@ -80,7 +83,11 @@ class InSightCastProvider @Inject constructor(
      * once, with their profile portrait only.
      */
     suspend fun fetchCast(title: PlayingTitle, language: String? = null): List<CastCandidate> {
-        val tmdbId = resolveTmdbId(title) ?: return emptyList()
+        val tmdbId = resolveTmdbId(title)
+        if (tmdbId == null) {
+            Log.d(TAG, "fetchCast: could not resolve TMDB id for ${title.key}")
+            return emptyList()
+        }
         val lang = normalizeTmdbLanguage(language)
         val people = try {
             if (title.isSeries) seriesCast(tmdbId, title.season, title.episode, lang) else movieCast(tmdbId, lang)
@@ -90,7 +97,13 @@ class InSightCastProvider @Inject constructor(
             Log.w(TAG, "TMDB cast failed for ${title.key}: ${e.message}")
             emptyList()
         }
-        return people.distinctBy { it.tmdbId }
+        val distinct = people.distinctBy { it.tmdbId }
+        Log.d(
+            TAG,
+            "fetchCast: key=${title.key} tmdbId=$tmdbId count=${distinct.size} " +
+                "withPortraits=${distinct.count { it.portraitUrls.isNotEmpty() }}"
+        )
+        return distinct
     }
 
     /** [cast] with up to [EXTRA_PORTRAITS_PER_PERSON] more portraits for each of its first [EXTRA_PORTRAIT_PEOPLE]. */
@@ -128,18 +141,24 @@ class InSightCastProvider @Inject constructor(
             .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
 
     /**
-     * Only the episode's credits (they name who is actually in it, guest stars included), as tvOS
-     * does. Each fallback runs only when the step before yields no usable cast or its request
-     * fails: the series' aggregate credits (anime and older series often have no episode credits
-     * at all), then the series' plain `credits`.
+     * For a specific episode (`season != null && episode != null`), returns ONLY the episode's
+     * TMDB credits (regulars + guest stars) and never falls back to the series cast, so an
+     * uncredited episode cannot spoil actors from the rest of the series. Series without an
+     * episode number fall back to aggregate credits and then series credits.
      */
     private suspend fun seriesCast(tmdbId: Int, season: Int?, episode: Int?, language: String): List<CastCandidate> {
         if (season != null && episode != null) {
-            val episodeCast = runCatchingTmdb { tmdbApi.getTvEpisodeCredits(tmdbId, season, episode, apiKey(), language).body() }
-                ?.let { it.cast.orEmpty().byBilling() + it.guestStars.orEmpty().byBilling() }
-                .orEmpty()
+            val response = runCatchingTmdb { tmdbApi.getTvEpisodeCredits(tmdbId, season, episode, apiKey(), language).body() }
+            val regulars = response?.cast.orEmpty().byBilling()
+            val guests = response?.guestStars.orEmpty().byBilling()
+            val episodeCast = (regulars + guests)
                 .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
-            if (episodeCast.isNotEmpty()) return episodeCast
+            Log.d(
+                TAG,
+                "seriesCast: episode tmdbId=$tmdbId S${season}E${episode} " +
+                    "regulars=${regulars.size} guests=${guests.size} usable=${episodeCast.size}"
+            )
+            return episodeCast
         }
         val aggregateCast = runCatchingTmdb { tmdbApi.getTvAggregateCredits(tmdbId, apiKey(), language).body() }
             ?.cast.orEmpty()

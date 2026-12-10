@@ -113,11 +113,20 @@ class InSightCastProviderTest {
     }
 
     @Test
-    fun `series cast falls back to the aggregate credits when the episode has none or they fail`() = runTest {
+    fun `series episode does not fall back to series credits when episode credits are empty or fail`() = runTest {
         coEvery { api.getTvEpisodeCredits(46952, 2, 5, any(), any()) } returns Response.success(
             TmdbEpisodeCreditsResponse(cast = emptyList(), guestStars = listOf(TmdbCastMember(id = null, name = "No id")))
         )
         coEvery { api.getTvEpisodeCredits(46952, 2, 6, any(), any()) } throws RuntimeException("TMDB down")
+
+        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5)))
+        assertEquals(emptyList<CastCandidate>(), provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 6)))
+        coVerify(exactly = 0) { api.getTvAggregateCredits(any(), any(), any()) }
+        coVerify(exactly = 0) { api.getTvCredits(any(), any(), any()) }
+    }
+
+    @Test
+    fun `series without episode numbers uses aggregate credits and falls back to series credits`() = runTest {
         coEvery { api.getTvAggregateCredits(46952, any(), any()) } returns Response.success(
             TmdbAggregateCreditsResponse(
                 cast = listOf(
@@ -125,21 +134,8 @@ class InSightCastProviderTest {
                 )
             )
         )
-        coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
-
-        val expected = listOf(CastCandidate(2, "Ryan Eggold", "Tom", listOf("https://image.tmdb.org/t/p/w342/eggold.jpg")))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5)))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 6)))
-    }
-
-    @Test
-    fun `series cast falls back to the series credits when the aggregate credits are empty or fail`() = runTest {
-        coEvery { api.getTvEpisodeCredits(46952, 2, 5, any(), any()) } returns Response.success(TmdbEpisodeCreditsResponse())
-        coEvery { api.getTvAggregateCredits(46952, any(), any()) } returns Response.success(
-            TmdbAggregateCreditsResponse(cast = listOf(TmdbAggregateCastMember(id = 0, name = "Bad id")))
-        )
         coEvery { api.getTvAggregateCredits(1399, any(), any()) } throws RuntimeException("TMDB down")
-        coEvery { api.getTvCredits(any(), any(), any()) } returns Response.success(
+        coEvery { api.getTvCredits(1399, any(), any()) } returns Response.success(
             TmdbCreditsResponse(
                 cast = listOf(
                     TmdbCastMember(id = 3, name = "Megan Boone", character = "Liz", profilePath = "/boone.jpg"),
@@ -149,9 +145,14 @@ class InSightCastProviderTest {
         )
         coEvery { api.getPersonImages(any(), any()) } returns Response.success(TmdbPersonImagesResponse())
 
-        val expected = listOf(CastCandidate(3, "Megan Boone", "Liz", listOf("https://image.tmdb.org/t/p/w342/boone.jpg")))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES, season = 2, episode = 5)))
-        assertEquals(expected, provider.fetchCast(PlayingTitle("tmdb:1399", ContentType.SERIES)))
+        assertEquals(
+            listOf(CastCandidate(2, "Ryan Eggold", "Tom", listOf("https://image.tmdb.org/t/p/w342/eggold.jpg"))),
+            provider.fetchCast(PlayingTitle("tmdb:46952", ContentType.SERIES))
+        )
+        assertEquals(
+            listOf(CastCandidate(3, "Megan Boone", "Liz", listOf("https://image.tmdb.org/t/p/w342/boone.jpg"))),
+            provider.fetchCast(PlayingTitle("tmdb:1399", ContentType.SERIES))
+        )
     }
 
     @Test

@@ -72,8 +72,14 @@ class InSightFrameCapture(
         source: InSightFrameSource?,
         maxLongSide: Int = DEFAULT_MAX_LONG_SIDE,
     ): InSightFrame {
-        if (source == null || released) return InSightFrame.Unavailable(NoFrameReason.NoVideoSurface)
-        if (source.isHdr) return InSightFrame.Unavailable(NoFrameReason.HdrVideo)
+        if (source == null || released) {
+            Log.d(TAG, "capture: unavailable NoVideoSurface (sourceNull=${source == null} released=$released)")
+            return InSightFrame.Unavailable(NoFrameReason.NoVideoSurface)
+        }
+        if (source.isHdr) {
+            Log.d(TAG, "capture: unavailable HdrVideo")
+            return InSightFrame.Unavailable(NoFrameReason.HdrVideo)
+        }
         var frame: InSightFrame? = null
         try {
             return withContext(dispatcher) {
@@ -83,12 +89,27 @@ class InSightFrameCapture(
                     is InSightFrameSource.Mpv -> grabMpv(source.view, maxLongSide)
                 }
                 when (grab) {
-                    is Grab.Failed -> InSightFrame.Unavailable(grab.reason)
+                    is Grab.Failed -> {
+                        Log.d(TAG, "capture: failed reason=${grab.reason} ms=${SystemClock.elapsedRealtime() - start}")
+                        InSightFrame.Unavailable(grab.reason)
+                    }
                     is Grab.Ok -> if (isBlack(grab.bitmap)) {
+                        val w = grab.bitmap.width
+                        val h = grab.bitmap.height
                         grab.bitmap.recycle()
+                        Log.d(
+                            TAG,
+                            "capture: unavailable BlackFrame method=${grab.method} size=${w}x$h " +
+                                "ms=${SystemClock.elapsedRealtime() - start}"
+                        )
                         InSightFrame.Unavailable(NoFrameReason.BlackFrame)
                     } else {
-                        InSightFrame.Captured(grab.bitmap, SystemClock.elapsedRealtime() - start, grab.method)
+                        val ms = SystemClock.elapsedRealtime() - start
+                        Log.d(
+                            TAG,
+                            "capture: ok method=${grab.method} size=${grab.bitmap.width}x${grab.bitmap.height} ms=$ms"
+                        )
+                        InSightFrame.Captured(grab.bitmap, ms, grab.method)
                     }
                 }.also { frame = it }
             }
@@ -167,8 +188,12 @@ class InSightFrameCapture(
         return when (result) {
             PixelCopy.SUCCESS -> Grab.Ok(bitmap, method)
             // On timeout the copy may still write into the bitmap later, so leave it to the GC.
-            null -> Grab.Failed(NoFrameReason.CopyFailed)
+            null -> {
+                Log.d(TAG, "pixelCopy($method): timed out after ${COPY_TIMEOUT_MS}ms")
+                Grab.Failed(NoFrameReason.CopyFailed)
+            }
             else -> {
+                Log.d(TAG, "pixelCopy($method): failed with PixelCopy code=$result")
                 bitmap.recycle()
                 Grab.Failed(NoFrameReason.CopyFailed)
             }

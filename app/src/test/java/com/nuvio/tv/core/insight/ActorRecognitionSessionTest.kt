@@ -185,5 +185,69 @@ class ActorRecognitionSessionTest {
         assertEquals(emptyList<RecognizedActor>(), h.session.recognized.value)
         assertEquals(0, h.grabs)
         assertEquals(1, h.loadAttempts)
+        assertEquals(RecognitionSessionStatus.Unavailable, h.session.status.value)
+    }
+
+    @Test
+    fun `paused still rematches when the actor's reference arrives after the initial sample`() = runTest {
+        val refsFlow = MutableStateFlow(
+            CastReferences(
+                candidates = listOf(lead, other),
+                references = listOf(CastReference(other, "p2", otherFace)),
+                isComplete = false,
+            )
+        )
+        var grabs = 0
+        val session = ActorRecognitionSession(
+            scope = backgroundScope,
+            loadPipeline = { FakePipeline { listOf(weakLead) } },
+            prepareReferences = { _, _ -> refsFlow },
+            grabFrame = { grabs++; mockk<Bitmap>(relaxed = true) },
+            releaseFrames = {},
+            positionMs = { 10_000L },
+            workDispatcher = StandardTestDispatcher(testScheduler),
+            release = { it.close() },
+        )
+
+        session.start(isPlaying = false)
+        advanceTimeBy(1_000)
+        assertEquals(1, grabs)
+        assertEquals(emptyList<RecognizedActor>(), session.recognized.value)
+        assertEquals(RecognitionSessionStatus.Loading, session.status.value)
+
+        // Lead's portrait finishes embedding later: paused embeddings rematch without grabbing again.
+        refsFlow.value = CastReferences(
+            candidates = listOf(lead, other),
+            references = listOf(CastReference(other, "p2", otherFace), CastReference(lead, "p1", leadFace)),
+            isComplete = true,
+        )
+        runCurrent()
+
+        assertEquals(1, grabs)
+        assertEquals(listOf(lead), session.recognized.value.map { it.person })
+        assertEquals(RecognitionSessionStatus.Ready, session.status.value)
+    }
+
+    @Test
+    fun `empty episode cast settles immediately as ready without grabbing frames`() = runTest {
+        val refsFlow = MutableStateFlow(CastReferences(candidates = emptyList(), references = emptyList(), isComplete = true))
+        var grabs = 0
+        val session = ActorRecognitionSession(
+            scope = backgroundScope,
+            loadPipeline = { FakePipeline { listOf(leadFace) } },
+            prepareReferences = { _, _ -> refsFlow },
+            grabFrame = { grabs++; mockk<Bitmap>(relaxed = true) },
+            releaseFrames = {},
+            positionMs = { 10_000L },
+            workDispatcher = StandardTestDispatcher(testScheduler),
+            release = { it.close() },
+        )
+
+        session.start(isPlaying = false)
+        runCurrent()
+
+        assertEquals(0, grabs)
+        assertEquals(RecognitionSessionStatus.Ready, session.status.value)
+        assertEquals(emptyList<RecognizedActor>(), session.recognized.value)
     }
 }

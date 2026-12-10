@@ -56,10 +56,26 @@ class OpenCvFacePipeline private constructor(
     ): List<FloatArray> = synchronized(lock) {
         val detector = detector ?: return emptyList()
         val recognizer = recognizer ?: return emptyList()
+        val startNs = System.nanoTime()
         val bgr = toBgr(frame)
         try {
-            val faces = select(detect(detector, bgr), bgr.cols(), bgr.rows())
-            faces.mapNotNull { embed(recognizer, bgr, it) }
+            val detected = detect(detector, bgr)
+            val faces = select(detected, bgr.cols(), bgr.rows())
+            val embeddings = faces.mapNotNull { embed(recognizer, bgr, it) }
+            val elapsedMs = (System.nanoTime() - startNs) / 1_000_000L
+            Log.d(
+                TAG,
+                "embedFaces: frame=${bgr.cols()}x${bgr.rows()} detected=${detected.size} " +
+                    "usable=${faces.size} embedded=${embeddings.size} ms=$elapsedMs" +
+                    if (detected.isNotEmpty() && faces.isEmpty()) {
+                        " rejected=" + detected.take(3).joinToString(",") {
+                            "%.0fx%.0f@(%.0f,%.0f):%.2f".format(it.box[2], it.box[3], it.box[0], it.box[1], it.score)
+                        }
+                    } else {
+                        ""
+                    }
+            )
+            embeddings
         } finally {
             bgr.release()
         }
@@ -156,10 +172,12 @@ class OpenCvFacePipeline private constructor(
          * TMDB cast only. Call it off the main thread.
          */
         fun load(models: FaceModelPaths, threads: Int = 4, detectLongSide: Int = 640): OpenCvFacePipeline? = try {
+            val startNs = System.nanoTime()
             check(OpenCVLoader.initLocal()) { "OpenCV native library failed to load" }
             Core.setNumThreads(threads)
             val detector = FaceDetectorYN.create(models.detector.absolutePath, "", Size(320.0, 320.0), 0.6f, 0.3f, 5000)
             val recognizer = FaceRecognizerSF.create(models.recognizer.absolutePath, "")
+            Log.d(TAG, "Face models loaded in ${(System.nanoTime() - startNs) / 1_000_000L} ms (threads=$threads)")
             OpenCvFacePipeline(detector, recognizer, detectLongSide)
         } catch (e: Throwable) {
             // UnsatisfiedLinkError on ABIs without OpenCV, CvException on a broken model.

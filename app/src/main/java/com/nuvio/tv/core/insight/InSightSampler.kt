@@ -146,6 +146,7 @@ class InSightSampler(
         watchdog = scope.launch {
             delay(passTimeoutMillis)
             if (activePass === job) {
+                Log.d(TAG, "sample pass timed out after ${passTimeoutMillis}ms (isPaused=$isPaused)")
                 job.cancel()
                 finishPass(job, timedOut = true)
             }
@@ -182,7 +183,10 @@ class InSightSampler(
         idleTimer = scope.launch {
             delay(idleMillis)
             idleTimer = null
-            if (isOpen && activePass == null) onIdle()
+            if (isOpen && activePass == null) {
+                Log.d(TAG, "sampler idle for ${idleMillis}ms, unloading models")
+                onIdle()
+            }
         }
     }
 

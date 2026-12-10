@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import android.util.Log
 import com.nuvio.tv.core.insight.FaceModelPaths
 import com.nuvio.tv.core.insight.RecognitionSession
+import com.nuvio.tv.core.insight.RecognitionSessionStatus
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -16,9 +17,9 @@ import kotlinx.coroutines.launch
  * Fills InSight's "In this scene" while the panel is open, when "Recognize actors" is on.
  *
  * [open] when the panel opens: checks the setting, gets the face models (downloading them the first
- * time) and starts a session whose recognized actors go to [publish]. [close] on every way out of
- * the panel and before the player is released: the models are only loaded while InSight is open.
- * Every failure leaves "In this scene" empty, so the panel shows only the TMDB cast.
+ * time) and starts a session whose recognized actors go to [publish] and whose lifecycle status goes
+ * to [publishStatus]. [close] on every way out of the panel and before the player is released: the
+ * models are only loaded while InSight is open.
  *
  * All calls from the player's main thread.
  */
@@ -31,6 +32,9 @@ internal class InSightRecognition(
     private val isPlaying: Flow<Boolean>,
     private val publish: (List<MetaCastMember>) -> Unit,
     private val now: () -> Long,
+    /** Fast check for whether models are already on disk, to distinguish downloading from recognizing. */
+    private val modelsReady: () -> FaceModelPaths? = { null },
+    private val publishStatus: (InSightRecognitionStatus) -> Unit = {},
 ) {
     private var job: Job? = null
     private var session: RecognitionSession? = null
@@ -41,15 +45,36 @@ internal class InSightRecognition(
         if (job != null) return
         job = scope.launch {
             try {
-                if (!isEnabled()) return@launch
+                if (!isEnabled()) {
+                    Log.d(TAG, "open: Actor Recognition disabled in settings")
+                    publishStatus(InSightRecognitionStatus.Disabled)
+                    return@launch
+                }
                 val failedAt = modelsFailedAt
-                if (failedAt != null && now() - failedAt < MODEL_RETRY_BACKOFF_MS) return@launch
-                val models = ensureModels()
+                if (failedAt != null && now() - failedAt < MODEL_RETRY_BACKOFF_MS) {
+                    Log.d(TAG, "open: skipping model retry during backoff")
+                    publishStatus(InSightRecognitionStatus.Unavailable)
+                    return@launch
+                }
+                val alreadyReady = modelsReady()
+                val models = if (alreadyReady != null) {
+                    publishStatus(InSightRecognitionStatus.Recognizing)
+                    alreadyReady
+                } else {
+                    Log.d(TAG, "open: downloading face models")
+                    publishStatus(InSightRecognitionStatus.DownloadingModels)
+                    val downloadStart = now()
+                    ensureModels().also { result ->
+                        Log.d(TAG, "open: model ensure finished ok=${result != null} ms=${now() - downloadStart}")
+                    }
+                }
                 if (models == null) {
                     modelsFailedAt = now()
+                    publishStatus(InSightRecognitionStatus.Unavailable)
                     return@launch
                 }
                 modelsFailedAt = null
+                publishStatus(InSightRecognitionStatus.Recognizing)
                 val session = openSession(models)
                 this@InSightRecognition.session = session
                 coroutineScope {
@@ -66,6 +91,17 @@ internal class InSightRecognition(
                             }
                         }
                     }
+                    launch {
+                        session.status.collect { status ->
+                            publishStatus(
+                                when (status) {
+                                    RecognitionSessionStatus.Loading -> InSightRecognitionStatus.Recognizing
+                                    RecognitionSessionStatus.Ready -> InSightRecognitionStatus.Ready
+                                    RecognitionSessionStatus.Unavailable -> InSightRecognitionStatus.Unavailable
+                                }
+                            )
+                        }
+                    }
                     session.recognized.collect { actors ->
                         publish(actors.map { InSightCast.member(it.person) })
                     }
@@ -76,6 +112,7 @@ internal class InSightRecognition(
                 Log.w(TAG, "Actor Recognition unavailable: ${e.message}")
                 closeSession()
                 publish(emptyList())
+                publishStatus(InSightRecognitionStatus.Unavailable)
             }
         }
     }
@@ -90,6 +127,7 @@ internal class InSightRecognition(
         job = null
         closeSession()
         publish(emptyList())
+        publishStatus(InSightRecognitionStatus.Pending)
     }
 
     private fun closeSession() {

@@ -2127,6 +2127,12 @@
     <string name="player_insight_in_this_scene">En esta escena</string>
     <string name="player_insight_loading_cast">Cargando reparto…</string>
     <string name="player_insight_no_cast">No hay información del reparto</string>
+    <string name="player_insight_no_episode_cast">No hay información del reparto para este episodio</string>
+    <string name="player_insight_downloading_models">Descargando modelos…</string>
+    <string name="player_insight_recognizing">Reconociendo actores…</string>
+    <string name="player_insight_no_actors_recognized">No se reconoció a nadie en esta escena</string>
+    <string name="player_insight_show_episode_cast">Ver reparto del episodio</string>
+    <string name="player_insight_show_cast">Ver reparto</string>
     <string name="playback_insight_recognize_actors">Reconocer actores</string>
     <string name="playback_insight_recognize_actors_sub">InSight muestra quién aparece en pantalla. Los modelos faciales (unos 10 MB) se descargan la primera vez.</string>
     <string name="licenses_attributions_actor_recognition_title">Reconocimiento de actores de InSight</string>

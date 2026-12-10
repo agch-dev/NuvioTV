@@ -5,6 +5,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +17,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -91,50 +93,89 @@ class CastReferenceStore(
         state: MutableStateFlow<CastReferences>,
     ) {
         pruneExpiredFailures()
-        val candidates = castProvider.withExtraPortraits(cast().take(MAX_REFERENCE_CANDIDATES))
-        val billing = candidates.withIndex().associate { (index, person) -> person.tmdbId to index }
+        val baseCandidates = cast().take(MAX_REFERENCE_CANDIDATES)
+        if (baseCandidates.isEmpty()) {
+            Log.d(TAG, "fill: empty cast, marking complete")
+            state.value = CastReferences(emptyList(), emptyList(), isComplete = true)
+            return
+        }
 
-        // What's already known about these people, from this or earlier titles.
-        val known = candidates.flatMap { person ->
+        var currentCandidates = baseCandidates
+        val billing = baseCandidates.withIndex().associate { (index, person) -> person.tmdbId to index }
+
+        // Publish cached embeddings right away without waiting for TMDB extra portrait requests.
+        val known = baseCandidates.flatMap { person ->
             cache.get(embedder.modelId, person.tmdbId).map { (url, embedding) -> Placed(CastReference(person, url, embedding), round = 0) }
         }
         val placed = known.toMutableList()
         fun publish(isComplete: Boolean) {
             val ordered = placed.sortedWith(compareBy({ it.round }, { billing[it.reference.person.tmdbId] }))
-            state.value = CastReferences(candidates, ordered.map { it.reference }, isComplete)
+            state.value = CastReferences(currentCandidates, ordered.map { it.reference }, isComplete)
         }
         publish(isComplete = false)
 
-        // Missing portraits, by rounds: everyone's first portrait, then everyone's second...
         val knownUrls = known.mapTo(HashSet()) { it.reference.portraitUrl }
-        val pending = candidates
-            .flatMap { person -> person.portraitUrls.withIndex().map { (round, url) -> Pending(person, url, round) } }
-            .filter { it.url !in knownUrls && !recentlyFailed(it.url) }
-            .sortedWith(compareBy({ it.round }, { billing[it.person.tmdbId] }))
-
         val downloads = Semaphore(MAX_CONCURRENT_DOWNLOADS)
         val embedding = Mutex()
         val publishing = Mutex()
-        coroutineScope {
-            pending.map { item ->
-                launch {
-                    val bytes = downloads.withPermit { downloader.download(item.url) }
-                    val vector = bytes?.let { embedding.withLock { embedSafely(embedder, it) } }
-                    if (vector == null) {
-                        ensureActive() // Cancelled downloads aren't failures.
-                        failedPortraits[item.url] = clock()
-                        return@launch
-                    }
-                    failedPortraits.remove(item.url)
-                    cache.put(embedder.modelId, item.person.tmdbId, item.url, vector)
-                    publishing.withLock {
-                        placed += Placed(CastReference(item.person, item.url, vector), item.round)
-                        publish(isComplete = false)
+        val embeddedCount = AtomicInteger(0)
+        val failedCount = AtomicInteger(0)
+
+        suspend fun processPending(items: List<Pending>) {
+            if (items.isEmpty()) return
+            coroutineScope {
+                items.map { item ->
+                    launch {
+                        val bytes = downloads.withPermit { downloader.download(item.url) }
+                        val vector = bytes?.let { embedding.withLock { embedSafely(embedder, it) } }
+                        if (vector == null) {
+                            ensureActive() // Cancelled downloads aren't failures.
+                            failedPortraits[item.url] = clock()
+                            failedCount.incrementAndGet()
+                            return@launch
+                        }
+                        failedPortraits.remove(item.url)
+                        cache.put(embedder.modelId, item.person.tmdbId, item.url, vector)
+                        embeddedCount.incrementAndGet()
+                        publishing.withLock {
+                            placed += Placed(CastReference(item.person, item.url, vector), item.round)
+                            publish(isComplete = false)
+                        }
                     }
                 }
             }
         }
+
+        // Fetch extra portrait URLs concurrently while downloading everyone's primary (round 0) portrait.
+        coroutineScope {
+            val extrasDeferred = async { castProvider.withExtraPortraits(baseCandidates) }
+
+            val round0 = baseCandidates
+                .mapNotNull { person -> person.portraitUrls.firstOrNull()?.let { url -> Pending(person, url, round = 0) } }
+                .filter { it.url !in knownUrls && !recentlyFailed(it.url) }
+                .sortedBy { billing[it.person.tmdbId] }
+            processPending(round0)
+
+            val expandedCandidates = extrasDeferred.await()
+            currentCandidates = expandedCandidates
+            val processedUrls = HashSet(knownUrls).apply {
+                round0.forEach { add(it.url) }
+            }
+            val extraRounds = expandedCandidates
+                .flatMap { person ->
+                    person.portraitUrls.withIndex().drop(1).map { (round, url) -> Pending(person, url, round) }
+                }
+                .filter { it.url !in processedUrls && !recentlyFailed(it.url) }
+                .sortedWith(compareBy({ it.round }, { billing[it.person.tmdbId] }))
+            processPending(extraRounds)
+        }
+
         publish(isComplete = true)
+        Log.d(
+            TAG,
+            "fill complete: candidates=${currentCandidates.size} cached=${known.size} " +
+                "embedded=${embeddedCount.get()} failed=${failedCount.get()} totalRefs=${placed.size}"
+        )
     }
 
     private fun recentlyFailed(url: String): Boolean {

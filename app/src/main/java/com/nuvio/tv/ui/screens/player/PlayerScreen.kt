@@ -2096,6 +2096,7 @@ fun PlayerScreen(
                             onOpenPersonPage(personId, person.name)
                         }
                     },
+                    onShowCast = { viewModel.onEvent(PlayerEvent.OnRevealInSightCast) },
                     onClose = { viewModel.onEvent(PlayerEvent.OnDismissInSightPanel) },
                     modifier = Modifier.align(Alignment.CenterEnd)
                 )

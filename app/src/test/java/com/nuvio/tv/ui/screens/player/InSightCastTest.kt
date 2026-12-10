@@ -43,4 +43,15 @@ class InSightCastTest {
 
         assertEquals(listOf("Bryan Cranston", "Anna Gunn"), cast.map { it.name })
     }
+
+    @Test
+    fun `episodes without TMDB cast do not fall back to series addon cast`() {
+        val cast = InSightCast.pick(
+            tmdbCast = emptyList(),
+            addonCast = listOf(MetaCastMember(name = "Bryan Cranston", character = "Walter White")),
+            allowAddonFallback = false,
+        )
+
+        assertEquals(emptyList<MetaCastMember>(), cast)
+    }
 }
