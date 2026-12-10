@@ -111,7 +111,7 @@ class PlayerRuntimeController(
     internal val serverPlayback: ServerPlayback,
     internal val serverStreams: ServerStreams,
     internal val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
-    internal val faceModels: com.nuvio.tv.ui.screens.player.insight.FaceModels,
+    internal val faceModels: com.nuvio.tv.core.insight.FaceModels,
     internal val actorRecognition: com.nuvio.tv.core.insight.ActorRecognition,
     internal val party: com.nuvio.tv.core.party.PartyRepository,
     internal val profileId: Int,

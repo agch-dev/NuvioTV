@@ -1,10 +1,10 @@
 package com.nuvio.tv.ui.screens.player
 
 import android.os.SystemClock
-import com.nuvio.tv.core.insight.SceneContext
+import com.nuvio.tv.core.insight.PlayingTitle
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaCastMember
-import com.nuvio.tv.ui.screens.player.insight.FaceModelPaths
+import com.nuvio.tv.core.insight.FaceModelPaths
 import com.nuvio.tv.ui.screens.player.insight.InSightRecognition
 import com.nuvio.tv.ui.screens.player.insight.InSightRecognitionSession
 import kotlinx.coroutines.CancellationException
@@ -89,7 +89,7 @@ private fun PlayerRuntimeController.openActorRecognitionSession(models: FaceMode
     val capture = InSightFrameCapture()
     val session = actorRecognition.open(
         scope = scope,
-        context = SceneContext(
+        context = PlayingTitle(
             contentId = id,
             contentType = type,
             title = contentName ?: title,

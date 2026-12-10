@@ -1,7 +1,8 @@
 package com.nuvio.tv.ui.screens.player.insight
 
+import com.nuvio.tv.core.insight.FaceModelPaths
 import com.nuvio.tv.core.insight.RecognizedActor
-import com.nuvio.tv.core.insight.SceneCastCandidate
+import com.nuvio.tv.core.insight.CastCandidate
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,7 +54,7 @@ class InSightRecognitionTest {
     )
 
     private fun actor(id: Int, name: String) = RecognizedActor(
-        SceneCastCandidate(id, name, "role $id", listOf("https://img/$id-a.jpg", "https://img/$id-b.jpg"))
+        CastCandidate(id, name, "role $id", listOf("https://img/$id-a.jpg", "https://img/$id-b.jpg"))
     )
 
     @Test

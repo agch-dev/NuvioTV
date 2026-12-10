@@ -103,7 +103,7 @@ class PlayerViewModel @Inject constructor(
     private val serverPlayback: com.nuvio.tv.data.mediaserver.ServerPlayback,
     private val serverStreams: com.nuvio.tv.data.mediaserver.ServerStreams,
     private val usenetSourceSettings: com.nuvio.tv.core.usenet.UsenetSourceSettings,
-    private val faceModels: com.nuvio.tv.ui.screens.player.insight.FaceModels,
+    private val faceModels: com.nuvio.tv.core.insight.FaceModels,
     private val actorRecognition: com.nuvio.tv.core.insight.ActorRecognition,
     partyRepository: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,

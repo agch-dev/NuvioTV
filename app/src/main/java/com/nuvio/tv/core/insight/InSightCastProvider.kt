@@ -11,7 +11,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /** What's playing, as the player knows it: enough to find the title on TMDB. */
-data class SceneContext(
+data class PlayingTitle(
     /** The player's content id: an IMDb id (`tt…`, maybe with `:season:episode`), `tmdb:…` or a bare TMDB id. */
     val contentId: String,
     /** `movie` or `series` (`tv` also works). */
@@ -37,7 +37,7 @@ data class SceneContext(
  * A cast member Actor Recognition can recognize: a TMDB person and the portraits to build
  * references from, the TMDB profile picture first.
  */
-data class SceneCastCandidate(
+data class CastCandidate(
     val tmdbId: Int,
     val name: String,
     val character: String?,
@@ -53,11 +53,11 @@ data class SceneCastCandidate(
  * `person/{id}/images`. Never throws for TMDB failures: an unknown title has no cast.
  */
 @Singleton
-class SceneCastProvider @Inject constructor(
+class InSightCastProvider @Inject constructor(
     private val tmdbApi: TmdbApi,
     private val tmdbService: TmdbService,
 ) {
-    suspend fun fetchCast(context: SceneContext): List<SceneCastCandidate> {
+    suspend fun fetchCast(context: PlayingTitle): List<CastCandidate> {
         val tmdbId = resolveTmdbId(context) ?: return emptyList()
         val people = try {
             if (context.isSeries) seriesCast(tmdbId, context.season, context.episode) else movieCast(tmdbId)
@@ -70,7 +70,7 @@ class SceneCastProvider @Inject constructor(
         return withExtraPortraits(people.distinctBy { it.tmdbId })
     }
 
-    private suspend fun resolveTmdbId(context: SceneContext): Int? {
+    private suspend fun resolveTmdbId(context: PlayingTitle): Int? {
         val byId = runCatchingTmdb { tmdbService.ensureTmdbId(context.contentId, context.contentType, context.fallbackImdbId) }
         byId?.toIntOrNull()?.takeIf { it > 0 }?.let { return it }
         val title = context.title?.trim()?.takeIf { it.isNotEmpty() } ?: return null
@@ -83,7 +83,7 @@ class SceneCastProvider @Inject constructor(
         }
     }
 
-    private suspend fun movieCast(tmdbId: Int): List<SceneCastCandidate> =
+    private suspend fun movieCast(tmdbId: Int): List<CastCandidate> =
         tmdbApi.getMovieCredits(tmdbId, apiKey()).body()?.cast.orEmpty()
             .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
 
@@ -93,7 +93,7 @@ class SceneCastProvider @Inject constructor(
      * fails: the series' aggregate credits (anime and older series often have no episode credits
      * at all), then the series' plain `credits`.
      */
-    private suspend fun seriesCast(tmdbId: Int, season: Int?, episode: Int?): List<SceneCastCandidate> {
+    private suspend fun seriesCast(tmdbId: Int, season: Int?, episode: Int?): List<CastCandidate> {
         if (season != null && episode != null) {
             val episodeCast = runCatchingTmdb { tmdbApi.getTvEpisodeCredits(tmdbId, season, episode, apiKey()).body() }
                 ?.let { it.cast.orEmpty() + it.guestStars.orEmpty() }
@@ -113,7 +113,7 @@ class SceneCastProvider @Inject constructor(
             .mapNotNull { candidate(it.id, it.name ?: it.originalName, it.character, it.profilePath) }
     }
 
-    private suspend fun withExtraPortraits(people: List<SceneCastCandidate>): List<SceneCastCandidate> = coroutineScope {
+    private suspend fun withExtraPortraits(people: List<CastCandidate>): List<CastCandidate> = coroutineScope {
         people.mapIndexed { index, person ->
             async {
                 if (index >= EXTRA_PORTRAIT_PEOPLE) return@async person
@@ -127,10 +127,10 @@ class SceneCastProvider @Inject constructor(
         }.awaitAll()
     }
 
-    private fun candidate(id: Int?, name: String?, character: String?, profilePath: String?): SceneCastCandidate? {
+    private fun candidate(id: Int?, name: String?, character: String?, profilePath: String?): CastCandidate? {
         val personId = id?.takeIf { it > 0 } ?: return null
         val cleanName = name?.trim()?.takeIf { it.isNotEmpty() } ?: return null
-        return SceneCastCandidate(
+        return CastCandidate(
             tmdbId = personId,
             name = cleanName,
             character = character?.trim()?.takeIf { it.isNotEmpty() },
@@ -150,7 +150,7 @@ class SceneCastProvider @Inject constructor(
     }
 
     companion object {
-        private const val TAG = "SceneCastProvider"
+        private const val TAG = "InSightCastProvider"
         /** The billed cast members that get extra portraits (tvOS: 10). */
         const val EXTRA_PORTRAIT_PEOPLE = 10
         const val EXTRA_PORTRAITS_PER_PERSON = 4

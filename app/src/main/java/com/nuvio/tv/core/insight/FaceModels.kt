@@ -1,4 +1,4 @@
-package com.nuvio.tv.ui.screens.player.insight
+package com.nuvio.tv.core.insight
 
 import android.content.Context
 import com.nuvio.tv.ui.screens.player.audiosync.asr.AsrModelFiles

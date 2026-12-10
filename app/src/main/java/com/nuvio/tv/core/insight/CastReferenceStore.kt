@@ -21,7 +21,7 @@ import javax.inject.Singleton
 
 /** One portrait of a cast member, embedded. */
 class CastReference(
-    val person: SceneCastCandidate,
+    val person: CastCandidate,
     val portraitUrl: String,
     val embedding: FloatArray,
 )
@@ -32,7 +32,7 @@ class CastReference(
  * before anyone's extras; [isComplete] once every portrait has been tried.
  */
 data class CastReferences(
-    val candidates: List<SceneCastCandidate> = emptyList(),
+    val candidates: List<CastCandidate> = emptyList(),
     val references: List<CastReference> = emptyList(),
     val isComplete: Boolean = false,
 ) {
@@ -53,7 +53,7 @@ data class CastReferences(
  */
 @Singleton
 class CastReferenceStore(
-    private val castProvider: SceneCastProvider,
+    private val castProvider: InSightCastProvider,
     private val downloader: PortraitDownloader,
     private val cache: PersonEmbeddingCache,
     private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
@@ -61,7 +61,7 @@ class CastReferenceStore(
 ) {
     @Inject
     constructor(
-        castProvider: SceneCastProvider,
+        castProvider: InSightCastProvider,
         downloader: HttpPortraitDownloader,
         cache: PersonEmbeddingCache,
     ) : this(castProvider, downloader as PortraitDownloader, cache)
@@ -74,13 +74,13 @@ class CastReferenceStore(
      * [embedder] is called one portrait at a time, off the main thread; cancel [scope] before
      * freeing the models behind it.
      */
-    fun prepare(context: SceneContext, embedder: PortraitEmbedder, scope: CoroutineScope): StateFlow<CastReferences> {
+    fun prepare(context: PlayingTitle, embedder: PortraitEmbedder, scope: CoroutineScope): StateFlow<CastReferences> {
         val state = MutableStateFlow(CastReferences())
         scope.launch(ioDispatcher) { fill(context, embedder, state) }
         return state.asStateFlow()
     }
 
-    private suspend fun fill(context: SceneContext, embedder: PortraitEmbedder, state: MutableStateFlow<CastReferences>) {
+    private suspend fun fill(context: PlayingTitle, embedder: PortraitEmbedder, state: MutableStateFlow<CastReferences>) {
         val candidates = castProvider.fetchCast(context).take(MAX_REFERENCE_CANDIDATES)
         val billing = candidates.withIndex().associate { (index, person) -> person.tmdbId to index }
 
@@ -141,7 +141,7 @@ class CastReferenceStore(
         null
     }
 
-    private class Pending(val person: SceneCastCandidate, val url: String, val round: Int)
+    private class Pending(val person: CastCandidate, val url: String, val round: Int)
     private class Placed(val reference: CastReference, val round: Int)
 
     companion object {

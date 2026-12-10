@@ -20,7 +20,7 @@ import java.util.concurrent.Semaphore
 import java.util.concurrent.TimeUnit
 
 /** A cast member Actor Recognition places in the current scene. */
-data class RecognizedActor(val person: SceneCastCandidate)
+data class RecognizedActor(val person: CastCandidate)
 
 /** Tuning for Actor Recognition; the defaults are what the spike validated on the Chromecast 4K. */
 data class ActorRecognitionConfig(

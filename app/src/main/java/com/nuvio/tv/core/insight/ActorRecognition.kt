@@ -1,7 +1,6 @@
 package com.nuvio.tv.core.insight
 
 import android.graphics.Bitmap
-import com.nuvio.tv.ui.screens.player.insight.FaceModelPaths
 import kotlinx.coroutines.CoroutineScope
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -25,7 +24,7 @@ class ActorRecognition @Inject constructor(
      */
     fun open(
         scope: CoroutineScope,
-        context: SceneContext,
+        context: PlayingTitle,
         models: FaceModelPaths,
         grabFrame: suspend () -> Bitmap?,
         isPlaying: () -> Boolean,

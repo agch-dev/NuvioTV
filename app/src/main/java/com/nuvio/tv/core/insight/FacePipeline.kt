@@ -2,7 +2,6 @@ package com.nuvio.tv.core.insight
 
 import android.graphics.Bitmap
 import android.util.Log
-import com.nuvio.tv.ui.screens.player.insight.FaceModelPaths
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.core.Core

@@ -23,7 +23,7 @@ class CastReferenceStoreTest {
 
     private val dispatcher = StandardTestDispatcher()
     private var now = 0L
-    private val castProvider = mockk<SceneCastProvider>()
+    private val castProvider = mockk<InSightCastProvider>()
     private val downloads = mutableListOf<String>()
     private val gates = mutableMapOf<String, CompletableDeferred<Unit>>()
     private val unavailable = mutableSetOf<String>()
@@ -51,18 +51,18 @@ class CastReferenceStoreTest {
         ioDispatcher = dispatcher,
     )
 
-    private fun castOf(context: SceneContext, vararg people: SceneCastCandidate) {
+    private fun castOf(context: PlayingTitle, vararg people: CastCandidate) {
         coEvery { castProvider.fetchCast(context) } returns people.toList()
     }
 
     private fun person(id: Int, vararg portraits: String) =
-        SceneCastCandidate(id, "Person $id", null, portraits.map { "https://img/$it" })
+        CastCandidate(id, "Person $id", null, portraits.map { "https://img/$it" })
 
     private fun CastReferences.portraits() = references.map { it.portraitUrl.removePrefix("https://img/") }
 
     @Test
     fun `references fill in the background, everyone's profile portrait first`() = runTest(dispatcher) {
-        val matrix = SceneContext("tt0133093", "movie")
+        val matrix = PlayingTitle("tt0133093", "movie")
         castOf(matrix, person(1, "neo.jpg", "neo2.jpg"), person(2, "trinity.jpg"))
         gates["https://img/neo2.jpg"] = CompletableDeferred()
 
@@ -83,8 +83,8 @@ class CastReferenceStoreTest {
 
     @Test
     fun `people embedded for another title are not downloaded again`() = runTest(dispatcher) {
-        val matrix = SceneContext("tt0133093", "movie")
-        val johnWick = SceneContext("tt2911666", "movie")
+        val matrix = PlayingTitle("tt0133093", "movie")
+        val johnWick = PlayingTitle("tt2911666", "movie")
         castOf(matrix, person(1, "neo.jpg"))
         castOf(johnWick, person(1, "neo.jpg"), person(3, "wick-villain.jpg"))
 
@@ -100,7 +100,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `a portrait that failed is not tried again for 120 seconds`() = runTest(dispatcher) {
-        val blacklist = SceneContext("tt2741602", "series", season = 1, episode = 1)
+        val blacklist = PlayingTitle("tt2741602", "series", season = 1, episode = 1)
         castOf(blacklist, person(1, "missing.jpg", "noface.jpg", "spader.jpg"))
         unavailable += "https://img/missing.jpg"
         val store = store()
@@ -118,7 +118,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `only the first 40 billed people get references`() = runTest(dispatcher) {
-        val series = SceneContext("tt0108778", "series", season = 1, episode = 1)
+        val series = PlayingTitle("tt0108778", "series", season = 1, episode = 1)
         castOf(series, *(1..45).map { person(it, "p$it.jpg") }.toTypedArray())
 
         val references = prepared(store(), series)
@@ -130,7 +130,7 @@ class CastReferenceStoreTest {
 
     @Test
     fun `a title with no cast is complete with no references`() = runTest(dispatcher) {
-        val unknown = SceneContext("kitsu:1", "series")
+        val unknown = PlayingTitle("kitsu:1", "series")
         castOf(unknown)
 
         val references = prepared(store(), unknown)
@@ -139,7 +139,7 @@ class CastReferenceStoreTest {
         assertEquals(emptyList<CastReference>(), references.references)
     }
 
-    private fun TestScope.prepared(store: CastReferenceStore, context: SceneContext): CastReferences {
+    private fun TestScope.prepared(store: CastReferenceStore, context: PlayingTitle): CastReferences {
         val state = store.prepare(context, embedder, backgroundScope)
         runCurrent()
         return state.value

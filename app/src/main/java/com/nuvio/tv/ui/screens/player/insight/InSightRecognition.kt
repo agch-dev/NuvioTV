@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.player.insight
 
 import android.util.Log
+import com.nuvio.tv.core.insight.FaceModelPaths
 import com.nuvio.tv.core.insight.RecognizedActor
 import com.nuvio.tv.domain.model.MetaCastMember
 import kotlinx.coroutines.CancellationException

@@ -18,8 +18,8 @@ import org.junit.Test
 
 class ActorRecognitionSessionTest {
 
-    private val lead = SceneCastCandidate(tmdbId = 1, name = "Carrie-Anne Moss", character = "Trinity", portraitUrls = listOf("p1"))
-    private val other = SceneCastCandidate(tmdbId = 2, name = "Hugo Weaving", character = "Agent Smith", portraitUrls = listOf("p2"))
+    private val lead = CastCandidate(tmdbId = 1, name = "Carrie-Anne Moss", character = "Trinity", portraitUrls = listOf("p1"))
+    private val other = CastCandidate(tmdbId = 2, name = "Hugo Weaving", character = "Agent Smith", portraitUrls = listOf("p2"))
 
     private val leadFace = floatArrayOf(1f, 0f, 0f)
     private val otherFace = floatArrayOf(0f, 1f, 0f)
