@@ -1988,6 +1988,9 @@
     <string name="search_voice_unavailable">البحث الصوتي غير متاح على هذا الجهاز.</string>
     <string name="search_no_results_title">لا توجد نتائج</string>
     <string name="search_no_results_subtitle">جرّب البحث باستخدام كلمات رئيسية مختلفة</string>
+    <string name="search_people_title">أشخاص</string>
+    <string name="search_people_department_acting">التمثيل</string>
+    <string name="search_people_department_writing">الكتابة</string>
     <string name="search_error_no_catalogs">لا توجد قوائم قابلة للبحث في الإضافات المثبتة</string>
 
     <!-- LibraryScreen -->

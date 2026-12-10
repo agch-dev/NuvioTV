@@ -1828,6 +1828,9 @@
     <!-- Search -->
     <string name="search_no_results_title">Tidak Ada Hasil</string>
     <string name="search_no_results_subtitle">Coba cari dengan kata kunci yang berbeda</string>
+    <string name="search_people_title">Orang</string>
+    <string name="search_people_department_acting">Akting</string>
+    <string name="search_people_department_writing">Penulisan</string>
     <string name="discover_disabled_title">Penemuan dinonaktifkan</string>
     <string name="discover_disabled_subtitle">Aktifkan Penemuan di pengaturan Tata Letak</string>
 

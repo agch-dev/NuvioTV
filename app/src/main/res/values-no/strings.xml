@@ -1120,4 +1120,7 @@
     <string name="watchlist_removed">Fjernet fra ønskelisten</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>
     <string name="playback_player_auto_desc">ExoPlayer for filmer og serier · MPV for anime</string>
+    <string name="search_people_title">Personer</string>
+    <string name="search_people_department_acting">Skuespill</string>
+    <string name="search_people_department_writing">Manus</string>
 </resources>

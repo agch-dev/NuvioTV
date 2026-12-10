@@ -2220,6 +2220,9 @@
     <string name="search_voice_unavailable">Voice search is unavailable on this device.</string>
     <string name="search_no_results_title">No Results</string>
     <string name="search_no_results_subtitle">Try searching with different keywords</string>
+    <string name="search_people_title">People</string>
+    <string name="search_people_department_acting">Acting</string>
+    <string name="search_people_department_writing">Writing</string>
     <string name="search_error_no_catalogs">No searchable catalogs found in installed addons</string>
 
     <string name="library_syncing">Syncing Trakt library\u2026</string>

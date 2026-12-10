@@ -2426,6 +2426,9 @@
   <!-- Search -->
   <string name="search_no_results_title">Δεν υπάρχουν αποτελέσματα</string>
   <string name="search_no_results_subtitle">Δοκιμάστε αναζήτηση με διαφορετικές λέξεις-κλειδιά</string>
+    <string name="search_people_title">Πρόσωπα</string>
+    <string name="search_people_department_acting">Υποκριτική</string>
+    <string name="search_people_department_writing">Σενάριο</string>
   <string name="discover_disabled_title">Η Ανακάλυψη είναι απενεργοποιημένη</string>
   <string name="discover_disabled_subtitle">Ενεργοποιήστε την Ανακάλυψη στις ρυθμίσεις διάταξης</string>
   <!-- Library -->

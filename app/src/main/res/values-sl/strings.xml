@@ -1567,6 +1567,9 @@
 	<!-- Search -->																													   
 	<string name="search_no_results_title">Ni rezultatov</string>
     <string name="search_no_results_subtitle">Poskusite iskati z drugimi ključnimi besedami</string>
+    <string name="search_people_title">Osebe</string>
+    <string name="search_people_department_acting">Igra</string>
+    <string name="search_people_department_writing">Scenarij</string>
     <string name="discover_disabled_title">Odkrivanje je onemogočeno</string>
     <string name="discover_disabled_subtitle">V nastavitvah omogočite odkrivanje</string>
 	<!-- Library -->					 
